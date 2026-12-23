@@ -555,7 +555,8 @@
       font-family: "Noto Serif TC", serif; font-size: 22px; color: var(--ink); letter-spacing: 0.14em;
     }
     .lyrics-body {
-      overflow-y: auto; padding: 4px 6px 12px; text-align: center;
+      position: relative;
+      overflow-y: auto; padding: 20px 18px 32px; text-align: center;
       font-family: "Noto Serif TC", serif; font-size: 14px; line-height: 2;
       color: var(--ink); -webkit-overflow-scrolling: touch;
     }
@@ -576,6 +577,99 @@
       border: 1px solid rgba(201, 169, 110, 0.55); background: linear-gradient(135deg, #F6E9D2, #F2D7D5);
       color: var(--ink); font-weight: 500;
     }
+
+    /* Dynamic Lyrics Sync Styles */
+    .lyrics-title-row {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .lyrics-eq {
+      display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px; opacity: 0.35;
+      transition: opacity 0.25s ease;
+    }
+    .lyrics-eq.is-active { opacity: 1; }
+    .lyrics-eq span {
+      width: 2.5px; height: 4px; border-radius: 999px;
+      background: linear-gradient(180deg, #C9A96E, #B86B64);
+    }
+    .lyrics-eq.is-active span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+    .lyrics-eq.is-active span:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
+    .lyrics-eq.is-active span:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .lyrics-progress-wrap {
+      margin-top: 10px; display: flex; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+    }
+    .lyrics-progress-bar {
+      flex: 1; height: 4px; border-radius: 999px;
+      background: rgba(201, 169, 110, 0.22); position: relative; cursor: pointer;
+    }
+    .lyrics-progress-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #C9A96E, #DFACA8, #B86B64);
+      position: relative; transition: width 0.15s linear;
+    }
+    .lyrics-progress-fill::after {
+      content: ""; position: absolute; right: -4px; top: 50%;
+      width: 8px; height: 8px; border-radius: 50%; background: #B86B64;
+      transform: translateY(-50%); box-shadow: 0 0 6px rgba(184, 107, 100, 0.55);
+    }
+    .lyrics-sync-hint {
+      font-size: 11px; color: var(--ink-soft); margin-top: 6px; opacity: 0.82;
+    }
+    .lyric-line {
+      display: block; padding: 3px 10px; margin: 2px auto; border-radius: 10px;
+      cursor: pointer; opacity: 0.65; transform-origin: center center;
+      transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.35s ease, background 0.35s ease, text-shadow 0.35s ease,
+                  margin 0.35s ease, padding 0.35s ease;
+    }
+    .lyric-line:hover { opacity: 0.95; background: rgba(201, 169, 110, 0.08); }
+    .lyric-line.is-past { opacity: 0.38; }
+    .lyric-line.is-active {
+      opacity: 1; color: #8F423B; font-weight: 700; font-size: 16.5px; transform: scale(1.1);
+      padding: 6px 12px; margin: 6px auto;
+      background: linear-gradient(90deg, transparent, rgba(242, 215, 213, 0.62), rgba(246, 233, 210, 0.68), transparent);
+      text-shadow: 0 0 12px rgba(201, 169, 110, 0.48);
+    }
+    .lyrics-footer button.secondary {
+      background: rgba(255, 253, 249, 0.9); border-color: rgba(223, 172, 168, 0.65);
+    }
+    .lyrics-footer {
+      flex-wrap: wrap;
+    }
+    .lyrics-calibrator {
+      display: none; margin-top: 8px; padding: 10px 12px;
+      border-radius: 14px; background: rgba(246, 233, 210, 0.45);
+      border: 1px dashed rgba(201, 169, 110, 0.65);
+      font-size: 12px; color: var(--ink); text-align: center;
+    }
+    .lyrics-calibrator.is-open { display: block; }
+    .cal-status {
+      font-size: 11.5px; color: var(--accent); margin-bottom: 8px;
+      min-height: 18px; line-height: 1.4;
+    }
+    .cal-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    }
+    .cal-btn {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      border: 1px solid rgba(184, 107, 100, 0.4); background: #FFFDF9; color: var(--ink);
+      font-weight: 500;
+    }
+    .cal-btn.mark {
+      background: var(--accent); color: #FFF; border-color: var(--accent);
+      font-weight: 600;
+    }
+    .cal-btn:hover { opacity: 0.9; }
+    .lyric-line-time {
+      display: none; font-size: 10px; color: var(--gold);
+      margin-left: 6px; font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .lyrics-card.is-calibrating .lyric-line-time { display: inline; }
 
     /* Toast */
     .toast {
@@ -1105,74 +1199,97 @@
       <button type="button" class="lyrics-close" id="btnCloseLyrics" aria-label="關閉歌詞">✕</button>
       <div class="lyrics-header">
         <div class="lyrics-eyebrow">Original Song · For Bear Baby</div>
-        <h3 id="lyricsModalTitle">致。熊寶</h3>
+        <div class="lyrics-title-row">
+          <h3 id="lyricsModalTitle">致。熊寶</h3>
+          <div class="lyrics-eq" id="lyricsEq" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="lyrics-progress-wrap">
+          <span id="lyricsCurTime">0:00</span>
+          <div class="lyrics-progress-bar" id="lyricsProgressBar" title="點擊跳轉進度">
+            <div class="lyrics-progress-fill" id="lyricsProgressFill"></div>
+          </div>
+          <span id="lyricsDurTime">0:00</span>
+        </div>
+        <div class="lyrics-sync-hint">點擊任一句歌詞可跳轉・播放時會自動高亮捲動</div>
       </div>
-      <div class="lyrics-body">
+      <div class="lyrics-body" id="lyricsBody">
         <div class="lyrics-stanza">
-          燈光閃耀，眼眶閃過淚的倒影<br />
-          你的名字，依舊在我心底溫熱安靜
+          <span class="lyric-line">燈光閃耀，眼眶閃過淚的倒影</span>
+          <span class="lyric-line">你的名字，依舊在我心底溫熱安靜</span>
         </div>
         <div class="lyrics-stanza">
-          今年燭火，搖曳燃燒著漫長<br />
-          每個願望，悄悄繞進你臉龐<br />
-          陪伴時光，像細雨後的晴朗<br />
-          心底的話，卻始終沒能講<br />
-          舊日光芒，陪我們遊走四方<br />
-          終究還是，奔向各自的遠方
+          <span class="lyric-line">今年燭火，搖曳燃燒著漫長</span>
+          <span class="lyric-line">每個願望，悄悄繞進你臉龐</span>
+          <span class="lyric-line">陪伴時光，像細雨後的晴朗</span>
+          <span class="lyric-line">心底的話，卻始終沒能講</span>
+          <span class="lyric-line">舊日光芒，陪我們遊走四方</span>
+          <span class="lyric-line">終究還是，奔向各自的遠方</span>
         </div>
         <div class="lyrics-stanza">
-          你眼裡，那抹淡淡的哀傷<br />
-          舉杯祝福，淚意無法抵擋
+          <span class="lyric-line">你眼裡，那抹淡淡的哀傷</span>
+          <span class="lyric-line">舉杯祝福，淚意無法抵擋</span>
         </div>
         <div class="lyrics-stanza chorus">
-          生日快樂，這一句輕聲給熊寶<br />
-          往後餘生，都變成心底的記號<br />
-          失眠夜裡，為你點亮一道微光<br />
-          我的祝福，陪著你闖向遠方<br />
-          就算轉身，也緊記你所有模樣<br />
-          生日快樂，是我最後給你的歌唱
+          <span class="lyric-line">生日快樂，這一句輕聲給熊寶</span>
+          <span class="lyric-line">往後餘生，都變成心底的記號</span>
+          <span class="lyric-line">失眠夜裡，為你點亮一道微光</span>
+          <span class="lyric-line">我的祝福，陪著你闖向遠方</span>
+          <span class="lyric-line">就算轉身，也緊記你所有模樣</span>
+          <span class="lyric-line">生日快樂，是我最後給你的歌唱</span>
         </div>
         <div class="lyrics-stanza">
-          風把心願，捲向不同的天空<br />
-          我們明白，再回頭已沒可能<br />
-          你會擁有，新陽光遼闊希望<br />
-          而我遠遠，守護你平安無恙<br />
-          相片泛黃，那笑臉逐漸淡去<br />
-          揮別那刻，淚光讓昨日迷離
+          <span class="lyric-line">風把心願，捲向不同的天空</span>
+          <span class="lyric-line">我們明白，再回頭已沒可能</span>
+          <span class="lyric-line">你會擁有，新陽光遼闊希望</span>
+          <span class="lyric-line">而我遠遠，守護你平安無恙</span>
+          <span class="lyric-line">相片泛黃，那笑臉逐漸淡去</span>
+          <span class="lyric-line">揮別那刻，淚光讓昨日迷離</span>
         </div>
         <div class="lyrics-stanza">
-          曾緊握的手，明天終究分開<br />
-          但守護你，是我不變的期待
+          <span class="lyric-line">曾緊握的手，明天終究分開</span>
+          <span class="lyric-line">但守護你，是我不變的期待</span>
         </div>
         <div class="lyrics-stanza chorus">
-          生日快樂，這一句輕聲給熊寶<br />
-          往後餘生，都變成心底的記號<br />
-          失眠夜裡，為你點亮一道微光<br />
-          我的祝福，陪著你闖向遠方<br />
-          就算轉身，也緊記你所有模樣<br />
-          生日快樂，是我最後給你的歌唱
+          <span class="lyric-line">生日快樂，這一句輕聲給熊寶</span>
+          <span class="lyric-line">往後餘生，都變成心底的記號</span>
+          <span class="lyric-line">失眠夜裡，為你點亮一道微光</span>
+          <span class="lyric-line">我的祝福，陪著你闖向遠方</span>
+          <span class="lyric-line">就算轉身，也緊記你所有模樣</span>
+          <span class="lyric-line">生日快樂，是我最後給你的歌唱</span>
         </div>
         <div class="lyrics-stanza">
-          如果孤單夜裡，抬頭望著星空<br />
-          請相信我，默默守護你夢中<br />
-          願你有天，遇見真正懂你的人<br />
-          幸福如煙火，為你閃耀光芒
+          <span class="lyric-line">如果孤單夜裡，抬頭望著星空</span>
+          <span class="lyric-line">請相信我，默默守護你夢中</span>
+          <span class="lyric-line">願你有天，遇見真正懂你的人</span>
+          <span class="lyric-line">幸福如煙火，為你閃耀光芒</span>
         </div>
         <div class="lyrics-stanza chorus">
-          生日快樂，這一句輕聲給熊寶<br />
-          往後餘生，都變成心底的記號<br />
-          失眠夜裡，為你點亮一道微光<br />
-          我的祝福，陪著你闖向遠方<br />
-          就算轉身，也緊記你所有模樣<br />
-          生日快樂，是我最後給你的歌唱
+          <span class="lyric-line">生日快樂，這一句輕聲給熊寶</span>
+          <span class="lyric-line">往後餘生，都變成心底的記號</span>
+          <span class="lyric-line">失眠夜裡，為你點亮一道微光</span>
+          <span class="lyric-line">我的祝福，陪著你闖向遠方</span>
+          <span class="lyric-line">就算轉身，也緊記你所有模樣</span>
+          <span class="lyric-line">生日快樂，是我最後給你的歌唱</span>
         </div>
         <div class="lyrics-stanza outro">
-          燭火熄滅，願希望在心底發芽<br />
-          再見了熊寶，往後沒我，也要好好的啊
+          <span class="lyric-line">燭火熄滅，願希望在心底發芽</span>
+          <span class="lyric-line">再見了熊寶，往後沒我，也要好好的啊</span>
         </div>
       </div>
       <div class="lyrics-footer">
         <button type="button" id="btnLyricsToggleMusic">🎵 播放 致。熊寶</button>
+        <button type="button" class="secondary" id="btnLyricsPreview">✨ 預覽滾動</button>
+        <button type="button" class="secondary" id="btnToggleCalibrator">🎯 對軸</button>
+      </div>
+      <div class="lyrics-calibrator" id="lyricsCalibrator">
+        <div class="cal-status" id="calStatus">載入 MP3 後播放，每唱到下一句就按「空白鍵」或「📍 記下這一句」</div>
+        <input type="file" id="calAudioInput" accept="audio/*" style="display:none;" />
+        <div class="cal-actions">
+          <button type="button" class="cal-btn" id="btnCalLoadAudio">📂 載入 MP3</button>
+          <button type="button" class="cal-btn mark" id="btnCalMark">📍 記下這一句</button>
+          <button type="button" class="cal-btn" id="btnCalCopy">📋 複製秒數</button>
+          <button type="button" class="cal-btn" id="btnCalReset">↺ 重設</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1418,6 +1535,173 @@
       const lyricsModal = document.getElementById("lyricsModal");
       const closeLyricsBtn = document.getElementById("btnCloseLyrics");
       const lyricsMusicBtn = document.getElementById("btnLyricsToggleMusic");
+      const lyricsPreviewBtn = document.getElementById("btnLyricsPreview");
+      const lyricsEq = document.getElementById("lyricsEq");
+      const lyricsBody = document.getElementById("lyricsBody");
+      const lyricsProgressBar = document.getElementById("lyricsProgressBar");
+      const lyricsProgressFill = document.getElementById("lyricsProgressFill");
+      const lyricsCurTime = document.getElementById("lyricsCurTime");
+      const lyricsDurTime = document.getElementById("lyricsDurTime");
+      const lyricLines = Array.from(document.querySelectorAll("#lyricsBody .lyric-line"));
+      const lyricsCard = document.querySelector(".lyrics-card");
+      const btnToggleCalibrator = document.getElementById("btnToggleCalibrator");
+      const lyricsCalibrator = document.getElementById("lyricsCalibrator");
+      const calStatus = document.getElementById("calStatus");
+      const calAudioInput = document.getElementById("calAudioInput");
+      const btnCalLoadAudio = document.getElementById("btnCalLoadAudio");
+      const btnCalMark = document.getElementById("btnCalMark");
+      const btnCalCopy = document.getElementById("btnCalCopy");
+      const btnCalReset = document.getElementById("btnCalReset");
+
+      let activeLineIdx = -1;
+      let previewTimer = null;
+      let previewIdx = 0;
+      let calMode = false;
+      let calNextIdx = 0;
+      let localAudioUrl = null;
+      const DEMO_DURATION = 306; // 05:06
+      const LYRIC_TIME_STORAGE_KEY = "bear_lyrics_times_v2";
+
+      // 已套用實測對軸的精準歌詞時間軸（秒）
+      const defaultLyricTimes = [
+        // 主歌前段 (2 lines)
+        15.5, 25.1,
+        // 主歌一 (6 lines)
+        36.6, 43.6, 50.9, 55.6, 59.2, 63.3,
+        // 導歌一 (2 lines)
+        70.2, 76.2,
+        // 副歌一 (6 lines)
+        84.2, 91, 98.6, 103.6, 107.6, 113.8,
+        // 間奏後主歌二 (6 lines)
+        134, 138, 141.6, 144.8, 149, 154.8,
+        // 導歌二 (2 lines)
+        162.1, 166.7,
+        // 副歌二 (6 lines)
+        176.3, 183.3, 191.4, 195.8, 199.9, 206.3,
+        // 橋段 (4 lines)
+        214.7, 218.2, 221.7, 225.8,
+        // 副歌三 (6 lines)
+        233.3, 242.9, 250.7, 255.2, 259.2, 265.3,
+        // 尾奏 (2 lines)
+        273.8, 282.1
+      ];
+
+      let lyricTimes = defaultLyricTimes.slice();
+      try {
+        const storedTimes = JSON.parse(localStorage.getItem(LYRIC_TIME_STORAGE_KEY) || "null");
+        if (Array.isArray(storedTimes) && storedTimes.length === lyricLines.length) {
+          lyricTimes = storedTimes.map((v) => Number(v));
+        }
+      } catch (e) {}
+
+      // 在每句歌詞後方加上時間標籤（僅對軸模式顯示）
+      const lineTimeTags = lyricLines.map((line) => {
+        const tag = document.createElement("span");
+        tag.className = "lyric-line-time";
+        line.appendChild(tag);
+        return tag;
+      });
+
+      function renderTimeTags() {
+        lineTimeTags.forEach((tag, i) => {
+          const t = lyricTimes[i];
+          tag.textContent = Number.isFinite(t) ? `[${fmtTime(t)}]` : "";
+        });
+      }
+
+      function saveLyricTimes() {
+        try {
+          localStorage.setItem(LYRIC_TIME_STORAGE_KEY, JSON.stringify(lyricTimes));
+        } catch (e) {}
+      }
+
+      function updateCalStatus() {
+        if (!calStatus) return;
+        if (calNextIdx >= lyricLines.length) {
+          calStatus.textContent = "✅ 全部 42 句都對軸完成！可按「複製秒數」或直接播放測試";
+          return;
+        }
+        const rawText = lyricLines[calNextIdx].childNodes[0]?.nodeValue?.trim() || "";
+        const shortText = rawText.length > 14 ? rawText.slice(0, 14) + "…" : rawText;
+        calStatus.textContent = `下一句 (${calNextIdx + 1}/${lyricLines.length})：「${shortText}」`;
+      }
+
+      function markCurrentLyricTime() {
+        if (!bgMusic || calNextIdx >= lyricLines.length) return;
+        const sec = Math.max(0, Math.round(bgMusic.currentTime * 10) / 10);
+        lyricTimes[calNextIdx] = sec;
+        saveLyricTimes();
+        renderTimeTags();
+        highlightLine(calNextIdx, true);
+        calNextIdx++;
+        updateCalStatus();
+      }
+
+      function getLineTime(idx, totalDur) {
+        const dur = Number.isFinite(totalDur) && totalDur > 0 ? totalDur : DEMO_DURATION;
+        const base = lyricTimes[idx] !== undefined ? lyricTimes[idx] : (idx / lyricLines.length) * DEMO_DURATION;
+        return (base / DEMO_DURATION) * dur;
+      }
+
+      function findActiveLineIndex(curSec, totalDur) {
+        let found = 0;
+        for (let i = 0; i < lyricLines.length; i++) {
+          if (curSec >= getLineTime(i, totalDur)) found = i;
+          else break;
+        }
+        return found;
+      }
+
+      function fmtTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
+
+      function highlightLine(idx, shouldScroll = true) {
+        if (idx === activeLineIdx) return;
+        activeLineIdx = idx;
+        lyricLines.forEach((el, i) => {
+          el.classList.toggle("is-active", i === idx);
+          el.classList.toggle("is-past", idx >= 0 && i < idx);
+        });
+        if (shouldScroll && idx >= 0 && lyricLines[idx] && lyricsBody) {
+          const line = lyricLines[idx];
+          const bodyRect = lyricsBody.getBoundingClientRect();
+          const lineRect = line.getBoundingClientRect();
+          const targetTop = lyricsBody.scrollTop + (lineRect.top - bodyRect.top) - (lyricsBody.clientHeight / 2) + (lineRect.height / 2);
+          lyricsBody.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+        }
+      }
+
+      function stopPreviewSync() {
+        if (previewTimer) {
+          clearInterval(previewTimer);
+          previewTimer = null;
+        }
+        if (lyricsPreviewBtn) lyricsPreviewBtn.textContent = "✨ 預覽滾動";
+        if (bgMusic && bgMusic.paused && lyricsEq) lyricsEq.classList.remove("is-active");
+      }
+
+      function startPreviewSync() {
+        stopPreviewSync();
+        if (!lyricLines.length) return;
+        if (lyricsPreviewBtn) lyricsPreviewBtn.textContent = "⏹ 停止預覽";
+        if (lyricsEq) lyricsEq.classList.add("is-active");
+        previewIdx = activeLineIdx >= 0 && activeLineIdx < lyricLines.length - 1 ? activeLineIdx : 0;
+        const step = () => {
+          highlightLine(previewIdx, true);
+          const curT = getLineTime(previewIdx, DEMO_DURATION);
+          const pct = Math.min(100, (curT / DEMO_DURATION) * 100);
+          if (lyricsProgressFill) lyricsProgressFill.style.width = pct.toFixed(2) + "%";
+          if (lyricsCurTime) lyricsCurTime.textContent = fmtTime(curT);
+          if (lyricsDurTime) lyricsDurTime.textContent = fmtTime(DEMO_DURATION);
+          previewIdx = (previewIdx + 1) % lyricLines.length;
+        };
+        step();
+        previewTimer = setInterval(step, 1800);
+      }
 
       function updateMusicBtnUI(playing) {
         if (musicBtn) {
@@ -1427,18 +1711,158 @@
         if (lyricsMusicBtn) {
           lyricsMusicBtn.textContent = playing ? "⏸ 暫停 致。熊寶" : "🎵 播放 致。熊寶";
         }
+        if (lyricsEq) {
+          lyricsEq.classList.toggle("is-active", playing || Boolean(previewTimer));
+        }
       }
 
       if (lyricsBtn && lyricsModal) {
-        lyricsBtn.addEventListener("click", () => lyricsModal.classList.add("open"));
-        if (closeLyricsBtn) closeLyricsBtn.addEventListener("click", () => lyricsModal.classList.remove("open"));
+        lyricsBtn.addEventListener("click", () => {
+          lyricsModal.classList.add("open");
+          renderTimeTags();
+          if (bgMusic && bgMusic.paused && !previewTimer && activeLineIdx === -1) {
+            if (lyricsDurTime) lyricsDurTime.textContent = fmtTime(bgMusic.duration || DEMO_DURATION);
+          }
+        });
+        if (closeLyricsBtn) closeLyricsBtn.addEventListener("click", () => {
+          lyricsModal.classList.remove("open");
+          stopPreviewSync();
+        });
         lyricsModal.addEventListener("click", (e) => {
-          if (e.target === lyricsModal) lyricsModal.classList.remove("open");
+          if (e.target === lyricsModal) {
+            lyricsModal.classList.remove("open");
+            stopPreviewSync();
+          }
+        });
+      }
+
+      if (btnToggleCalibrator && lyricsCalibrator) {
+        btnToggleCalibrator.addEventListener("click", () => {
+          calMode = !calMode;
+          lyricsCalibrator.classList.toggle("is-open", calMode);
+          if (lyricsCard) lyricsCard.classList.toggle("is-calibrating", calMode);
+          btnToggleCalibrator.textContent = calMode ? "✕ 關閉對軸" : "🎯 對軸";
+          if (calMode) {
+            stopPreviewSync();
+            calNextIdx = Math.max(0, activeLineIdx);
+            renderTimeTags();
+            updateCalStatus();
+          }
+        });
+      }
+
+      if (btnCalLoadAudio && calAudioInput && bgMusic) {
+        btnCalLoadAudio.addEventListener("click", () => {
+          calAudioInput.value = "";
+          calAudioInput.click();
+        });
+        calAudioInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+          localAudioUrl = URL.createObjectURL(file);
+          bgMusic.src = localAudioUrl;
+          bgMusic.currentTime = 0;
+          calNextIdx = 0;
+          updateCalStatus();
+          showToast(`已載入：${file.name}`);
+          tryPlayMusic(false);
+        });
+      }
+
+      if (btnCalMark) {
+        btnCalMark.addEventListener("click", markCurrentLyricTime);
+      }
+
+      if (btnCalCopy) {
+        btnCalCopy.addEventListener("click", () => {
+          const text = JSON.stringify(lyricTimes);
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast("已複製精準秒數！貼給我就能寫死進網頁 ✨");
+          } catch (err) {
+            showToast("複製失敗，請手動選取");
+          }
+          document.body.removeChild(ta);
+        });
+      }
+
+      if (btnCalReset) {
+        btnCalReset.addEventListener("click", () => {
+          lyricTimes = defaultLyricTimes.slice();
+          calNextIdx = 0;
+          try { localStorage.removeItem(LYRIC_TIME_STORAGE_KEY); } catch (e) {}
+          renderTimeTags();
+          updateCalStatus();
+          showToast("已重設為預設估算秒數");
+        });
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (!calMode || !lyricsModal || !lyricsModal.classList.contains("open")) return;
+        if (e.target.closest("input, textarea")) return;
+        if (e.code === "Space" || e.code === "Enter") {
+          e.preventDefault();
+          markCurrentLyricTime();
+        }
+      });
+
+      if (lyricsPreviewBtn) {
+        lyricsPreviewBtn.addEventListener("click", () => {
+          if (previewTimer) stopPreviewSync();
+          else startPreviewSync();
+        });
+      }
+
+      lyricLines.forEach((line, idx) => {
+        line.addEventListener("click", () => {
+          if (calMode) {
+            calNextIdx = idx;
+            updateCalStatus();
+          }
+          highlightLine(idx, true);
+          if (bgMusic && Number.isFinite(bgMusic.duration) && bgMusic.duration > 0) {
+            bgMusic.currentTime = getLineTime(idx, bgMusic.duration);
+            stopPreviewSync();
+            if (bgMusic.paused) tryPlayMusic(false);
+          } else {
+            previewIdx = idx;
+            const curT = getLineTime(idx, DEMO_DURATION);
+            const pct = Math.min(100, (curT / DEMO_DURATION) * 100);
+            if (lyricsProgressFill) lyricsProgressFill.style.width = pct.toFixed(2) + "%";
+            if (lyricsCurTime) lyricsCurTime.textContent = fmtTime(curT);
+            if (lyricsDurTime) lyricsDurTime.textContent = fmtTime(DEMO_DURATION);
+          }
+        });
+      });
+
+      if (lyricsProgressBar) {
+        lyricsProgressBar.addEventListener("click", (e) => {
+          const rect = lyricsProgressBar.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          if (bgMusic && Number.isFinite(bgMusic.duration) && bgMusic.duration > 0) {
+            bgMusic.currentTime = ratio * bgMusic.duration;
+          } else {
+            const curT = ratio * DEMO_DURATION;
+            const idx = findActiveLineIndex(curT, DEMO_DURATION);
+            previewIdx = idx;
+            highlightLine(idx, true);
+            if (lyricsProgressFill) lyricsProgressFill.style.width = (ratio * 100).toFixed(2) + "%";
+            if (lyricsCurTime) lyricsCurTime.textContent = fmtTime(curT);
+            if (lyricsDurTime) lyricsDurTime.textContent = fmtTime(DEMO_DURATION);
+          }
         });
       }
 
       if (lyricsMusicBtn && bgMusic) {
         lyricsMusicBtn.addEventListener("click", () => {
+          stopPreviewSync();
           if (bgMusic.paused) tryPlayMusic(true);
           else { bgMusic.pause(); updateMusicBtnUI(false); }
         });
@@ -1465,6 +1889,20 @@
         bgMusic.addEventListener("play", () => updateMusicBtnUI(true));
         bgMusic.addEventListener("pause", () => updateMusicBtnUI(false));
         bgMusic.addEventListener("error", () => updateMusicBtnUI(false));
+        bgMusic.addEventListener("loadedmetadata", () => {
+          if (lyricsDurTime && Number.isFinite(bgMusic.duration)) {
+            lyricsDurTime.textContent = fmtTime(bgMusic.duration);
+          }
+        });
+        bgMusic.addEventListener("timeupdate", () => {
+          if (previewTimer || !Number.isFinite(bgMusic.duration) || bgMusic.duration <= 0) return;
+          const ratio = Math.max(0, Math.min(1, bgMusic.currentTime / bgMusic.duration));
+          if (lyricsProgressFill) lyricsProgressFill.style.width = (ratio * 100).toFixed(2) + "%";
+          if (lyricsCurTime) lyricsCurTime.textContent = fmtTime(bgMusic.currentTime);
+          if (lyricsDurTime) lyricsDurTime.textContent = fmtTime(bgMusic.duration);
+          const idx = findActiveLineIndex(bgMusic.currentTime, bgMusic.duration);
+          highlightLine(idx, lyricsModal && lyricsModal.classList.contains("open"));
+        });
 
         // Attempt autoplay on load, then retry on first user interaction if blocked
         tryPlayMusic(false);
