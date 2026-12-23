@@ -640,13 +640,17 @@
     .lyrics-footer {
       flex-wrap: wrap;
     }
+    body:not(.admin-mode) #btnToggleCalibrator,
+    body:not(.admin-mode) .lyrics-calibrator {
+      display: none !important;
+    }
     .lyrics-calibrator {
       display: none; margin-top: 8px; padding: 10px 12px;
       border-radius: 14px; background: rgba(246, 233, 210, 0.45);
       border: 1px dashed rgba(201, 169, 110, 0.65);
       font-size: 12px; color: var(--ink); text-align: center;
     }
-    .lyrics-calibrator.is-open { display: block; }
+    body.admin-mode .lyrics-calibrator.is-open { display: block; }
     .cal-status {
       font-size: 11.5px; color: var(--accent); margin-bottom: 8px;
       min-height: 18px; line-height: 1.4;
@@ -669,7 +673,7 @@
       margin-left: 6px; font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
     }
-    .lyrics-card.is-calibrating .lyric-line-time { display: inline; }
+    body.admin-mode .lyrics-card.is-calibrating .lyric-line-time { display: inline; }
 
     /* Toast */
     .toast {
@@ -678,6 +682,253 @@
       font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 120;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       Upgrade 1: Wax Seal Envelope Opening Ritual
+       ============================================================ */
+    body.envelope-locked { overflow: hidden; }
+    .envelope-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255, 249, 242, 0.96), rgba(242, 224, 214, 0.98) 65%, rgba(230, 212, 204, 1) 100%);
+      padding: 24px;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+    .envelope-overlay.is-opened {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .env-stage {
+      position: relative; width: 320px; max-width: 88vw; height: 220px;
+      perspective: 1100px; cursor: pointer;
+    }
+    .env-body {
+      position: relative; width: 100%; height: 100%;
+      background: linear-gradient(160deg, #FFFDF8 0%, #F7EDE0 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      box-shadow: 0 24px 54px rgba(61, 50, 46, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+    }
+    .env-letter-peek {
+      position: absolute; left: 16px; right: 16px; bottom: 14px; top: 18px;
+      background: #FFFDF9; border: 1px solid rgba(201, 169, 110, 0.35);
+      border-radius: 6px; padding: 18px 16px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+      font-family: "Noto Serif TC", serif; color: var(--ink);
+    }
+    .env-overlay-opening .env-letter-peek {
+      transform: translateY(-68px);
+    }
+    .env-flap {
+      position: absolute; top: 0; left: 0; width: 100%; height: 58%;
+      background: linear-gradient(180deg, #F5E8D8 0%, #EFE0CE 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(61, 50, 46, 0.12);
+    }
+    .env-overlay-opening .env-flap {
+      transform: rotateX(175deg);
+    }
+    .env-front-pocket {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background:
+        linear-gradient(to top right, transparent 49.6%, rgba(201, 169, 110, 0.25) 50%, transparent 50.4%),
+        linear-gradient(to top left, transparent 49.6%, rgba(201, 169, 110, 0.25) 50%, transparent 50.4%);
+    }
+    .env-seal-btn {
+      position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%);
+      width: 68px; height: 68px; border-radius: 50%; z-index: 5;
+      border: 2px solid rgba(255, 244, 236, 0.45);
+      background: radial-gradient(circle at 35% 30%, #D2837B, #9E4942);
+      color: #FFF6EE; font-family: "Cormorant Garamond", serif;
+      box-shadow: 0 8px 20px rgba(158, 73, 66, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; animation: pillPulse 2.2s ease-in-out infinite;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .env-seal-btn strong { font-size: 16px; line-height: 1.05; letter-spacing: 0.06em; }
+    .env-seal-btn span { font-size: 9px; letter-spacing: 0.16em; opacity: 0.9; }
+    .env-overlay-opening .env-seal-btn {
+      transform: translate(-50%, -50%) scale(1.45) rotate(16deg);
+      opacity: 0; animation: none;
+    }
+    .env-to-text {
+      margin-top: 26px; text-align: center;
+      font-family: "Noto Serif TC", serif; color: var(--ink);
+    }
+    .env-to-text .to-main { font-size: 17px; letter-spacing: 0.16em; margin-bottom: 6px; }
+    .env-to-text .to-sub { font-size: 12.5px; color: var(--accent); letter-spacing: 0.14em; }
+
+    /* ============================================================
+       Upgrade 2: Polaroid 3D Flip Back-Side Secret Note
+       ============================================================ */
+    .polaroid-flipper {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-wrap.is-flipped .polaroid-flipper {
+      transform: rotateY(180deg);
+    }
+    .polaroid-front,
+    .polaroid-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .polaroid-back {
+      position: absolute; inset: 0;
+      transform: rotateY(180deg);
+      background-color: #FFFBF3;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 31px,
+        rgba(201, 169, 110, 0.24) 31px,
+        rgba(201, 169, 110, 0.24) 32px
+      );
+      border-radius: 8px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; cursor: pointer;
+    }
+    .polaroid-back-label {
+      font-family: "Cormorant Garamond", serif; font-size: 12px;
+      letter-spacing: 0.24em; color: var(--gold); margin-bottom: 14px;
+    }
+    .polaroid-back-text {
+      font-family: "Noto Serif TC", serif; font-size: 14.5px;
+      line-height: 2.1; color: var(--ink); max-width: 280px;
+    }
+    .polaroid-back-sign {
+      margin-top: 18px; font-family: "Caveat", cursive;
+      font-size: 18px; color: var(--accent);
+    }
+    .flip-hint-chip {
+      margin-top: 6px; display: inline-block;
+      font-size: 10.5px; color: var(--accent); opacity: 0.72;
+      letter-spacing: 0.1em;
+    }
+    body.admin-mode .flip-hint-chip { display: none; }
+    body:not(.admin-mode) .polaroid-front { cursor: pointer; }
+
+    /* ============================================================
+       Upgrade 3: Hidden Typewriter Letter After Blowing Candle
+       ============================================================ */
+    .secret-letter-card {
+      max-height: 0; opacity: 0; overflow: hidden;
+      margin: 0 auto; max-width: 440px;
+      transition: max-height 1s ease, opacity 0.9s ease, margin 0.6s ease;
+    }
+    .secret-letter-card.is-open {
+      max-height: 680px; opacity: 1; margin: 22px auto 10px;
+    }
+    .secret-letter-inner {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF2E8 100%);
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      border-radius: 18px; padding: 22px 20px;
+      box-shadow: 0 12px 28px rgba(61, 50, 46, 0.08);
+      text-align: left; font-family: "Noto Serif TC", serif;
+      font-size: 13.8px; line-height: 2; color: var(--ink);
+    }
+    .secret-letter-inner .letter-head {
+      font-family: "Cormorant Garamond", serif; font-size: 12px;
+      letter-spacing: 0.22em; color: var(--gold); margin-bottom: 10px;
+      text-align: center;
+    }
+    .type-cursor {
+      display: inline-block; width: 1.5px; height: 1em;
+      background: var(--accent); vertical-align: -2px; margin-left: 2px;
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ============================================================
+       Upgrade 4: Lyrics-Synced Ambient Mood Breathing
+       ============================================================ */
+    body.mood-chorus .fairy-bulb {
+      filter: brightness(1.32) saturate(1.2);
+      transform: scale(1.16);
+      transition: filter 0.8s ease, transform 0.8s ease;
+    }
+    body.mood-chorus .reading-progress {
+      box-shadow: 0 0 14px rgba(201, 169, 110, 0.9);
+    }
+    body.mood-outro {
+      filter: brightness(0.95);
+      transition: filter 1.4s ease;
+    }
+    body.mood-outro .fairy-bulb {
+      opacity: 0.4 !important;
+      filter: brightness(0.75);
+      transition: opacity 1.4s ease, filter 1.4s ease;
+    }
+    .mood-vignette {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      opacity: 0; transition: opacity 1.2s ease;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 224, 178, 0.24), transparent 65%);
+    }
+    body.mood-chorus .mood-vignette { opacity: 1; }
+    body.mood-outro .mood-vignette {
+      opacity: 1;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 198, 138, 0.12), rgba(61, 50, 46, 0.16) 95%);
+    }
+
+    /* ============================================================
+       Upgrade 5: Wish Note Box ("寫給明年的願望")
+       ============================================================ */
+    .wish-box-wrap {
+      margin: 26px auto 12px; max-width: 440px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px dashed rgba(201, 169, 110, 0.58);
+      border-radius: 20px; padding: 20px 18px;
+      box-shadow: 0 8px 22px rgba(61, 50, 46, 0.06);
+      text-align: center;
+    }
+    .wish-box-title {
+      font-family: "Noto Serif TC", serif; font-size: 16px;
+      font-weight: 600; color: var(--ink); margin-bottom: 4px;
+    }
+    .wish-box-sub {
+      font-size: 12px; color: var(--ink-soft); margin-bottom: 12px;
+    }
+    .wish-textarea {
+      width: 100%; min-height: 76px; resize: vertical;
+      border-radius: 12px; border: 1px solid rgba(201, 169, 110, 0.45);
+      background: #FFFBF5; padding: 10px 12px;
+      font-family: "Noto Serif TC", serif; font-size: 13.5px; color: var(--ink);
+      outline: none; line-height: 1.7;
+    }
+    .wish-textarea:focus { border-color: var(--accent); }
+    .wish-seal-btn {
+      margin-top: 10px; padding: 9px 20px; border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.6);
+      background: linear-gradient(135deg, #F6E9D2, #F2D7D5);
+      color: var(--ink); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: transform 0.2s ease;
+    }
+    .wish-seal-btn:hover { transform: translateY(-2px); }
+    .wish-saved-card {
+      display: none; background: #FFFBF3;
+      border: 1px solid rgba(223, 172, 168, 0.5);
+      border-radius: 14px; padding: 14px 16px; text-align: left;
+      font-family: "Noto Serif TC", serif; font-size: 13.5px; color: var(--ink);
+      line-height: 1.85;
+    }
+    .wish-saved-card.is-visible { display: block; }
+    .wish-saved-meta {
+      margin-top: 8px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--gold);
+    }
+    .wish-edit-link {
+      background: none; border: none; color: var(--accent);
+      font-size: 11.5px; cursor: pointer; text-decoration: underline;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -689,7 +940,7 @@
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; animation: none !important; transition: none !important; }
       body, body.admin-mode { padding-top: 0 !important; padding-bottom: 0 !important; background: #FAF5EE !important; }
-      .no-print, .admin-bar, .photo-controls, .modal-backdrop, .toast, .reading-progress, .fairy-lights, .scroll-cue, .corner-sticker, .candle-hint, .party-float-layer, .marquee-wrap, .fab-music, .fab-lyrics, #ambientCanvas { display: none !important; }
+      .no-print, .admin-bar, .photo-controls, .modal-backdrop, .toast, .reading-progress, .fairy-lights, .scroll-cue, .corner-sticker, .candle-hint, .party-float-layer, .marquee-wrap, .fab-music, .fab-lyrics, #ambientCanvas, .envelope-overlay, .mood-vignette, .flip-hint-chip, .wish-box-wrap { display: none !important; }
       .hero-date { color: #C9A96E !important; -webkit-text-fill-color: #C9A96E !important; }
       .hero-enter, .reveal { opacity: 1 !important; transform: none !important; }
       .container { max-width: 100%; padding: 10px 18px; }
@@ -698,7 +949,33 @@
     }
   </style>
 </head>
-<body>
+<body class="envelope-locked">
+  <!-- Upgrade 1: Wax Seal Envelope Opening Overlay -->
+  <div class="envelope-overlay no-print" id="envelopeOverlay" role="dialog" aria-modal="true" aria-label="拆封生日信封">
+    <div class="env-stage" id="envelopeStage">
+      <div class="env-body">
+        <div class="env-letter-peek">
+          <div style="font-size:11px; letter-spacing:0.22em; color:#C9A96E;">2026.12.30</div>
+          <div style="font-size:16px; font-weight:600;">給最珍貴的熊寶</div>
+          <div style="font-size:12px; color:#7A6962;">生日快樂 ♪ 致。熊寶</div>
+        </div>
+        <div class="env-front-pocket"></div>
+        <div class="env-flap"></div>
+      </div>
+      <button type="button" class="env-seal-btn" id="envSealBtn" aria-label="輕觸火漆蠟封拆封">
+        <strong>12.30</strong>
+        <span>OPEN</span>
+      </button>
+    </div>
+    <div class="env-to-text">
+      <div class="to-main">To 熊寶 · 2026.12.30</div>
+      <div class="to-sub">請輕觸紅色火漆蠟封拆封 💌</div>
+    </div>
+  </div>
+
+  <!-- Upgrade 4: Ambient Mood Vignette -->
+  <div class="mood-vignette no-print" aria-hidden="true"></div>
+
   <div class="reading-progress no-print" id="readingProgress" aria-hidden="true"></div>
 
   <div class="fairy-lights no-print" aria-hidden="true">
@@ -803,15 +1080,23 @@
       <div class="tape"></div>
       <div class="corner-sticker tr no-print" aria-hidden="true">✦</div>
       <div class="corner-sticker bl no-print" aria-hidden="true">♡</div>
-      <div class="polaroid">
-        <div class="photo-stage" data-photo-id="p1">
-          <div class="photo-blur"></div>
-          <img class="photo-img" src="S__17440772_0.jpg" alt="熊寶回憶 01" />
-          <div class="photo-fallback"><span>找不到 S__17440772_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+      <div class="polaroid-flipper">
+        <div class="polaroid polaroid-front">
+          <div class="photo-stage" data-photo-id="p1">
+            <div class="photo-blur"></div>
+            <img class="photo-img" src="S__17440772_0.jpg" alt="熊寶回憶 01" />
+            <div class="photo-fallback"><span>找不到 S__17440772_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+          </div>
+          <div class="polaroid-caption">
+            <div class="polaroid-stamp">2026.12.30 · NO. 01</div>
+            <div class="polaroid-note">有些夜晚很短，短到我只想把並肩的畫面再拉長一點。</div>
+            <span class="flip-hint-chip no-print">↻ 輕點翻面看悄悄話</span>
+          </div>
         </div>
-        <div class="polaroid-caption">
-          <div class="polaroid-stamp">2026.12.30 · NO. 01</div>
-          <div class="polaroid-note">有些夜晚很短，短到我只想把並肩的畫面再拉長一點。</div>
+        <div class="polaroid-back">
+          <div class="polaroid-back-label">SECRET NOTE · 01</div>
+          <div class="polaroid-back-text">那天其實我一直在偷看你，心裡想著：怎麼會有人連不經意的表情，都這麼溫柔啊。</div>
+          <div class="polaroid-back-sign">— Always remembered</div>
         </div>
       </div>
       <div class="photo-controls no-print" data-ctrl-for="p1"></div>
@@ -829,15 +1114,23 @@
       <div class="tape gold"></div>
       <div class="corner-sticker tr no-print" aria-hidden="true">✧</div>
       <div class="corner-sticker bl no-print" aria-hidden="true">♡</div>
-      <div class="polaroid">
-        <div class="photo-stage" data-photo-id="p2">
-          <div class="photo-blur"></div>
-          <img class="photo-img" src="S__17440774_0.jpg" alt="熊寶回憶 02" />
-          <div class="photo-fallback"><span>找不到 S__17440774_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+      <div class="polaroid-flipper">
+        <div class="polaroid polaroid-front">
+          <div class="photo-stage" data-photo-id="p2">
+            <div class="photo-blur"></div>
+            <img class="photo-img" src="S__17440774_0.jpg" alt="熊寶回憶 02" />
+            <div class="photo-fallback"><span>找不到 S__17440774_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+          </div>
+          <div class="polaroid-caption">
+            <div class="polaroid-stamp">2026.12.30 · NO. 02</div>
+            <div class="polaroid-note">你安靜看著鏡頭的樣子，總讓我覺得世界好像也跟著慢了下來。</div>
+            <span class="flip-hint-chip no-print">↻ 輕點翻面看悄悄話</span>
+          </div>
         </div>
-        <div class="polaroid-caption">
-          <div class="polaroid-stamp">2026.12.30 · NO. 02</div>
-          <div class="polaroid-note">你安靜看著鏡頭的樣子，總讓我覺得世界好像也跟著慢了下來。</div>
+        <div class="polaroid-back">
+          <div class="polaroid-back-label">SECRET NOTE · 02</div>
+          <div class="polaroid-back-text">每次跟你道別後，我都會在回去的路上回想剛才說過的每一句話，覺得有點捨不得。</div>
+          <div class="polaroid-back-sign">— Missing you gently</div>
         </div>
       </div>
       <div class="photo-controls no-print" data-ctrl-for="p2"></div>
@@ -908,15 +1201,23 @@
       <div class="tape mist"></div>
       <div class="corner-sticker tr no-print" aria-hidden="true">✦</div>
       <div class="corner-sticker bl no-print" aria-hidden="true">♡</div>
-      <div class="polaroid">
-        <div class="photo-stage" data-photo-id="p3">
-          <div class="photo-blur"></div>
-          <img class="photo-img" src="S__17440776_0.jpg" alt="熊寶回憶 03" />
-          <div class="photo-fallback"><span>找不到 S__17440776_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+      <div class="polaroid-flipper">
+        <div class="polaroid polaroid-front">
+          <div class="photo-stage" data-photo-id="p3">
+            <div class="photo-blur"></div>
+            <img class="photo-img" src="S__17440776_0.jpg" alt="熊寶回憶 03" />
+            <div class="photo-fallback"><span>找不到 S__17440776_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+          </div>
+          <div class="polaroid-caption">
+            <div class="polaroid-stamp">2026.12.30 · NO. 03</div>
+            <div class="polaroid-note">你抱著小熊的那一秒，溫柔得讓人有點捨不得移開眼睛。</div>
+            <span class="flip-hint-chip no-print">↻ 輕點翻面看悄悄話</span>
+          </div>
         </div>
-        <div class="polaroid-caption">
-          <div class="polaroid-stamp">2026.12.30 · NO. 03</div>
-          <div class="polaroid-note">你抱著小熊的那一秒，溫柔得讓人有點捨不得移開眼睛。</div>
+        <div class="polaroid-back">
+          <div class="polaroid-back-label">SECRET NOTE · 03</div>
+          <div class="polaroid-back-text">希望以後在你孤單的時候，這份記憶能像一隻溫暖的小熊一樣，安靜陪著你。</div>
+          <div class="polaroid-back-sign">— Soft &amp; warm</div>
         </div>
       </div>
       <div class="photo-controls no-print" data-ctrl-for="p3"></div>
@@ -926,15 +1227,23 @@
       <div class="tape"></div>
       <div class="corner-sticker tr no-print" aria-hidden="true">✧</div>
       <div class="corner-sticker bl no-print" aria-hidden="true">♡</div>
-      <div class="polaroid">
-        <div class="photo-stage" data-photo-id="p4">
-          <div class="photo-blur"></div>
-          <img class="photo-img" src="S__17440771_0.jpg" alt="熊寶回憶 04" />
-          <div class="photo-fallback"><span>找不到 S__17440771_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+      <div class="polaroid-flipper">
+        <div class="polaroid polaroid-front">
+          <div class="photo-stage" data-photo-id="p4">
+            <div class="photo-blur"></div>
+            <img class="photo-img" src="S__17440771_0.jpg" alt="熊寶回憶 04" />
+            <div class="photo-fallback"><span>找不到 S__17440771_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+          </div>
+          <div class="polaroid-caption">
+            <div class="polaroid-stamp">2026.12.30 · NO. 04</div>
+            <div class="polaroid-note">燈光會熄滅，節日會過去，但這張合照裡的溫度不會退色。</div>
+            <span class="flip-hint-chip no-print">↻ 輕點翻面看悄悄話</span>
+          </div>
         </div>
-        <div class="polaroid-caption">
-          <div class="polaroid-stamp">2026.12.30 · NO. 04</div>
-          <div class="polaroid-note">燈光會熄滅，節日會過去，但這張合照裡的溫度不會退色。</div>
+        <div class="polaroid-back">
+          <div class="polaroid-back-label">SECRET NOTE · 04</div>
+          <div class="polaroid-back-text">我們也許不能保證永遠在同一條路上，但我真的很高興，曾經有這麼燦爛的並肩。</div>
+          <div class="polaroid-back-sign">— Thank you</div>
         </div>
       </div>
       <div class="photo-controls no-print" data-ctrl-for="p4"></div>
@@ -971,15 +1280,23 @@
       <div class="tape gold"></div>
       <div class="corner-sticker tr no-print" aria-hidden="true">✦</div>
       <div class="corner-sticker bl no-print" aria-hidden="true">♡</div>
-      <div class="polaroid">
-        <div class="photo-stage" data-photo-id="p5">
-          <div class="photo-blur"></div>
-          <img class="photo-img" src="S__17440773_0.jpg" alt="熊寶回憶 05" />
-          <div class="photo-fallback"><span>找不到 S__17440773_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+      <div class="polaroid-flipper">
+        <div class="polaroid polaroid-front">
+          <div class="photo-stage" data-photo-id="p5">
+            <div class="photo-blur"></div>
+            <img class="photo-img" src="S__17440773_0.jpg" alt="熊寶回憶 05" />
+            <div class="photo-fallback"><span>找不到 S__17440773_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+          </div>
+          <div class="polaroid-caption">
+            <div class="polaroid-stamp">2026.12.30 · NO. 05</div>
+            <div class="polaroid-note">你比出愛心的時候，其實已經偷走了我最容易心軟的那一塊。</div>
+            <span class="flip-hint-chip no-print">↻ 輕點翻面看悄悄話</span>
+          </div>
         </div>
-        <div class="polaroid-caption">
-          <div class="polaroid-stamp">2026.12.30 · NO. 05</div>
-          <div class="polaroid-note">你比出愛心的時候，其實已經偷走了我最容易心軟的那一塊。</div>
+        <div class="polaroid-back">
+          <div class="polaroid-back-label">SECRET NOTE · 05</div>
+          <div class="polaroid-back-text">你不用總是那麼堅強，偶爾想休息、想撒嬌，都值得被好好對待。</div>
+          <div class="polaroid-back-sign">— Be gentle to yourself</div>
         </div>
       </div>
       <div class="photo-controls no-print" data-ctrl-for="p5"></div>
@@ -1001,15 +1318,23 @@
       <div class="tape mist"></div>
       <div class="corner-sticker tr no-print" aria-hidden="true">✧</div>
       <div class="corner-sticker bl no-print" aria-hidden="true">♡</div>
-      <div class="polaroid">
-        <div class="photo-stage" data-photo-id="p6">
-          <div class="photo-blur"></div>
-          <img class="photo-img" src="S__17440775_0.jpg" alt="熊寶回憶 06" />
-          <div class="photo-fallback"><span>找不到 S__17440775_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+      <div class="polaroid-flipper">
+        <div class="polaroid polaroid-front">
+          <div class="photo-stage" data-photo-id="p6">
+            <div class="photo-blur"></div>
+            <img class="photo-img" src="S__17440775_0.jpg" alt="熊寶回憶 06" />
+            <div class="photo-fallback"><span>找不到 S__17440775_0.jpg</span><small>請確認照片與 index.html 位於同一資料夾</small></div>
+          </div>
+          <div class="polaroid-caption">
+            <div class="polaroid-stamp">2026.12.30 · NO. 06</div>
+            <div class="polaroid-note">生日快樂，熊寶。謝謝你出現在我的故事裡，而且剛剛好是你。</div>
+            <span class="flip-hint-chip no-print">↻ 輕點翻面看悄悄話</span>
+          </div>
         </div>
-        <div class="polaroid-caption">
-          <div class="polaroid-stamp">2026.12.30 · NO. 06</div>
-          <div class="polaroid-note">生日快樂，熊寶。謝謝你出現在我的故事裡，而且剛剛好是你。</div>
+        <div class="polaroid-back">
+          <div class="polaroid-back-label">SECRET NOTE · 06</div>
+          <div class="polaroid-back-text">祝你往後的每一天，都能遇見真正懂你的人，幸福像煙火一樣替你閃耀。</div>
+          <div class="polaroid-back-sign">— 2026.12.30</div>
         </div>
       </div>
       <div class="photo-controls no-print" data-ctrl-for="p6"></div>
@@ -1180,6 +1505,32 @@
       </button>
       <div class="big-wish">祝熊寶 12.30 生日快樂</div>
       <div class="end-note" id="wishNoteText">願往後每一個想念你的日子，最後都能見面。</div>
+
+      <!-- Upgrade 3: Hidden Typewriter Letter (opens after blowing out candle) -->
+      <div class="secret-letter-card no-print" id="secretLetterCard" aria-live="polite">
+        <div class="secret-letter-inner">
+          <div class="letter-head">A QUIET LETTER · 寫在燭火熄滅之後</div>
+          <div id="secretLetterBody"></div>
+        </div>
+      </div>
+
+      <!-- Upgrade 5: Wish Note Box ("寫給明年的願望") -->
+      <div class="wish-box-wrap no-print" id="wishBoxWrap">
+        <div class="wish-box-title">💌 寫給明年的願望</div>
+        <div class="wish-box-sub">把今年的生日願望封存起來，只保存在妳的瀏覽器裡</div>
+        <div id="wishInputArea">
+          <textarea class="wish-textarea" id="wishTextarea" placeholder="親愛的熊寶，今年想許下什麼願望呢？"></textarea>
+          <button type="button" class="wish-seal-btn" id="btnSealWish">🔒 封存我的願望</button>
+        </div>
+        <div class="wish-saved-card" id="wishSavedCard">
+          <div id="wishSavedText"></div>
+          <div class="wish-saved-meta">
+            <span id="wishSavedDate"></span>
+            <button type="button" class="wish-edit-link" id="btnEditWish">重新寫一張</button>
+          </div>
+        </div>
+      </div>
+
       <small>FOR MY DEAREST · 2026.12.30</small>
       <button type="button" class="footer-admin-link no-print" id="footerAdminBtn">🔒 管理模式</button>
     </footer>
@@ -1562,6 +1913,20 @@
       const DEMO_DURATION = 306; // 05:06
       const LYRIC_TIME_STORAGE_KEY = "bear_lyrics_times_v2";
 
+      function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      }
+
+      function findActiveLineIndex(curTime, totalDur) {
+        let idx = -1;
+        for (let i = 0; i < lyricLines.length; i++) {
+          if (curTime >= getLineTime(i, totalDur)) idx = i;
+          else break;
+        }
+        return idx;
+      }
+
       // 已套用實測對軸的精準歌詞時間軸（秒）
       const defaultLyricTimes = [
         // 主歌前段 (2 lines)
@@ -1642,26 +2007,26 @@
         const base = lyricTimes[idx] !== undefined ? lyricTimes[idx] : (idx / lyricLines.length) * DEMO_DURATION;
         return (base / DEMO_DURATION) * dur;
       }
-
-      function findActiveLineIndex(curSec, totalDur) {
-        let found = 0;
-        for (let i = 0; i < lyricLines.length; i++) {
-          if (curSec >= getLineTime(i, totalDur)) found = i;
-          else break;
+      function updateAmbientMoodByLine(idx) {
+        if (idx >= 40) {
+          document.body.classList.remove("mood-chorus");
+          document.body.classList.add("mood-outro");
+        } else if (
+          (idx >= 10 && idx <= 15) ||
+          (idx >= 24 && idx <= 29) ||
+          (idx >= 34 && idx <= 39)
+        ) {
+          document.body.classList.remove("mood-outro");
+          document.body.classList.add("mood-chorus");
+        } else {
+          document.body.classList.remove("mood-chorus", "mood-outro");
         }
-        return found;
-      }
-
-      function fmtTime(sec) {
-        if (!Number.isFinite(sec) || sec < 0) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${String(s).padStart(2, "0")}`;
       }
 
       function highlightLine(idx, shouldScroll = true) {
         if (idx === activeLineIdx) return;
         activeLineIdx = idx;
+        updateAmbientMoodByLine(idx);
         lyricLines.forEach((el, i) => {
           el.classList.toggle("is-active", i === idx);
           el.classList.toggle("is-past", idx >= 0 && i < idx);
@@ -1737,7 +2102,16 @@
       }
 
       if (btnToggleCalibrator && lyricsCalibrator) {
+        function closeCalibrator() {
+          calMode = false;
+          lyricsCalibrator.classList.remove("is-open");
+          if (lyricsCard) lyricsCard.classList.remove("is-calibrating");
+          btnToggleCalibrator.textContent = "🎯 對軸";
+        }
+        window.closeLyricsCalibrator = closeCalibrator;
+
         btnToggleCalibrator.addEventListener("click", () => {
+          if (!document.body.classList.contains("admin-mode")) return;
           calMode = !calMode;
           lyricsCalibrator.classList.toggle("is-open", calMode);
           if (lyricsCard) lyricsCard.classList.toggle("is-calibrating", calMode);
@@ -1805,7 +2179,7 @@
       }
 
       window.addEventListener("keydown", (e) => {
-        if (!calMode || !lyricsModal || !lyricsModal.classList.contains("open")) return;
+        if (!calMode || !document.body.classList.contains("admin-mode") || !lyricsModal || !lyricsModal.classList.contains("open")) return;
         if (e.target.closest("input, textarea")) return;
         if (e.code === "Space" || e.code === "Enter") {
           e.preventDefault();
@@ -1822,7 +2196,7 @@
 
       lyricLines.forEach((line, idx) => {
         line.addEventListener("click", () => {
-          if (calMode) {
+          if (calMode && document.body.classList.contains("admin-mode")) {
             calNextIdx = idx;
             updateCalStatus();
           }
@@ -1904,6 +2278,11 @@
           highlightLine(idx, lyricsModal && lyricsModal.classList.contains("open"));
         });
 
+        // Expose helper so the wax seal envelope ritual can start playback cleanly
+        window.playBearSong = function () {
+          tryPlayMusic(false);
+        };
+
         // Attempt autoplay on load, then retry on first user interaction if blocked
         tryPlayMusic(false);
         const unlockOnFirstTap = () => {
@@ -1951,6 +2330,29 @@
       const cakeBtn = document.getElementById("cakeCandleBtn");
       const candleHint = document.getElementById("candleHint");
       const wishNote = document.getElementById("wishNoteText");
+      const secretLetterCard = document.getElementById("secretLetterCard");
+      const secretLetterBody = document.getElementById("secretLetterBody");
+      const SECRET_LETTER_TEXT =
+        "熊寶：\n\n謝謝你把這封信看到最後。\n\n在你面前，我總想把最輕鬆、最熱鬧的樣子留給你，好像這樣就能把心裡那些捨不得，悄悄藏起來。\n\n但其實我懂你的敏感，也懂你偶爾不說出口的孤單。你不用總是表現得那麼堅強，那些沒被世界接住的情緒，在我這裡永遠都有位置。\n\n雖然很捨不得今天的燈火終究會熄滅，但只要你需要的時候，我一直都在你轉身就看得到的地方。\n\n「生日快樂，我最珍貴的熊寶。願你往後走過的每一段路，都比今天更輕盈、更自由，也別忘了，一直有人這樣深深地祝福著你。」\n\n— 2026.12.30";
+      let typeTimer = null;
+
+      function startTypewriterLetter() {
+        if (!secretLetterCard || !secretLetterBody) return;
+        secretLetterCard.classList.add("is-open");
+        if (typeTimer) clearInterval(typeTimer);
+        secretLetterBody.innerHTML = '<span class="type-cursor"></span>';
+        let i = 0;
+        typeTimer = setInterval(() => {
+          i++;
+          const slice = SECRET_LETTER_TEXT.slice(0, i).replace(/\n/g, "<br>");
+          secretLetterBody.innerHTML = slice + (i < SECRET_LETTER_TEXT.length ? '<span class="type-cursor"></span>' : "");
+          if (i >= SECRET_LETTER_TEXT.length) {
+            clearInterval(typeTimer);
+            typeTimer = null;
+          }
+        }, 42);
+      }
+
       if (cakeBtn) {
         cakeBtn.addEventListener("click", () => {
           const blown = cakeBtn.classList.toggle("is-blown");
@@ -1960,13 +2362,122 @@
             if (typeof window.launchBirthdayConfetti === "function") {
               window.launchBirthdayConfetti();
             }
-            showToast("許願成功！願妳的每個願望都實現 ✨");
+            startTypewriterLetter();
+            showToast("許願成功！底下有一封悄悄浮現的信 ✨");
           } else {
             if (candleHint) candleHint.textContent = "點一下吹熄蠟燭許願 ✨";
             if (wishNote) wishNote.textContent = "願往後每一個想念你的日子，最後都能見面。";
+            if (secretLetterCard) secretLetterCard.classList.remove("is-open");
+            if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
           }
         });
       }
+    })();
+
+    /* 5b. Wax Seal Envelope Opening, Polaroid 3D Flip & Wish Box */
+    (function () {
+      // Upgrade 1: Wax Seal Envelope Opening Ritual
+      const overlay = document.getElementById("envelopeOverlay");
+      const stage = document.getElementById("envelopeStage");
+      const sealBtn = document.getElementById("envSealBtn");
+      let opened = false;
+
+      function openEnvelope() {
+        if (opened || !overlay) return;
+        opened = true;
+        overlay.classList.add("env-overlay-opening");
+        if (typeof window.playBearSong === "function") {
+          window.playBearSong();
+        }
+        setTimeout(() => {
+          overlay.classList.add("is-opened");
+          document.body.classList.remove("envelope-locked");
+          if (typeof window.launchBirthdayConfetti === "function") {
+            window.launchBirthdayConfetti();
+          }
+        }, 780);
+      }
+      if (sealBtn) sealBtn.addEventListener("click", (e) => { e.stopPropagation(); openEnvelope(); });
+      if (stage) stage.addEventListener("click", openEnvelope);
+
+      // Upgrade 2: Polaroid 3D Flip (disabled in admin-mode so drag/edit still works)
+      document.querySelectorAll(".polaroid-wrap").forEach((wrap) => {
+        const front = wrap.querySelector(".polaroid-front");
+        const back = wrap.querySelector(".polaroid-back");
+        if (front) {
+          front.addEventListener("click", (e) => {
+            if (document.body.classList.contains("admin-mode")) return;
+            if (e.target.closest("button, input")) return;
+            wrap.classList.toggle("is-flipped");
+          });
+        }
+        if (back) {
+          back.addEventListener("click", () => {
+            if (document.body.classList.contains("admin-mode")) return;
+            wrap.classList.toggle("is-flipped");
+          });
+        }
+      });
+
+      // Upgrade 5: Wish Note Box ("寫給明年的願望") persisted in localStorage
+      const WISH_KEY = "bear_next_year_wish_v1";
+      const wishInputArea = document.getElementById("wishInputArea");
+      const wishTextarea = document.getElementById("wishTextarea");
+      const btnSealWish = document.getElementById("btnSealWish");
+      const wishSavedCard = document.getElementById("wishSavedCard");
+      const wishSavedText = document.getElementById("wishSavedText");
+      const wishSavedDate = document.getElementById("wishSavedDate");
+      const btnEditWish = document.getElementById("btnEditWish");
+
+      function renderSavedWish() {
+        try {
+          const data = JSON.parse(localStorage.getItem(WISH_KEY) || "null");
+          if (data && data.text) {
+            if (wishInputArea) wishInputArea.style.display = "none";
+            if (wishSavedCard) wishSavedCard.classList.add("is-visible");
+            if (wishSavedText) wishSavedText.textContent = data.text;
+            if (wishSavedDate) wishSavedDate.textContent = `封存於 ${data.date || "2026.12.30"}`;
+            return;
+          }
+        } catch (e) {}
+        if (wishInputArea) wishInputArea.style.display = "block";
+        if (wishSavedCard) wishSavedCard.classList.remove("is-visible");
+      }
+
+      if (btnSealWish && wishTextarea) {
+        btnSealWish.addEventListener("click", () => {
+          const val = (wishTextarea.value || "").trim();
+          if (!val) {
+            showToast("先寫下一個小小的願望吧 ✨");
+            wishTextarea.focus();
+            return;
+          }
+          const now = new Date();
+          const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+          try {
+            localStorage.setItem(WISH_KEY, JSON.stringify({ text: val, date: dateStr }));
+          } catch (e) {}
+          renderSavedWish();
+          if (typeof window.launchBirthdayConfetti === "function") {
+            window.launchBirthdayConfetti();
+          }
+          showToast("願望已溫柔封存 💌");
+        });
+      }
+
+      if (btnEditWish && wishTextarea) {
+        btnEditWish.addEventListener("click", () => {
+          try {
+            const data = JSON.parse(localStorage.getItem(WISH_KEY) || "null");
+            if (data && data.text) wishTextarea.value = data.text;
+          } catch (e) {}
+          if (wishInputArea) wishInputArea.style.display = "block";
+          if (wishSavedCard) wishSavedCard.classList.remove("is-visible");
+          wishTextarea.focus();
+        });
+      }
+
+      renderSavedWish();
     })();
 
     /* 6. Admin Password Mode (1230) & Polaroid Photo Engine */
@@ -2041,6 +2552,9 @@
       if (btnExitAdmin) {
         btnExitAdmin.addEventListener("click", () => {
           document.body.classList.remove("admin-mode");
+          if (typeof window.closeLyricsCalibrator === "function") {
+            window.closeLyricsCalibrator();
+          }
           showToast("已切換回純預覽模式");
         });
       }
