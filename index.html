@@ -484,6 +484,15 @@
     }
     .fab-music:hover { transform: translateY(-2px) scale(1.05); }
     .fab-music.is-playing { background: linear-gradient(135deg, #F2D7D5, #F6E9D2); animation: pillPulse 1.4s ease-in-out infinite; }
+    .fab-lyrics {
+      position: fixed; right: 18px; bottom: 172px;
+      background: rgba(255, 253, 249, 0.94); color: var(--ink);
+      border: 1.5px solid rgba(223, 172, 168, 0.72); padding: 8px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 500; box-shadow: 0 8px 18px rgba(184, 107, 100, 0.2);
+      cursor: pointer; z-index: 50; display: flex; align-items: center; gap: 5px;
+      backdrop-filter: blur(6px); transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fab-lyrics:hover { transform: translateY(-2px) scale(1.05); background: #FFF5F4; }
     .fab-admin {
       position: fixed; left: 16px; bottom: 20px; background: rgba(255, 253, 249, 0.88);
       color: var(--ink-soft); border: 1px solid rgba(201, 169, 110, 0.4); padding: 9px 13px;
@@ -518,6 +527,56 @@
     }
     .modal-actions button.confirm { background: var(--accent); color: #FFF; border-color: var(--accent); }
 
+    /* Lyrics Modal */
+    .lyrics-card {
+      width: 100%; max-width: 420px; max-height: 82vh;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF3EC 100%);
+      border-radius: 24px; padding: 24px 20px 18px; position: relative;
+      box-shadow: 0 22px 50px rgba(61, 50, 46, 0.28);
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .lyrics-close {
+      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+      border-radius: 50%; border: 1px solid rgba(201, 169, 110, 0.45);
+      background: rgba(255, 255, 255, 0.85); color: var(--ink-soft);
+      font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .lyrics-close:hover { background: var(--blush); color: var(--ink); }
+    .lyrics-header {
+      text-align: center; padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(201, 169, 110, 0.5); margin-bottom: 14px;
+    }
+    .lyrics-eyebrow {
+      font-family: "Cormorant Garamond", serif; font-size: 11px;
+      letter-spacing: 0.24em; color: var(--gold); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .lyrics-header h3 {
+      font-family: "Noto Serif TC", serif; font-size: 22px; color: var(--ink); letter-spacing: 0.14em;
+    }
+    .lyrics-body {
+      overflow-y: auto; padding: 4px 6px 12px; text-align: center;
+      font-family: "Noto Serif TC", serif; font-size: 14px; line-height: 2;
+      color: var(--ink); -webkit-overflow-scrolling: touch;
+    }
+    .lyrics-stanza { margin-bottom: 18px; }
+    .lyrics-stanza.chorus {
+      background: rgba(242, 215, 213, 0.28); border-radius: 14px;
+      padding: 12px 10px; border: 1px solid rgba(223, 172, 168, 0.35);
+    }
+    .lyrics-stanza.outro {
+      color: var(--accent); font-weight: 500; margin-bottom: 4px;
+    }
+    .lyrics-footer {
+      padding-top: 10px; border-top: 1px dashed rgba(201, 169, 110, 0.4);
+      display: flex; justify-content: center; gap: 8px;
+    }
+    .lyrics-footer button {
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; cursor: pointer;
+      border: 1px solid rgba(201, 169, 110, 0.55); background: linear-gradient(135deg, #F6E9D2, #F2D7D5);
+      color: var(--ink); font-weight: 500;
+    }
+
     /* Toast */
     .toast {
       position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%) translateY(16px);
@@ -536,7 +595,7 @@
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; animation: none !important; transition: none !important; }
       body, body.admin-mode { padding-top: 0 !important; padding-bottom: 0 !important; background: #FAF5EE !important; }
-      .no-print, .admin-bar, .photo-controls, .modal-backdrop, .toast, .reading-progress, .fairy-lights, .scroll-cue, .corner-sticker, .candle-hint, .party-float-layer, .marquee-wrap, .fab-music, #ambientCanvas { display: none !important; }
+      .no-print, .admin-bar, .photo-controls, .modal-backdrop, .toast, .reading-progress, .fairy-lights, .scroll-cue, .corner-sticker, .candle-hint, .party-float-layer, .marquee-wrap, .fab-music, .fab-lyrics, #ambientCanvas { display: none !important; }
       .hero-date { color: #C9A96E !important; -webkit-text-fill-color: #C9A96E !important; }
       .hero-enter, .reveal { opacity: 1 !important; transform: none !important; }
       .container { max-width: 100%; padding: 10px 18px; }
@@ -1036,9 +1095,87 @@
   <audio id="bgMusic" src="bgm.mp3" loop autoplay preload="auto"></audio>
 
   <button type="button" class="fab-admin no-print" id="fabAdminBtn">🔒 管理</button>
-  <button type="button" class="fab-music no-print" id="fabMusicBtn">🎵 播放音樂</button>
+  <button type="button" class="fab-lyrics no-print" id="fabLyricsBtn">📜 看歌詞</button>
+  <button type="button" class="fab-music no-print" id="fabMusicBtn">🎵 播放 致。熊寶</button>
   <button type="button" class="fab-confetti no-print" id="fabConfettiBtn">🎉 放彩帶</button>
   <button type="button" class="fab-pdf no-print" onclick="window.print()">🖨️ 儲存為 PDF</button>
+
+  <div class="modal-backdrop no-print" id="lyricsModal" role="dialog" aria-modal="true" aria-labelledby="lyricsModalTitle">
+    <div class="lyrics-card">
+      <button type="button" class="lyrics-close" id="btnCloseLyrics" aria-label="關閉歌詞">✕</button>
+      <div class="lyrics-header">
+        <div class="lyrics-eyebrow">Original Song · For Bear Baby</div>
+        <h3 id="lyricsModalTitle">致。熊寶</h3>
+      </div>
+      <div class="lyrics-body">
+        <div class="lyrics-stanza">
+          燈光閃耀，眼眶閃過淚的倒影<br />
+          你的名字，依舊在我心底溫熱安靜
+        </div>
+        <div class="lyrics-stanza">
+          今年燭火，搖曳燃燒著漫長<br />
+          每個願望，悄悄繞進你臉龐<br />
+          陪伴時光，像細雨後的晴朗<br />
+          心底的話，卻始終沒能講<br />
+          舊日光芒，陪我們遊走四方<br />
+          終究還是，奔向各自的遠方
+        </div>
+        <div class="lyrics-stanza">
+          你眼裡，那抹淡淡的哀傷<br />
+          舉杯祝福，淚意無法抵擋
+        </div>
+        <div class="lyrics-stanza chorus">
+          生日快樂，這一句輕聲給熊寶<br />
+          往後餘生，都變成心底的記號<br />
+          失眠夜裡，為你點亮一道微光<br />
+          我的祝福，陪著你闖向遠方<br />
+          就算轉身，也緊記你所有模樣<br />
+          生日快樂，是我最後給你的歌唱
+        </div>
+        <div class="lyrics-stanza">
+          風把心願，捲向不同的天空<br />
+          我們明白，再回頭已沒可能<br />
+          你會擁有，新陽光遼闊希望<br />
+          而我遠遠，守護你平安無恙<br />
+          相片泛黃，那笑臉逐漸淡去<br />
+          揮別那刻，淚光讓昨日迷離
+        </div>
+        <div class="lyrics-stanza">
+          曾緊握的手，明天終究分開<br />
+          但守護你，是我不變的期待
+        </div>
+        <div class="lyrics-stanza chorus">
+          生日快樂，這一句輕聲給熊寶<br />
+          往後餘生，都變成心底的記號<br />
+          失眠夜裡，為你點亮一道微光<br />
+          我的祝福，陪著你闖向遠方<br />
+          就算轉身，也緊記你所有模樣<br />
+          生日快樂，是我最後給你的歌唱
+        </div>
+        <div class="lyrics-stanza">
+          如果孤單夜裡，抬頭望著星空<br />
+          請相信我，默默守護你夢中<br />
+          願你有天，遇見真正懂你的人<br />
+          幸福如煙火，為你閃耀光芒
+        </div>
+        <div class="lyrics-stanza chorus">
+          生日快樂，這一句輕聲給熊寶<br />
+          往後餘生，都變成心底的記號<br />
+          失眠夜裡，為你點亮一道微光<br />
+          我的祝福，陪著你闖向遠方<br />
+          就算轉身，也緊記你所有模樣<br />
+          生日快樂，是我最後給你的歌唱
+        </div>
+        <div class="lyrics-stanza outro">
+          燭火熄滅，願希望在心底發芽<br />
+          再見了熊寶，往後沒我，也要好好的啊
+        </div>
+      </div>
+      <div class="lyrics-footer">
+        <button type="button" id="btnLyricsToggleMusic">🎵 播放 致。熊寶</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop no-print" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <div class="modal-card">
@@ -1277,328 +1414,524 @@
 
       const bgMusic = document.getElementById("bgMusic");
       const musicBtn = document.getElementById("fabMusicBtn");
+      const lyricsBtn = document.getElementById("fabLyricsBtn");
+      const lyricsModal = document.getElementById("lyricsModal");
+      const closeLyricsBtn = document.getElementById("btnCloseLyrics");
+      const lyricsMusicBtn = document.getElementById("btnLyricsToggleMusic");
 
       function updateMusicBtnUI(playing) {
-        if (!musicBtn) return;
-        musicBtn.classList.toggle("is-playing", playing);
-        musicBtn.textContent = playing ? "🎶 播放中" : "🎵 播放音樂";
+        if (musicBtn) {
+          musicBtn.classList.toggle("is-playing", playing);
+          musicBtn.textContent = playing ? "🎶 致。熊寶 播放中" : "🎵 播放 致。熊寶";
+        }
+        if (lyricsMusicBtn) {
+          lyricsMusicBtn.textContent = playing ? "⏸ 暫停 致。熊寶" : "🎵 播放 致。熊寶";
+        }
+      }
+
+      if (lyricsBtn && lyricsModal) {
+        lyricsBtn.addEventListener("click", () => lyricsModal.classList.add("open"));
+        if (closeLyricsBtn) closeLyricsBtn.addEventListener("click", () => lyricsModal.classList.remove("open"));
+        lyricsModal.addEventListener("click", (e) => {
+          if (e.target === lyricsModal) lyricsModal.classList.remove("open");
+        });
+      }
+
+      if (lyricsMusicBtn && bgMusic) {
+        lyricsMusicBtn.addEventListener("click", () => {
+          if (bgMusic.paused) tryPlayMusic(true);
+          else { bgMusic.pause(); updateMusicBtnUI(false); }
+        });
       }
 
       function tryPlayMusic(withConfetti = false) {
         if (!bgMusic) return;
         const p = bgMusic.play();
-        if (p !== undefined) {
+        if (p && typeof p.then === "function") {
           p.then(() => {
             updateMusicBtnUI(true);
-            if (withConfetti && typeof window.launchBirthdayConfetti === "function") window.launchBirthdayConfetti();
-          }).catch(() => updateMusicBtnUI(false));
+            if (withConfetti && typeof window.launchBirthdayConfetti === "function") {
+              window.launchBirthdayConfetti();
+            }
+          }).catch(() => {
+            updateMusicBtnUI(false);
+          });
+        } else {
+          updateMusicBtnUI(!bgMusic.paused);
         }
       }
 
       if (bgMusic) {
-        bgMusic.volume = 0.7;
         bgMusic.addEventListener("play", () => updateMusicBtnUI(true));
         bgMusic.addEventListener("pause", () => updateMusicBtnUI(false));
-        window.addEventListener("load", () => tryPlayMusic(false));
-        tryPlayMusic(false);
+        bgMusic.addEventListener("error", () => updateMusicBtnUI(false));
 
-        const unlockAutoplay = (e) => {
-          if (e.target.closest("#fabMusicBtn")) return;
+        // Attempt autoplay on load, then retry on first user interaction if blocked
+        tryPlayMusic(false);
+        const unlockOnFirstTap = () => {
           if (bgMusic.paused) tryPlayMusic(false);
-          if (!bgMusic.paused) {
-            document.removeEventListener("pointerdown", unlockAutoplay);
-            document.removeEventListener("touchstart", unlockAutoplay);
-          }
+          window.removeEventListener("pointerdown", unlockOnFirstTap);
         };
-        document.addEventListener("pointerdown", unlockAutoplay, { passive: true });
-        document.addEventListener("touchstart", unlockAutoplay, { passive: true });
+        window.addEventListener("pointerdown", unlockOnFirstTap, { once: true });
       }
 
       if (musicBtn && bgMusic) {
         musicBtn.addEventListener("click", () => {
-          if (bgMusic.paused) tryPlayMusic(true);
-          else { bgMusic.pause(); updateMusicBtnUI(false); }
+          if (bgMusic.paused) {
+            tryPlayMusic(true);
+          } else {
+            bgMusic.pause();
+            updateMusicBtnUI(false);
+          }
         });
       }
     })();
 
-    /* 4. Admin Password Mode (1230) & Polaroid Editor with localStorage */
-    (function () {
-      const ADMIN_PASS = "1230";
-      const STORAGE_KEY = "aina_birthday_zine_2026_photos_v1";
+    /* 4. Toast helper */
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
 
-      const modal = document.getElementById("adminModal");
+    /* 5. Confetti button & interactive birthday cake candle */
+    (function () {
+      const confettiBtn = document.getElementById("fabConfettiBtn");
+      if (confettiBtn) {
+        confettiBtn.addEventListener("click", () => {
+          if (typeof window.launchBirthdayConfetti === "function") {
+            window.launchBirthdayConfetti();
+          }
+          showToast("熊寶 12.30 生日快樂！🎉");
+        });
+      }
+
+      const cakeBtn = document.getElementById("cakeCandleBtn");
+      const candleHint = document.getElementById("candleHint");
+      const wishNote = document.getElementById("wishNoteText");
+      if (cakeBtn) {
+        cakeBtn.addEventListener("click", () => {
+          const blown = cakeBtn.classList.toggle("is-blown");
+          if (blown) {
+            if (candleHint) candleHint.textContent = "點一下重新點亮蠟燭 🕯️";
+            if (wishNote) wishNote.textContent = "願望已經幫你收好囉 ✨";
+            if (typeof window.launchBirthdayConfetti === "function") {
+              window.launchBirthdayConfetti();
+            }
+            showToast("許願成功！願妳的每個願望都實現 ✨");
+          } else {
+            if (candleHint) candleHint.textContent = "點一下吹熄蠟燭許願 ✨";
+            if (wishNote) wishNote.textContent = "願往後每一個想念你的日子，最後都能見面。";
+          }
+        });
+      }
+    })();
+
+    /* 6. Admin Password Mode (1230) & Polaroid Photo Engine */
+    (function () {
+      const ADMIN_PWD = "1230";
+      const STORAGE_KEY = "bear_birthday_photos_v1";
+
+      const adminModal = document.getElementById("adminModal");
       const pwdInput = document.getElementById("adminPwdInput");
       const pwdError = document.getElementById("adminPwdError");
-      const toast = document.getElementById("toast");
+      const fabAdminBtn = document.getElementById("fabAdminBtn");
+      const footerAdminBtn = document.getElementById("footerAdminBtn");
+      const btnCancelModal = document.getElementById("btnCancelModal");
+      const btnConfirmModal = document.getElementById("btnConfirmModal");
+      const btnExitAdmin = document.getElementById("btnExitAdmin");
+      const btnResetAllPhotos = document.getElementById("btnResetAllPhotos");
 
-      let isAdmin = false;
-      let toastTimer = null;
       let savedData = {};
-      try { savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (err) { savedData = {}; }
-
-      function saveStorage() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData)); } catch (err) { showToast("儲存空間已滿，建議減少上傳照片"); }
+      try {
+        savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        savedData = {};
       }
 
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      function persistData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData));
+        } catch (e) {
+          showToast("儲存空間已滿，建議使用較小圖片");
+        }
       }
 
-      function compressImageFile(file) {
+      function openAdminModal() {
+        if (!adminModal) return;
+        pwdError.textContent = "";
+        pwdInput.value = "";
+        adminModal.classList.add("open");
+        setTimeout(() => pwdInput.focus(), 80);
+      }
+
+      function closeAdminModal() {
+        if (adminModal) adminModal.classList.remove("open");
+      }
+
+      function attemptUnlock() {
+        if ((pwdInput.value || "").trim() === ADMIN_PWD) {
+          document.body.classList.add("admin-mode");
+          closeAdminModal();
+          showToast("已解鎖管理編輯模式 🛠️");
+          controllers.forEach((c) => c.syncLayout());
+        } else {
+          pwdError.textContent = "密碼錯誤，請再試一次";
+          pwdInput.select();
+        }
+      }
+
+      if (fabAdminBtn) fabAdminBtn.addEventListener("click", openAdminModal);
+      if (footerAdminBtn) footerAdminBtn.addEventListener("click", openAdminModal);
+      if (btnCancelModal) btnCancelModal.addEventListener("click", closeAdminModal);
+      if (btnConfirmModal) btnConfirmModal.addEventListener("click", attemptUnlock);
+      if (pwdInput) {
+        pwdInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") attemptUnlock();
+          if (e.key === "Escape") closeAdminModal();
+        });
+      }
+      if (adminModal) {
+        adminModal.addEventListener("click", (e) => {
+          if (e.target === adminModal) closeAdminModal();
+        });
+      }
+      if (btnExitAdmin) {
+        btnExitAdmin.addEventListener("click", () => {
+          document.body.classList.remove("admin-mode");
+          showToast("已切換回純預覽模式");
+        });
+      }
+
+      function compressImage(file, maxSide = 1400, quality = 0.85) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = (ev) => {
-            const tempImg = new Image();
-            tempImg.onload = () => {
-              const maxEdge = 1400;
-              let w = tempImg.naturalWidth, h = tempImg.naturalHeight;
-              if (w > maxEdge || h > maxEdge) {
-                if (w >= h) { h = Math.round((h * maxEdge) / w); w = maxEdge; }
-                else { w = Math.round((w * maxEdge) / h); h = maxEdge; }
+            const temp = new Image();
+            temp.onload = () => {
+              let { width, height } = temp;
+              if (width > maxSide || height > maxSide) {
+                const ratio = Math.min(maxSide / width, maxSide / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
               }
-              const canvas = document.createElement("canvas");
-              canvas.width = w; canvas.height = h;
-              canvas.getContext("2d").drawImage(tempImg, 0, 0, w, h);
-              try { resolve(canvas.toDataURL("image/jpeg", 0.88)); }
-              catch (err) { resolve(ev.target.result); }
+              const c = document.createElement("canvas");
+              c.width = width;
+              c.height = height;
+              c.getContext("2d").drawImage(temp, 0, 0, width, height);
+              try {
+                resolve(c.toDataURL("image/jpeg", quality));
+              } catch (err) {
+                resolve(ev.target.result);
+              }
             };
-            tempImg.onerror = reject;
-            tempImg.src = ev.target.result;
+            temp.onerror = () => resolve(ev.target.result);
+            temp.src = ev.target.result;
           };
           reader.onerror = reject;
           reader.readAsDataURL(file);
         });
       }
 
-      function openModal() {
-        pwdInput.value = "";
-        pwdError.textContent = "";
-        modal.classList.add("open");
-        setTimeout(() => pwdInput.focus(), 50);
-      }
-      function closeModal() { modal.classList.remove("open"); }
-      function enterAdmin() {
-        isAdmin = true;
-        document.body.classList.add("admin-mode");
-        closeModal();
-        showToast("已解鎖管理模式");
-      }
-      function exitAdmin() {
-        isAdmin = false;
-        document.body.classList.remove("admin-mode");
-        showToast("已回到純預覽模式");
-      }
-      function tryUnlock() {
-        if (pwdInput.value.trim() === ADMIN_PASS) enterAdmin();
-        else { pwdError.textContent = "密碼錯誤，請再試一次"; pwdInput.select(); }
-      }
-
-      document.getElementById("fabAdminBtn").addEventListener("click", openModal);
-      document.getElementById("footerAdminBtn").addEventListener("click", openModal);
-      document.getElementById("btnCancelModal").addEventListener("click", closeModal);
-      document.getElementById("btnConfirmModal").addEventListener("click", tryUnlock);
-      document.getElementById("btnExitAdmin").addEventListener("click", exitAdmin);
-      pwdInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
-      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
-      document.getElementById("btnResetAllPhotos").addEventListener("click", () => {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
-        savedData = {};
-        showToast("已重設全部照片，正在重新載入...");
-        setTimeout(() => location.reload(), 600);
-      });
-
-      const confettiBtn = document.getElementById("fabConfettiBtn");
-      if (confettiBtn) {
-        confettiBtn.addEventListener("click", () => {
-          if (typeof window.launchBirthdayConfetti === "function") window.launchBirthdayConfetti();
-          showToast("🎉 熊寶 12.30 生日快樂！");
-        });
-      }
-
-      const cakeBtn = document.getElementById("cakeCandleBtn");
-      const candleHint = document.getElementById("candleHint");
-      const wishNoteText = document.getElementById("wishNoteText");
-      if (cakeBtn) {
-        cakeBtn.addEventListener("click", () => {
-          const blown = cakeBtn.classList.toggle("is-blown");
-          if (blown) {
-            if (typeof window.launchBirthdayConfetti === "function") window.launchBirthdayConfetti();
-            if (wishNoteText) wishNoteText.textContent = "願望已經幫你收好囉 ✨";
-            if (candleHint) candleHint.textContent = "再點一下重新點亮蠟燭 🕯️";
-            showToast("願望已經幫你收好囉 ✨");
-          } else {
-            if (wishNoteText) wishNoteText.textContent = "願往後每一個想念你的日子，最後都能見面。";
-            if (candleHint) candleHint.textContent = "點一下吹熄蠟燭許願 ✨";
-            showToast("蠟燭已重新點亮，再許一個願吧");
-          }
-        });
-      }
-
       const controllers = [];
-      document.querySelectorAll(".photo-stage[data-photo-id]").forEach((stage) => {
+      const stages = document.querySelectorAll(".photo-stage");
+
+      stages.forEach((stage) => {
         const id = stage.dataset.photoId;
         const img = stage.querySelector(".photo-img");
         const blur = stage.querySelector(".photo-blur");
         const fallback = stage.querySelector(".photo-fallback");
         const ctrlWrap = document.querySelector(`.photo-controls[data-ctrl-for="${id}"]`);
+        const defaultSrc = img ? img.getAttribute("src") : "";
 
         const st = {
-          id, stage, img, blur, fallback,
-          natW: 0, natH: 0, boxW: 0, boxH: 0, baseCover: 1, zoom: 1, tx: 0, ty: 0,
-          hasCustom: false, dragging: false, pointerId: null, startX: 0, startY: 0, origTx: 0, origTy: 0,
-          slider: null, valEl: null
+          id,
+          defaultSrc,
+          natW: 0,
+          natH: 0,
+          boxW: 0,
+          boxH: 0,
+          baseCover: 1,
+          scale: 1,
+          x: 0,
+          y: 0,
+          custom: false,
+          dragging: false,
+          startX: 0,
+          startY: 0,
+          originX: 0,
+          originY: 0,
+          slider: null,
+          valEl: null
         };
 
-        function measure() {
-          const rect = stage.getBoundingClientRect();
-          st.boxW = rect.width || 360; st.boxH = rect.height || 450;
-          if (st.natW > 0 && st.natH > 0) st.baseCover = Math.max(st.boxW / st.natW, st.boxH / st.natH);
-        }
-        function persistState() {
-          savedData[id] = {
-            src: savedData[id] && savedData[id].src ? savedData[id].src : null,
-            zoom: st.zoom,
-            txRatio: st.boxW ? st.tx / st.boxW : 0,
-            tyRatio: st.boxH ? st.ty / st.boxH : 0,
-            hasCustom: st.hasCustom
-          };
-          saveStorage();
-        }
-        function render() {
-          if (!st.hasCustom || !st.natW || !st.natH) return;
+        function applyTransform() {
+          if (!st.natW || !st.natH || !st.boxW || !st.boxH) return;
           img.classList.add("custom-transform");
+          img.style.width = st.natW + "px";
+          img.style.height = st.natH + "px";
+          img.style.transform = `translate3d(${st.x}px, ${st.y}px, 0) scale(${st.scale})`;
           blur.style.backgroundImage = `url("${img.src}")`;
           blur.classList.add("visible");
-          const s = st.baseCover * st.zoom;
-          img.style.width = st.natW + "px"; img.style.height = st.natH + "px";
-          img.style.transform = `translate3d(${st.tx}px, ${st.ty}px, 0) scale(${s})`;
-          if (st.slider) st.slider.value = st.zoom.toFixed(2);
-          if (st.valEl) st.valEl.textContent = st.zoom.toFixed(2) + "x";
+          const factor = st.scale / st.baseCover;
+          if (st.slider) st.slider.value = Math.max(0.4, Math.min(2.5, factor)).toFixed(2);
+          if (st.valEl) st.valEl.textContent = factor.toFixed(2) + "x";
         }
-        function fitCover(save) {
-          measure(); if (!st.natW || !st.natH) return;
-          st.hasCustom = true; st.zoom = 1;
-          const s = st.baseCover;
-          st.tx = (st.boxW - st.natW * s) / 2;
-          st.ty = (st.boxH - st.natH * s) * 0.18;
-          render(); if (save) persistState();
+
+        function saveState(newSrc) {
+          if (!savedData[id]) savedData[id] = {};
+          if (newSrc) savedData[id].src = newSrc;
+          if (st.custom && st.baseCover > 0) {
+            savedData[id].factor = st.scale / st.baseCover;
+            savedData[id].rx = st.boxW ? st.x / st.boxW : 0;
+            savedData[id].ry = st.boxH ? st.y / st.boxH : 0;
+            savedData[id].custom = true;
+          }
+          persistData();
         }
-        function fitContain(save) {
-          measure(); if (!st.natW || !st.natH) return;
-          st.hasCustom = true;
-          const containScale = Math.min(st.boxW / st.natW, st.boxH / st.natH);
-          st.zoom = Math.max(0.4, Math.min(2.5, containScale / st.baseCover));
-          const s = st.baseCover * st.zoom;
-          st.tx = (st.boxW - st.natW * s) / 2;
-          st.ty = (st.boxH - st.natH * s) / 2;
-          render(); if (save) persistState();
-        }
-        function zoomTo(targetZoom) {
+
+        function fitMode(mode, shouldSave = true) {
+          const rect = stage.getBoundingClientRect();
+          st.boxW = rect.width || 360;
+          st.boxH = rect.height || 450;
           if (!st.natW || !st.natH) return;
-          measure(); if (!st.hasCustom) fitCover(false);
-          const clamped = Math.max(0.4, Math.min(2.5, targetZoom));
-          const oldS = st.baseCover * st.zoom, newS = st.baseCover * clamped;
-          const cx = st.boxW / 2, cy = st.boxH / 2;
-          const imgX = (cx - st.tx) / oldS, imgY = (cy - st.ty) / oldS;
-          st.zoom = clamped; st.tx = cx - imgX * newS; st.ty = cy - imgY * newS;
-          st.hasCustom = true; render(); persistState();
-        }
-        function applySavedFromStorage() {
-          const rec = savedData[id];
-          if (!rec || !rec.hasCustom || !st.natW || !st.natH) return;
-          measure(); st.hasCustom = true;
-          st.zoom = typeof rec.zoom === "number" ? rec.zoom : 1;
-          st.tx = (rec.txRatio || 0) * st.boxW;
-          st.ty = (rec.tyRatio || 0) * st.boxH;
-          render();
+          st.baseCover = Math.max(st.boxW / st.natW, st.boxH / st.natH);
+          const contain = Math.min(st.boxW / st.natW, st.boxH / st.natH);
+          st.custom = true;
+          if (mode === "contain") {
+            st.scale = contain;
+            st.x = (st.boxW - st.natW * st.scale) / 2;
+            st.y = (st.boxH - st.natH * st.scale) / 2;
+          } else {
+            st.scale = st.baseCover;
+            st.x = (st.boxW - st.natW * st.scale) / 2;
+            st.y = Math.min(0, (st.boxH - st.natH * st.scale) * 0.18);
+          }
+          applyTransform();
+          if (shouldSave) saveState();
         }
 
-        img.addEventListener("load", () => {
-          fallback.style.display = "none"; img.style.display = "block";
-          st.natW = img.naturalWidth; st.natH = img.naturalHeight;
-          applySavedFromStorage();
-        });
-        img.addEventListener("error", () => {
-          img.style.display = "none"; blur.classList.remove("visible"); fallback.style.display = "flex";
-        });
+        function syncLayout() {
+          const rect = stage.getBoundingClientRect();
+          st.boxW = rect.width || st.boxW || 360;
+          st.boxH = rect.height || st.boxH || 450;
+          if (!st.natW || !st.natH) return;
+          st.baseCover = Math.max(st.boxW / st.natW, st.boxH / st.natH);
+          const record = savedData[id];
+          if (record && record.custom) {
+            st.custom = true;
+            st.scale = st.baseCover * (record.factor || 1);
+            st.x = (record.rx || 0) * st.boxW;
+            st.y = (record.ry || 0) * st.boxH;
+            applyTransform();
+          } else if (st.custom) {
+            applyTransform();
+          }
+        }
 
-        if (savedData[id] && savedData[id].src) img.src = savedData[id].src;
-        else if (img.complete && img.naturalWidth > 0) { st.natW = img.naturalWidth; st.natH = img.naturalHeight; applySavedFromStorage(); }
+        function onImgLoad() {
+          fallback.style.display = "none";
+          img.style.display = "block";
+          st.natW = img.naturalWidth;
+          st.natH = img.naturalHeight;
+          const record = savedData[id];
+          if (record && record.custom) {
+            syncLayout();
+          }
+        }
 
+        function onImgError() {
+          img.style.display = "none";
+          blur.classList.remove("visible");
+          fallback.style.display = "flex";
+        }
+
+        img.addEventListener("load", onImgLoad);
+        img.addEventListener("error", onImgError);
+
+        if (savedData[id] && savedData[id].src) {
+          img.src = savedData[id].src;
+        } else if (img.complete) {
+          if (img.naturalWidth > 0) onImgLoad();
+          else onImgError();
+        }
+
+        // Pointer drag (active only in admin mode)
         stage.addEventListener("pointerdown", (e) => {
-          if (!isAdmin || !st.natW) return;
-          if (!st.hasCustom) fitCover(false);
-          st.dragging = true; st.pointerId = e.pointerId;
-          st.startX = e.clientX; st.startY = e.clientY;
-          st.origTx = st.tx; st.origTy = st.ty;
+          if (!document.body.classList.contains("admin-mode") || !st.natW) return;
+          if (!st.custom) fitMode("cover", false);
+          st.dragging = true;
+          st.startX = e.clientX;
+          st.startY = e.clientY;
+          st.originX = st.x;
+          st.originY = st.y;
           stage.classList.add("dragging");
           if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
-          e.preventDefault();
         });
+
         stage.addEventListener("pointermove", (e) => {
-          if (!st.dragging || e.pointerId !== st.pointerId) return;
-          st.tx = st.origTx + (e.clientX - st.startX);
-          st.ty = st.origTy + (e.clientY - st.startY);
-          render(); e.preventDefault();
-        });
-        function stopDrag() {
           if (!st.dragging) return;
-          st.dragging = false; stage.classList.remove("dragging");
-          if (st.pointerId !== null && stage.releasePointerCapture) { try { stage.releasePointerCapture(st.pointerId); } catch (err) {} }
-          st.pointerId = null; persistState();
+          st.x = st.originX + (e.clientX - st.startX);
+          st.y = st.originY + (e.clientY - st.startY);
+          applyTransform();
+        });
+
+        function endDrag() {
+          if (!st.dragging) return;
+          st.dragging = false;
+          stage.classList.remove("dragging");
+          saveState();
         }
-        stage.addEventListener("pointerup", stopDrag);
-        stage.addEventListener("pointercancel", stopDrag);
+        stage.addEventListener("pointerup", endDrag);
+        stage.addEventListener("pointercancel", endDrag);
 
         if (ctrlWrap) {
           const fileInput = document.createElement("input");
-          fileInput.type = "file"; fileInput.accept = "image/*"; fileInput.style.display = "none";
+          fileInput.type = "file";
+          fileInput.accept = "image/*";
+          fileInput.style.display = "none";
           fileInput.addEventListener("change", async (e) => {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
             try {
-              const dataUrl = await compressImageFile(file);
-              savedData[id] = { src: dataUrl, zoom: 1, txRatio: 0, tyRatio: 0, hasCustom: true };
+              const dataUrl = await compressImage(file);
               img.src = dataUrl;
-              img.addEventListener("load", () => fitCover(true), { once: true });
-              showToast("照片已更新並儲存");
-            } catch (err) { showToast("無法讀取此照片"); }
+              savedData[id] = { src: dataUrl, custom: false };
+              persistData();
+              showToast("已更換照片並自動最佳化");
+            } catch (err) {
+              showToast("照片載入失敗");
+            }
           });
 
-          const row1 = document.createElement("div"); row1.className = "ctrl-row";
-          const btnUpload = document.createElement("button"); btnUpload.type = "button"; btnUpload.className = "ctrl-btn primary"; btnUpload.textContent = "📷 更換照片";
-          btnUpload.addEventListener("click", () => { fileInput.value = ""; fileInput.click(); });
-          const btnContain = document.createElement("button"); btnContain.type = "button"; btnContain.className = "ctrl-btn"; btnContain.textContent = "🖼️ 完整縮進框內";
-          btnContain.addEventListener("click", () => fitContain(true));
-          const btnCover = document.createElement("button"); btnCover.type = "button"; btnCover.className = "ctrl-btn"; btnCover.textContent = "⬜ 自動填滿";
-          btnCover.addEventListener("click", () => fitCover(true));
-          const btnReset = document.createElement("button"); btnReset.type = "button"; btnReset.className = "ctrl-btn"; btnReset.textContent = "↺ 重設";
-          btnReset.addEventListener("click", () => fitCover(true));
+          const row1 = document.createElement("div");
+          row1.className = "ctrl-row";
+
+          const btnUpload = document.createElement("button");
+          btnUpload.type = "button";
+          btnUpload.className = "ctrl-btn primary";
+          btnUpload.textContent = "📷 更換照片";
+          btnUpload.addEventListener("click", () => {
+            fileInput.value = "";
+            fileInput.click();
+          });
+
+          const btnContain = document.createElement("button");
+          btnContain.type = "button";
+          btnContain.className = "ctrl-btn";
+          btnContain.textContent = "🖼️ 完整縮進框內";
+          btnContain.addEventListener("click", () => fitMode("contain", true));
+
+          const btnCover = document.createElement("button");
+          btnCover.type = "button";
+          btnCover.className = "ctrl-btn";
+          btnCover.textContent = "⬜ 自動填滿";
+          btnCover.addEventListener("click", () => fitMode("cover", true));
+
+          const btnReset = document.createElement("button");
+          btnReset.type = "button";
+          btnReset.className = "ctrl-btn";
+          btnReset.textContent = "↺ 重設";
+          btnReset.addEventListener("click", () => {
+            delete savedData[id];
+            persistData();
+            st.custom = false;
+            img.classList.remove("custom-transform");
+            img.style.width = "";
+            img.style.height = "";
+            img.style.transform = "";
+            blur.classList.remove("visible");
+            img.src = st.defaultSrc;
+            if (st.slider) st.slider.value = "1";
+            if (st.valEl) st.valEl.textContent = "1.00x";
+            showToast("已重設這張照片");
+          });
+
           row1.append(btnUpload, btnContain, btnCover, btnReset);
 
-          const row2 = document.createElement("div"); row2.className = "ctrl-row";
-          const btnMinus = document.createElement("button"); btnMinus.type = "button"; btnMinus.className = "ctrl-btn"; btnMinus.textContent = "－";
-          const slider = document.createElement("input"); slider.type = "range"; slider.className = "zoom-slider"; slider.min = "0.4"; slider.max = "2.5"; slider.step = "0.02"; slider.value = "1";
-          const btnPlus = document.createElement("button"); btnPlus.type = "button"; btnPlus.className = "ctrl-btn"; btnPlus.textContent = "＋";
-          const valEl = document.createElement("span"); valEl.className = "zoom-val"; valEl.textContent = "1.00x";
-          st.slider = slider; st.valEl = valEl;
+          const row2 = document.createElement("div");
+          row2.className = "ctrl-row";
 
-          slider.addEventListener("input", () => zoomTo(parseFloat(slider.value) || 1));
-          btnMinus.addEventListener("click", () => zoomTo(st.zoom - 0.1));
-          btnPlus.addEventListener("click", () => zoomTo(st.zoom + 0.1));
+          const btnMinus = document.createElement("button");
+          btnMinus.type = "button";
+          btnMinus.className = "ctrl-btn";
+          btnMinus.textContent = "－";
+
+          const slider = document.createElement("input");
+          slider.type = "range";
+          slider.className = "zoom-slider";
+          slider.min = "0.4";
+          slider.max = "2.5";
+          slider.step = "0.02";
+          slider.value = "1";
+
+          const btnPlus = document.createElement("button");
+          btnPlus.type = "button";
+          btnPlus.className = "ctrl-btn";
+          btnPlus.textContent = "＋";
+
+          const valEl = document.createElement("span");
+          valEl.className = "zoom-val";
+          valEl.textContent = "1.00x";
+
+          st.slider = slider;
+          st.valEl = valEl;
+
+          function zoomByFactor(newFactor) {
+            if (!st.natW) return;
+            if (!st.custom) fitMode("cover", false);
+            const clamped = Math.max(0.4, Math.min(2.5, newFactor));
+            const newScale = st.baseCover * clamped;
+            const cx = st.boxW / 2;
+            const cy = st.boxH / 2;
+            const imgX = (cx - st.x) / st.scale;
+            const imgY = (cy - st.y) / st.scale;
+            st.scale = newScale;
+            st.x = cx - imgX * st.scale;
+            st.y = cy - imgY * st.scale;
+            applyTransform();
+            saveState();
+          }
+
+          slider.addEventListener("input", () => zoomByFactor(parseFloat(slider.value) || 1));
+          btnMinus.addEventListener("click", () => zoomByFactor((parseFloat(slider.value) || 1) - 0.1));
+          btnPlus.addEventListener("click", () => zoomByFactor((parseFloat(slider.value) || 1) + 0.1));
+
           row2.append(btnMinus, slider, btnPlus, valEl);
           ctrlWrap.append(fileInput, row1, row2);
         }
-        controllers.push({ measure, render, st });
+
+        controllers.push({
+          syncLayout,
+          reset: () => {
+            st.custom = false;
+            img.classList.remove("custom-transform");
+            img.style.width = "";
+            img.style.height = "";
+            img.style.transform = "";
+            blur.classList.remove("visible");
+            img.src = st.defaultSrc;
+            if (st.slider) st.slider.value = "1";
+            if (st.valEl) st.valEl.textContent = "1.00x";
+          }
+        });
       });
 
+      if (btnResetAllPhotos) {
+        btnResetAllPhotos.addEventListener("click", () => {
+          savedData = {};
+          persistData();
+          controllers.forEach((c) => c.reset());
+          showToast("已重設全部照片");
+        });
+      }
+
       window.addEventListener("resize", () => {
-        controllers.forEach((c) => { if (c.st.hasCustom) { c.measure(); c.render(); } });
+        controllers.forEach((c) => c.syncLayout());
       });
     })();
   </script>
