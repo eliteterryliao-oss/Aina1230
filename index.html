@@ -2061,6 +2061,15 @@
         compressImageFile(file, activeUploadCallback);
       });
 
+      const DEFAULT_POLAROID_CFGS = {
+        "S__17440772_0.jpg": { zoom: 0.9, tx: 16.2, ty: -11.3, boxW: 325, boxH: 403 },
+        "S__17440774_0.jpg": { zoom: 0.6, tx: 66.8, ty: 0.6, boxW: 322, boxH: 244 },
+        "S__17440776_0.jpg": { zoom: 0.6, tx: 66, ty: -0.9, boxW: 322, boxH: 244 },
+        "S__17440771_0.jpg": { zoom: 0.9, tx: 16.2, ty: -11.2, boxW: 325, boxH: 403 },
+        "S__17440773_0.jpg": { zoom: 0.6, tx: 66.8, ty: -1.8, boxW: 322, boxH: 244 },
+        "S__17440775_0.jpg": { zoom: 0.5, tx: 74.9, ty: -1.4, boxW: 322, boxH: 244 }
+      };
+
       document.querySelectorAll('[data-polaroid]').forEach(function (widget) {
         const defaultSrc = widget.getAttribute('data-default-src') || '';
         const STORAGE_KEY = 'aina_polaroid_cfg_' + defaultSrc;
@@ -2087,9 +2096,9 @@
         function loadSavedState() {
           try {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return null;
-            return JSON.parse(raw);
-          } catch (_) { return null; }
+            if (raw) return JSON.parse(raw);
+          } catch (_) {}
+          return DEFAULT_POLAROID_CFGS[defaultSrc] || null;
         }
 
         function saveState(showToast) {
