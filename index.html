@@ -1170,171 +1170,510 @@
     }
 
     /* ============================================================
-       真實雙色悄悄話膠囊 + 1.5 秒開膠囊動畫 + 已打開紀錄
+       首頁黑膠唱片轉動區 × 唱針互動 × 即時單句動態歌詞
        ============================================================ */
+    .hero-vinyl-section {
+      position: relative;
+      margin: 26px auto 6px;
+      padding: 18px 18px 20px;
+      max-width: 390px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 36%, rgba(246, 223, 176, 0.22) 0%, rgba(255, 253, 249, 0) 64%),
+        linear-gradient(160deg, #3A2620 0%, #2B1B17 52%, #1E1310 100%);
+      border: 1.5px solid rgba(201, 169, 110, 0.55);
+      box-shadow: 0 18px 38px -14px rgba(24, 12, 10, 0.65), inset 0 1px 0 rgba(255, 240, 220, 0.16);
+      overflow: hidden;
+    }
+    .turntable-screw {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F6DFB0 0%, #9E7B47 75%);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+      opacity: 0.85;
+    }
+    .turntable-screw.tl { top: 10px; left: 10px; }
+    .turntable-screw.tr { top: 10px; right: 10px; }
+    .turntable-screw.bl { bottom: 10px; left: 10px; }
+    .turntable-screw.br { bottom: 10px; right: 10px; }
+    .turntable-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-bottom: 10px;
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      color: rgba(246, 223, 176, 0.78);
+    }
+    .turntable-led-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .turntable-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6B4E42;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .hero-vinyl-section.is-playing .turntable-led {
+      background: #FFD88A;
+      box-shadow: 0 0 10px rgba(255, 216, 138, 0.95);
+    }
+    .hero-vinyl-stage {
+      position: relative;
+      width: 244px;
+      height: 222px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .turntable-ambient {
+      position: absolute;
+      width: 212px;
+      height: 212px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 214, 152, 0.28) 0%, rgba(246, 214, 152, 0) 70%);
+      opacity: 0.25;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .hero-vinyl-stage.is-playing .turntable-ambient {
+      opacity: 0.95;
+    }
+    .turntable-platter {
+      position: relative;
+      width: 204px;
+      height: 204px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(246, 223, 176, 0.28) 0deg 2deg,
+        rgba(38, 28, 24, 0.95) 2deg 6deg
+      );
+      border: 2px solid rgba(201, 169, 110, 0.55);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(0, 0, 0, 0.8);
+    }
+    .hero-vinyl-disc {
+      position: relative;
+      width: 192px;
+      height: 192px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 40%),
+        repeating-radial-gradient(
+          circle at center,
+          #161211 0px,
+          #161211 2px,
+          #261F1E 3px,
+          #191413 4.5px
+        );
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: vinylSpin 11s linear infinite;
+      animation-play-state: paused;
+      will-change: transform;
+    }
+    .hero-vinyl-disc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 20deg,
+        transparent 0deg,
+        rgba(255, 244, 220, 0.16) 24deg,
+        transparent 52deg,
+        transparent 180deg,
+        rgba(255, 244, 220, 0.13) 204deg,
+        transparent 232deg
+      );
+      pointer-events: none;
+    }
+    .hero-vinyl-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hero-vinyl-stage.is-playing .hero-vinyl-disc,
+    .hero-vinyl-section.is-playing .hero-vinyl-disc {
+      animation-play-state: running;
+    }
+    .hero-vinyl-photo-wrap {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #F6DFB0;
+      box-shadow: 0 0 0 1.5px rgba(61, 50, 46, 0.65), inset 0 0 10px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(135deg, #F2D7D5, #E6E0EA);
+      z-index: 5;
+    }
+    .hero-vinyl-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+    .hero-vinyl-center-pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      margin: -5.5px 0 0 -5.5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF8E7 0%, #C9A96E 65%, #7E6034 100%);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .hero-tonearm {
+      position: absolute;
+      top: 0;
+      right: -2px;
+      width: 78px;
+      height: 146px;
+      transform-origin: 54px 28px;
+      transform: rotate(-28deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 8;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+    }
+    .hero-vinyl-stage.is-playing .hero-tonearm {
+      transform: rotate(2deg);
+    }
+    .hero-vinyl-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .hero-vinyl-status {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: #F6DFB0;
+      margin: 0;
+    }
+    .hero-lyric-single-wrap {
+      margin-top: 10px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 236, 0.08);
+      border: 1px solid rgba(246, 223, 176, 0.32);
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .hero-lyric-single-wrap:hover {
+      background: rgba(246, 223, 176, 0.16);
+      border-color: rgba(246, 223, 176, 0.58);
+    }
+    .hero-lyric-single {
+      font-family: 'Klee One', 'Noto Serif TC', serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      letter-spacing: 0.05em;
+      color: #FFF4DC;
+      margin: 0;
+      text-align: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .hero-lyric-single.is-switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .lyrics-body {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      overflow-y: auto;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .lyrics-body::-webkit-scrollbar { width: 4px; }
+    .lyrics-body::-webkit-scrollbar-thumb { background: rgba(246, 223, 176, 0.25); border-radius: 999px; }
+
+    .lyric-line {
+      position: relative;
+      display: none;
+      margin: 0;
+      padding: 14px 20px;
+      font-family: 'Klee One', 'Noto Serif TC', serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.85;
+      letter-spacing: 0.06em;
+      color: #FFF9EE;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.4s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lyric-line::before {
+      display: none;
+    }
+    .lyric-line.is-past { display: none; }
+    .lyric-line.is-active {
+      display: inline-block;
+      color: #FFF9EE;
+      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.14) 50%, transparent 100%);
+      text-shadow: 0 0 16px rgba(246, 214, 152, 0.55);
+      animation: singleLyricFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes singleLyricFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .lyric-line.is-active::after {
+      content: "✦";
+      margin-left: 8px;
+      font-size: 11px;
+      color: #F6DFB0;
+      display: inline-block;
+      animation: starTwinkle 2s ease-in-out infinite;
+    }
+    body.mood-chorus .lyric-line.is-active {
+      color: #FFF4DC;
+      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.22) 50%, transparent 100%);
+      text-shadow: 0 0 18px rgba(246, 214, 152, 0.72);
+    }
+    .ticket-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(201, 169, 110, 0.45);
+      pointer-events: none;
+    }
+
+    /* 膠囊按鈕與開膠囊動畫 */
     .capsule-pill-btn {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 26px;
+      gap: 2px;
+      padding: 10px 22px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 244, 220, 0.75);
-      background: linear-gradient(90deg, #D98F8E 0%, #D98F8E 46%, #F8EBDC 50%, #F8EBDC 100%);
-      box-shadow:
-        0 10px 24px -8px rgba(18, 6, 12, 0.55),
-        inset 0 4px 8px rgba(255, 255, 255, 0.45),
-        inset 0 -3px 6px rgba(120, 62, 66, 0.2);
+      border: 1.5px solid rgba(246, 223, 176, 0.72);
+      background: linear-gradient(90deg, #C98284 0%, #C98284 49%, #F6E2B8 51%, #E9CFA0 100%);
+      box-shadow: 0 8px 22px rgba(18, 8, 12, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.35);
       cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .capsule-pill-btn::before {
-      content: "";
-      position: absolute;
-      top: 4px;
-      left: 16px;
-      right: 16px;
-      height: 7px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
-      pointer-events: none;
-    }
-    .capsule-pill-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px -8px rgba(246, 210, 145, 0.55), inset 0 4px 8px rgba(255, 255, 255, 0.5);
-    }
-    .capsule-pill-btn:disabled { opacity: 0.75; cursor: wait; }
+    .capsule-pill-btn:hover { transform: translateY(-2px) scale(1.02); }
+    .capsule-pill-btn:disabled { opacity: 0.7; cursor: wait; }
 
     .capsule-anim-stage {
-      position: relative;
       height: 0;
       opacity: 0;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: height 0.35s ease, opacity 0.35s ease, margin 0.35s ease;
+      transition: height 0.35s ease, opacity 0.35s ease;
     }
-    .capsule-anim-stage.is-active { height: 76px; opacity: 1; margin-top: 12px; }
-    .cap-shell-wrap { position: relative; width: 112px; height: 46px; display: flex; align-items: center; justify-content: center; }
+    .capsule-anim-stage.is-active { height: 76px; opacity: 1; }
+    .cap-shell-wrap {
+      position: relative;
+      width: 84px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .cap-half {
       position: absolute;
       top: 0;
-      width: 58px;
-      height: 46px;
+      width: 42px;
+      height: 36px;
+      border: 1.5px solid rgba(255, 244, 220, 0.65);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
     }
     .cap-half-left {
       left: 0;
-      border-radius: 999px 6px 6px 999px;
-      background: linear-gradient(180deg, #E8A4A2 0%, #C97676 100%);
-      border: 1.5px solid rgba(255, 240, 220, 0.75);
-      box-shadow: inset 0 5px 8px rgba(255, 255, 255, 0.45), 0 6px 14px rgba(0, 0, 0, 0.35);
+      border-radius: 999px 0 0 999px;
+      background: linear-gradient(180deg, #D99597, #A85E61);
     }
     .cap-half-right {
       right: 0;
-      border-radius: 6px 999px 999px 6px;
-      background: linear-gradient(180deg, #FFFDF8 0%, #EAD8C3 100%);
-      border: 1.5px solid rgba(201, 169, 110, 0.8);
-      box-shadow: inset 0 5px 8px rgba(255, 255, 255, 0.65), 0 6px 14px rgba(0, 0, 0, 0.35);
+      border-radius: 0 999px 999px 0;
+      background: linear-gradient(180deg, #FAE8C2, #D5B272);
     }
     .cap-inner-glow {
-      position: absolute;
-      width: 22px;
-      height: 22px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: radial-gradient(circle, #FFF8DC 0%, rgba(246, 210, 145, 0.75) 50%, rgba(246, 210, 145, 0) 75%);
+      background: radial-gradient(circle, #FFF8E1 0%, rgba(246, 210, 145, 0.6) 45%, transparent 72%);
       opacity: 0;
-      transform: scale(0.3);
-      transition: transform 0.6s ease, opacity 0.6s ease;
-      pointer-events: none;
+      transform: scale(0.4);
+      transition: opacity 0.45s ease, transform 0.55s ease;
     }
+    .cap-shell-wrap.is-shaking { animation: capShake 0.65s ease-in-out infinite; }
     @keyframes capShake {
-      0%, 100% { transform: rotate(0deg) translateX(0); }
-      20% { transform: rotate(-7deg) translateX(-3px); }
-      40% { transform: rotate(7deg) translateX(3px); }
-      60% { transform: rotate(-5deg) translateX(-2px); }
-      80% { transform: rotate(5deg) translateX(2px); }
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg) scale(1.04); }
+      75% { transform: rotate(10deg) scale(1.04); }
     }
-    .cap-shell-wrap.is-shaking { animation: capShake 0.7s ease-in-out; }
-    .cap-shell-wrap.is-splitting .cap-half-left { transform: translateX(-44px) rotate(-22deg); opacity: 0; }
-    .cap-shell-wrap.is-splitting .cap-half-right { transform: translateX(44px) rotate(22deg); opacity: 0; }
-    .cap-shell-wrap.is-splitting .cap-inner-glow { opacity: 1; transform: scale(3.2); }
+    .cap-shell-wrap.is-splitting .cap-half-left { transform: translateX(-28px) rotate(-22deg); opacity: 0; }
+    .cap-shell-wrap.is-splitting .cap-half-right { transform: translateX(28px) rotate(22deg); opacity: 0; }
+    .cap-shell-wrap.is-splitting .cap-inner-glow { opacity: 1; transform: scale(1.9); }
 
-    @keyframes capsulePop {
-      0% { opacity: 0; transform: translateY(10px) scale(0.96); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    .capsule-note-box {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-width: 0 !important;
+      transition: max-height 0.6s ease, opacity 0.55s ease, padding 0.4s ease;
     }
-    .capsule-note-box { display: none; animation: capsulePop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .capsule-note-box.is-open { display: block; }
-
+    .capsule-note-box.is-open {
+      max-height: 300px;
+      opacity: 1;
+      padding-top: 16px !important;
+      padding-bottom: 16px !important;
+      border-width: 1px !important;
+    }
     .capsule-history-chip {
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      border: 1px solid rgba(201, 169, 110, 0.55);
-      background: rgba(255, 250, 242, 0.14);
+      background: rgba(255, 248, 236, 0.1);
       color: #F6DFB0;
+      border: 1px solid rgba(246, 223, 176, 0.32);
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
     }
-    .capsule-history-chip:hover { background: rgba(246, 223, 176, 0.28); transform: translateY(-1px); }
-    .capsule-history-chip.is-current { background: #F6DFB0; color: #3A2226; font-weight: 700; }
+    .capsule-history-chip.is-current {
+      background: #F6DFB0;
+      color: #3D2426;
+      font-weight: 600;
+    }
 
-    .admin-only { display: none !important; }
+    /* 管理員限定區塊 */
+    .admin-only, .admin-only-block { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
-    .admin-only-block { display: none !important; }
     body.is-admin .admin-only-block { display: block !important; }
 
-    .ticket-card {
-      background: #FFFDF8;
-      border: 1px solid #DCCBB1;
-      position: relative;
-      box-shadow: 0 10px 26px -14px rgba(61, 50, 46, 0.2);
+    /* 常駐於頁面底部的單句即時動態歌詞條 */
+    .floating-lyric-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 68px;
+      transform: translateX(-50%);
+      z-index: 48;
+      max-width: min(92vw, 460px);
+      width: max-content;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(42, 20, 28, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(246, 223, 176, 0.48);
+      box-shadow: 0 10px 26px rgba(18, 8, 12, 0.42), 0 0 18px rgba(246, 214, 152, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.3s ease;
     }
-    .ticket-card::before {
-      content: ""; position: absolute; inset: 5px;
-      border: 1px dashed rgba(201, 169, 110, 0.45); pointer-events: none;
+    .floating-lyric-bar:hover {
+      border-color: rgba(246, 223, 176, 0.82);
+    }
+    body.envelope-locked .floating-lyric-bar,
+    body.lyrics-modal-open .floating-lyric-bar {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(12px);
+    }
+    .floating-lyric-dot {
+      color: #F6DFB0;
+      font-size: 11px;
+      flex-shrink: 0;
+      animation: starTwinkle 2.2s ease-in-out infinite;
+    }
+    .floating-lyric-text {
+      font-family: 'Klee One', 'Noto Serif TC', serif;
+      font-size: 13.5px;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+      color: #FFF4DC;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: min(76vw, 390px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .floating-lyric-text.is-switching {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    body.mood-chorus .floating-lyric-bar {
+      border-color: rgba(246, 223, 176, 0.78);
+      box-shadow: 0 10px 30px rgba(18, 8, 12, 0.48), 0 0 24px rgba(246, 214, 152, 0.32);
     }
 
-    .nav-scroll { scrollbar-width: none; }
+    .nav-scroll { scrollbar-width: none; -ms-overflow-style: none; }
     .nav-scroll::-webkit-scrollbar { display: none; }
 
-    /* 1:1 列印與 PDF 匯出保護 */
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html, body { background: #FAF5EE !important; }
-      body.envelope-locked { overflow: visible; height: auto; }
-      .no-print, .envelope-overlay, .petal-layer, .lyrics-modal, .polaroid-dev-badge, .polaroid-replay-btn { display: none !important; }
-      .zine-container { max-width: 100% !important; width: 100% !important; box-shadow: none !important; border: none !important; background-image: none !important; background-color: #FAF5EE !important; }
+      .zine-container { max-width: 100% !important; width: 100% !important; box-shadow: none !important; border: none !important; }
+      .no-print, .petal-layer, #fxCanvas, .envelope-overlay, .scroll-progress-bar { display: none !important; }
       .polaroid-frame, .chapter-block, .note-card, .ticket-card { break-inside: avoid; page-break-inside: avoid; }
-      .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
-      .polaroid-stage::after { display: none !important; animation: none !important; }
-      .polaroid-main-img.is-visible { filter: none !important; opacity: 1 !important; animation: none !important; }
-      .gentle-float { animation: none !important; }
     }
   </style>
 </head>
 <body class="envelope-locked">
 
-  <audio id="bgmAudio" src="bgm.mp3" preload="metadata"></audio>
+  <!-- 頂部香檳金閱讀進度條 -->
+  <div class="scroll-progress-bar no-print" id="scrollProgressBar"></div>
+
+  <!-- 全螢幕浪漫粒子 / 煙火 / 花瓣 Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- 全域隱藏圖片上傳器與背景音樂 -->
   <input type="file" id="globalPhotoInput" accept="image/*" class="hidden" />
-  <input type="file" id="syncAudioInput" accept="audio/*" class="hidden" />
+  <audio id="bgmAudio" src="bgm.mp3" preload="auto" loop></audio>
 
-  <!-- 開場儀式 -->
-  <div id="envelopeOverlay" class="envelope-overlay no-print" role="dialog" aria-label="拆封生日信函">
-    <div class="velvet-bokeh" style="width:140px;height:140px;left:8%;top:12%;animation-duration:9s;"></div>
-    <div class="velvet-bokeh" style="width:90px;height:90px;right:10%;top:22%;animation-duration:11s;animation-delay:1s;"></div>
-    <div class="velvet-bokeh" style="width:160px;height:160px;left:18%;bottom:10%;animation-duration:12s;animation-delay:2s;"></div>
-    <div class="velvet-bokeh" style="width:110px;height:110px;right:14%;bottom:18%;animation-duration:10s;animation-delay:0.5s;"></div>
+  <!-- 開場儀式：深酒紅絲絨暮色 × 電影序章三句引言 × 燙金緞帶火漆信封 -->
+  <div class="envelope-overlay no-print" id="envelopeOverlay" role="dialog" aria-label="拆開生日紀念誌信封">
+    <div class="velvet-bokeh" style="width:180px;height:180px;top:10%;left:8%;animation-duration:9s;"></div>
+    <div class="velvet-bokeh" style="width:240px;height:240px;bottom:12%;right:6%;animation-duration:12s;animation-delay:2s;"></div>
+    <div class="velvet-bokeh" style="width:120px;height:120px;top:52%;left:72%;animation-duration:8s;animation-delay:1s;"></div>
 
-    <div class="env-story-lines" id="storyLinesWrap">
-      <p class="env-story-line" id="storyLine1">沒能一直陪妳走下去，是我心裡最輕的遺憾。</p>
-      <p class="env-story-line" id="storyLine2">但能遇見妳、記得妳的笑，卻是我最大的幸運。</p>
-      <p class="env-story-line accent" id="storyLine3">熊寶，拆開這封信吧，生日快樂。</p>
+    <div class="env-story-lines" id="envStoryLines">
+      <p class="env-story-line" id="storyLine1">時間總是走得比我們以為的還快，</p>
+      <p class="env-story-line" id="storyLine2">快到來不及好好說一聲捨不得，又到了妳的生日。</p>
+      <p class="env-story-line accent" id="storyLine3">所以今晚，我把所有的祝福，都安靜折進這封信裡。</p>
     </div>
 
     <div class="env-stage-wrap" id="envStageWrap">
@@ -1342,56 +1681,36 @@
         <div class="env-body">
           <div class="env-stamp">
             <span>2026</span>
-            <span>12.30</span>
-            <span>♥</span>
+            <span class="font-bold text-[10px]">12.30</span>
+            <span>限定</span>
           </div>
           <div class="env-postmark">TAIPEI<br />12.30</div>
-          <div class="absolute bottom-4 left-5 text-left pointer-events-none">
-            <p class="font-hand text-2xl text-[#8C4A46] leading-none">To 熊寶</p>
-            <p class="text-[10px] tracking-[0.2em] text-[#A0846A] mt-1">2026.12.30 · BIRTHDAY LETTER</p>
-          </div>
         </div>
 
         <div class="env-letter-card">
-          <p class="text-[10px] tracking-[0.26em] uppercase text-[#C9A96E]">For You</p>
-          <p class="font-serif-tc text-xl font-bold text-[#3D322E] mt-1">致。熊寶</p>
-          <p class="font-klee text-xs text-[#6E5D56] mt-2">今晚，只屬於你</p>
+          <p class="font-hand text-2xl text-[#C9A96E] leading-none mb-1">To 熊寶</p>
+          <p class="font-serif-tc text-base font-bold text-[#3D322E] tracking-widest">生日快樂</p>
+          <p class="text-[11px] text-[#7D6B63] mt-1.5 tracking-wider">今晚，只屬於妳</p>
         </div>
 
         <div class="env-flap"></div>
         <div class="env-ribbon left"></div>
         <div class="env-ribbon right"></div>
-        <button type="button" id="openEnvelopeBtn" class="wax-seal-btn" aria-label="輕觸拆封">
+
+        <button type="button" class="wax-seal-btn" id="openEnvelopeBtn" aria-label="輕觸火漆蠟封拆封">
           <span>12.30</span>
-          <span class="text-[9px] font-normal tracking-widest mt-0.5">拆封</span>
+          <span class="text-[8px] font-normal tracking-wider mt-0.5">拆封</span>
         </button>
       </div>
-      <p class="env-stage-hint">✦ 請輕觸紅色火漆蠟封拆封 ✦</p>
+      <p class="env-stage-hint">輕觸紅色火漆蠟封 · 拆開這封信</p>
     </div>
 
     <div class="env-gold-burst"></div>
   </div>
 
-  <!-- 頂部香檳金閱讀進度條 -->
-  <div id="scrollProgressBar" class="scroll-progress-bar no-print"></div>
-
-  <!-- 全螢幕高畫質粒子特效畫布 -->
-  <canvas id="fxCanvas" class="no-print" aria-hidden="true"></canvas>
-
-  <!-- 飄落星點與花瓣背景層 -->
-  <div class="petal-layer no-print" aria-hidden="true">
-    <div class="petal text-[#C9A96E]/60" style="left: 8%; animation-duration: 14s; animation-delay: 0s; font-size: 12px;">✦</div>
-    <div class="petal text-[#E5B8B5]/70" style="left: 24%; animation-duration: 17s; animation-delay: 2s; font-size: 14px;">❀</div>
-    <div class="petal text-[#C9A96E]/50" style="left: 45%; animation-duration: 19s; animation-delay: 5s; font-size: 10px;">✧</div>
-    <div class="petal text-[#C9BACF]/70" style="left: 68%; animation-duration: 16s; animation-delay: 1s; font-size: 13px;">✿</div>
-    <div class="petal text-[#E5B8B5]/60" style="left: 85%; animation-duration: 15s; animation-delay: 4s; font-size: 11px;">✦</div>
-    <div class="petal text-[#C9A96E]/55" style="left: 93%; animation-duration: 21s; animation-delay: 7s; font-size: 12px;">❀</div>
-  </div>
-
   <div class="zine-container pb-28">
-
     <!-- 頂部極簡導覽列 -->
-    <nav class="no-print sticky top-0 z-40 bg-[#FAF5EE]/92 backdrop-blur-md border-b border-[#E8DCCA] px-3 py-2">
+    <nav class="no-print sticky top-0 z-40 bg-[#FAF5EE]/90 backdrop-blur-md border-b border-[#E8DCCA] px-3 py-2">
       <div class="nav-scroll flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[11px] font-medium">
         <a href="#cover" class="px-3 py-1 rounded-full bg-[#3D322E] text-[#FAF5EE]">封面</a>
         <a href="#ch1" class="px-3 py-1 rounded-full bg-[#F2D7D5]/60 text-[#3D322E]">01 遇見</a>
@@ -1408,17 +1727,17 @@
     <header id="cover" class="relative px-6 pt-9 pb-10 text-center">
       <svg class="w-full h-11 mb-2" viewBox="0 0 440 48" fill="none" aria-hidden="true">
         <path d="M0 10 Q110 34 220 14 Q330 34 440 10" stroke="#C9A96E" stroke-width="1.2" opacity="0.75"/>
-        <circle class="fairy-bulb" cx="52" cy="21" r="4.2" fill="#F6DFB0" stroke="#C9A96E" stroke-width="1"/>
-        <circle class="fairy-bulb" cx="112" cy="25" r="3.6" fill="#F2D7D5" stroke="#C9A96E" stroke-width="1"/>
+        <circle class="fairy-bulb" cx="52" cy="21" r="4" fill="#F6DFB0" stroke="#C9A96E" stroke-width="1"/>
+        <circle class="fairy-bulb" cx="112" cy="25" r="3.5" fill="#F2D7D5" stroke="#C9A96E" stroke-width="1"/>
         <circle class="fairy-bulb" cx="172" cy="20" r="4.5" fill="#FFF1CF" stroke="#C9A96E" stroke-width="1"/>
-        <circle class="fairy-bulb" cx="220" cy="18" r="3.6" fill="#F6DFB0" stroke="#C9A96E" stroke-width="1"/>
-        <circle class="fairy-bulb" cx="272" cy="22" r="4.2" fill="#F2D7D5" stroke="#C9A96E" stroke-width="1"/>
-        <circle class="fairy-bulb" cx="332" cy="25" r="3.6" fill="#FFF1CF" stroke="#C9A96E" stroke-width="1"/>
-        <circle class="fairy-bulb" cx="390" cy="20" r="4.2" fill="#F6DFB0" stroke="#C9A96E" stroke-width="1"/>
+        <circle class="fairy-bulb" cx="220" cy="18" r="3.5" fill="#F6DFB0" stroke="#C9A96E" stroke-width="1"/>
+        <circle class="fairy-bulb" cx="272" cy="22" r="4" fill="#F2D7D5" stroke="#C9A96E" stroke-width="1"/>
+        <circle class="fairy-bulb" cx="332" cy="25" r="3.5" fill="#FFF1CF" stroke="#C9A96E" stroke-width="1"/>
+        <circle class="fairy-bulb" cx="390" cy="20" r="4" fill="#F6DFB0" stroke="#C9A96E" stroke-width="1"/>
       </svg>
 
       <p class="text-[10px] tracking-[0.28em] uppercase text-[#A0846A] font-medium mb-2">
-        Happy Birthday · 2026.12.30 · Keepsake Zine
+        <span class="twinkle-star">✦</span> Happy Birthday · 2026.12.30 · Keepsake Zine <span class="twinkle-star delay-1">✦</span>
       </p>
       <h1 class="font-serif-tc text-[28px] leading-snug font-bold tracking-wider shimmer-title">
         給熊寶的<br />生日紀念誌
@@ -1429,14 +1748,13 @@
 
       <div class="relative flex justify-center my-4">
         <div class="hero-halo" aria-hidden="true"></div>
-        <span class="twinkle-star absolute top-3 left-8 text-[#C9A96E] text-sm pointer-events-none" aria-hidden="true">✦</span>
-        <span class="twinkle-star delay-1 absolute top-10 right-7 text-[#D9A7A4] text-xs pointer-events-none" aria-hidden="true">✧</span>
-        <span class="twinkle-star delay-2 absolute bottom-4 left-12 text-[#C9A96E] text-xs pointer-events-none" aria-hidden="true">❀</span>
         <svg class="gentle-float relative z-10" width="220" height="170" viewBox="0 0 240 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="彎月與抱封蠟情書的小熊">
+          <path d="M58 26 C40 34 33 56 44 74 C53 89 72 95 88 87 C73 91 58 84 52 70 C45 55 50 37 58 26 Z" fill="#F6E6C6" stroke="#C9A96E" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M168 38 L206 24 L182 54 L177 42 Z" fill="#FFFDF9" stroke="#3D322E" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M177 42 L206 24" stroke="#3D322E" stroke-width="1"/>
+          <path d="M128 52 C142 48 156 46 168 41" stroke="#C9A96E" stroke-width="1.2" stroke-dasharray="3 4"/>
           <path d="M196 86 L198 92 L204 94 L198 96 L196 102 L194 96 L188 94 L194 92 Z" fill="#C9A96E"/>
           <path d="M40 112 L41.5 116 L45.5 117.5 L41.5 119 L40 123 L38.5 119 L34.5 117.5 L38.5 116 Z" fill="#D9A7A4"/>
-          <circle cx="145" cy="24" r="2" fill="#C9A96E"/>
-          <circle cx="88" cy="40" r="1.5" fill="#C9A96E"/>
           <circle cx="96" cy="72" r="13" fill="#E8D5C4" stroke="#3D322E" stroke-width="1.6"/>
           <circle cx="96" cy="72" r="6" fill="#F2D7D5"/>
           <circle cx="144" cy="72" r="13" fill="#E8D5C4" stroke="#3D322E" stroke-width="1.6"/>
@@ -1453,7 +1771,6 @@
           <rect x="98" y="129" width="44" height="30" rx="3" fill="#FFFDF9" stroke="#3D322E" stroke-width="1.4"/>
           <path d="M98 129 L120 146 L142 129" stroke="#C9A96E" stroke-width="1.3" stroke-linejoin="round"/>
           <circle cx="120" cy="145" r="5" fill="#C97C76" stroke="#3D322E" stroke-width="1.1"/>
-          <path d="M118.2 144.8 C118.2 143.6 119.5 143.2 120 144.2 C120.5 143.2 121.8 143.6 121.8 144.8 C121.8 146.1 120 147.2 120 147.2 C120 147.2 118.2 146.1 118.2 144.8 Z" fill="#FFFDF9"/>
           <circle cx="96" cy="145" r="7" fill="#EFE0D1" stroke="#3D322E" stroke-width="1.5"/>
           <circle cx="144" cy="145" r="7" fill="#EFE0D1" stroke="#3D322E" stroke-width="1.5"/>
           <path d="M72 166 Q120 174 168 166" stroke="#C9A96E" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
@@ -1465,6 +1782,88 @@
         <p class="font-klee text-[14.5px] leading-[1.9] text-[#3D322E] tracking-wide">
           「時間走得太快了，快到我來不及把每一次看妳笑的瞬間都留住。所以我把這一個晚上折成一封信，送給最珍貴的熊寶。」
         </p>
+      </div>
+
+      <!-- 首頁黑膠唱片轉動區＋即時單句動態歌詞 -->
+      <div class="hero-vinyl-section no-print" id="heroVinylSection">
+        <span class="turntable-screw tl" aria-hidden="true"></span>
+        <span class="turntable-screw tr" aria-hidden="true"></span>
+        <span class="turntable-screw bl" aria-hidden="true"></span>
+        <span class="turntable-screw br" aria-hidden="true"></span>
+
+        <div class="turntable-topbar">
+          <span class="turntable-brand">KEEPSAKE · 2026</span>
+          <span class="turntable-led-wrap">
+            <span class="turntable-led" aria-hidden="true"></span>
+            <span id="turntableModeText">33 RPM</span>
+          </span>
+        </div>
+
+        <div class="hero-vinyl-stage" id="heroVinylStage" role="button" tabindex="0" aria-label="輕觸唱片播放或暫停 致。熊寶">
+          <div class="turntable-ambient" aria-hidden="true"></div>
+
+          <div class="turntable-platter">
+            <div class="hero-vinyl-disc" id="heroVinylDisc">
+              <!-- 繞圓弧形字環 -->
+              <svg class="hero-vinyl-ring-svg" viewBox="0 0 192 192" aria-hidden="true">
+                <defs>
+                  <path id="vinylTextRing" d="M 96,96 m -62,0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0" />
+                </defs>
+                <text fill="#F6DFB0" fill-opacity="0.72" font-size="7.5" letter-spacing="2.2" font-family="serif">
+                  <textPath href="#vinylTextRing" startOffset="0%">
+                    ★ SIDE A · 2026.12.30 · 致。熊寶 · HAPPY BIRTHDAY
+                  </textPath>
+                </text>
+              </svg>
+
+              <div class="hero-vinyl-photo-wrap">
+                <img
+                  src="S__17440776_0.jpg"
+                  alt="黑膠唱片封面照片"
+                  class="hero-vinyl-photo"
+                  onerror="this.src='https://placehold.co/240x240/F2D7D5/3D322E?text=12.30'"
+                />
+              </div>
+              <div class="hero-vinyl-center-pin"></div>
+            </div>
+          </div>
+
+          <!-- 精密 S 型金屬唱臂 SVG -->
+          <svg class="hero-tonearm" viewBox="0 0 78 146" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- 底座外環 -->
+            <circle cx="54" cy="28" r="16" fill="#2A201D" stroke="#C9A96E" stroke-width="1.4"/>
+            <circle cx="54" cy="28" r="11" fill="#3D2F28" stroke="#F6DFB0" stroke-width="0.9"/>
+            <!-- 配重塊 -->
+            <rect x="46" y="4" width="16" height="12" rx="2.5" fill="url(#armBrass)" stroke="#231815" stroke-width="1"/>
+            <defs>
+              <linearGradient id="armBrass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8C6D46"/>
+                <stop offset="45%" stop-color="#F6DFB0"/>
+                <stop offset="100%" stop-color="#7E5E36"/>
+              </linearGradient>
+            </defs>
+            <!-- 轉軸中心 -->
+            <circle cx="54" cy="28" r="5" fill="#C9A96E" stroke="#1F1614" stroke-width="1"/>
+            <!-- S 型唱臂管 -->
+            <path d="M54 28 C54 56, 48 68, 40 84 C34 96, 28 106, 24 118" stroke="#241916" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M54 28 C54 56, 48 68, 40 84 C34 96, 28 106, 24 118" stroke="url(#armBrass)" stroke-width="3.6" stroke-linecap="round"/>
+            <!-- 唱頭殼 Headshell -->
+            <g transform="translate(22,120) rotate(-26)">
+              <rect x="-8" y="-6" width="16" height="22" rx="2.5" fill="#2B211E" stroke="#C9A96E" stroke-width="1.1"/>
+              <line x1="6" y1="10" x2="12" y2="12" stroke="#F6DFB0" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="0" cy="14" r="2.2" fill="#FFD88A"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-vinyl-meta">
+          <div class="wave-bars" id="heroWaveBars"><span></span><span></span><span></span></div>
+          <p class="hero-vinyl-status" id="heroVinylStatus">輕觸唱片 · 致。熊寶</p>
+        </div>
+
+        <div class="hero-lyric-single-wrap" id="heroLyricWrap" role="button" tabindex="0" title="輕觸查看完整動態歌詞">
+          <p class="hero-lyric-single" id="heroSingleLyric">「致。熊寶 · 輕觸唱片開始播放」</p>
+        </div>
       </div>
 
       <!-- 氛圍橫幅 1 -->
@@ -1847,6 +2246,12 @@
     </footer>
   </div>
 
+  <!-- 常駐頁面單句即時動態歌詞條（不需點開視窗） -->
+  <div id="floatingLyricBar" class="floating-lyric-bar no-print" role="button" tabindex="0" aria-label="即時歌詞">
+    <span class="floating-lyric-dot" aria-hidden="true">♪</span>
+    <p id="floatingSingleLyric" class="floating-lyric-text">【前奏】</p>
+  </div>
+
   <!-- 右下角浮動控制列 -->
   <div class="no-print fixed bottom-5 right-4 z-50 flex items-center gap-2">
     <button type="button" onclick="window.print()" class="flex items-center gap-1 px-3 py-2.5 rounded-full bg-[#FFFDF9] text-[#3D322E] text-xs font-medium shadow-lg border border-[#C9A96E]/65" title="儲存為 PDF">
@@ -2143,6 +2548,14 @@
       const musicLabel = document.getElementById('musicLabel');
       const waveBars = document.getElementById('waveBars');
       const lyricsVinyl = document.getElementById('lyricsVinyl');
+      const heroVinylStage = document.getElementById('heroVinylStage');
+      const heroVinylSection = document.getElementById('heroVinylSection');
+      const heroWaveBars = document.getElementById('heroWaveBars');
+      const heroSingleLyric = document.getElementById('heroSingleLyric');
+      const heroLyricWrap = document.getElementById('heroLyricWrap');
+      const heroVinylStatus = document.getElementById('heroVinylStatus');
+      const floatingLyricBar = document.getElementById('floatingLyricBar');
+      const floatingSingleLyric = document.getElementById('floatingSingleLyric');
 
       setTimeout(() => { if (storyLine1) storyLine1.classList.add('is-shown'); }, 400);
       setTimeout(() => { if (storyLine2) storyLine2.classList.add('is-shown'); }, 1500);
@@ -2154,77 +2567,108 @@
         if (musicLabel) musicLabel.textContent = playing ? '暫停 致。熊寶' : '播放 致。熊寶';
         if (waveBars) waveBars.classList.toggle('is-playing', playing);
         if (lyricsVinyl) lyricsVinyl.classList.toggle('is-playing', playing);
+        if (heroVinylStage) heroVinylStage.classList.toggle('is-playing', playing);
+        if (heroVinylSection) heroVinylSection.classList.toggle('is-playing', playing);
+        if (heroWaveBars) heroWaveBars.classList.toggle('is-playing', playing);
+        if (heroVinylStatus) heroVinylStatus.textContent = playing ? '正在播放 · 致。熊寶' : '輕觸唱片 · 致。熊寶';
       }
 
-      let isOpeningEnv = false;
-      function handleOpenEnvelope() {
-        if (isOpeningEnv) return;
-        isOpeningEnv = true;
+      if (heroVinylStage && bgmAudio) {
+        heroVinylStage.addEventListener('click', () => {
+          if (bgmAudio.paused) bgmAudio.play().catch(() => {});
+          else bgmAudio.pause();
+        });
+      }
+      if (heroLyricWrap) {
+        heroLyricWrap.addEventListener('click', () => {
+          const lm = document.getElementById('lyricsModal');
+          if (lm) {
+            lm.classList.add('is-open');
+            document.body.classList.add('lyrics-modal-open');
+          }
+        });
+      }
+      if (floatingLyricBar) {
+        floatingLyricBar.addEventListener('click', () => {
+          const lm = document.getElementById('lyricsModal');
+          if (lm) {
+            lm.classList.add('is-open');
+            document.body.classList.add('lyrics-modal-open');
+          }
+        });
+      }
+
+      /* 1-2. 點擊火漆蠟封拆封信封 → 展開信紙 → 暖金轉場 → 自動播放音樂與煙火 */
+      let envelopeOpened = false;
+      function openEnvelope(e) {
+        if (e) e.stopPropagation();
+        if (envelopeOpened) return;
+        envelopeOpened = true;
         if (luxuryEnvelope) luxuryEnvelope.classList.add('is-opening');
         if (bgmAudio) {
           bgmAudio.play().then(() => updatePlayUi(true)).catch(() => updatePlayUi(false));
         }
-        setTimeout(() => { if (envelopeOverlay) envelopeOverlay.classList.add('is-bursting'); }, 900);
+        setTimeout(() => {
+          if (envelopeOverlay) envelopeOverlay.classList.add('is-bursting');
+        }, 1250);
         setTimeout(() => {
           if (envelopeOverlay) envelopeOverlay.classList.add('is-dismissed');
           document.body.classList.remove('envelope-locked');
           if (window.launchFireworksShow) window.launchFireworksShow(3);
-        }, 1450);
+        }, 1850);
       }
-      if (openEnvelopeBtn) openEnvelopeBtn.addEventListener('click', (e) => { e.stopPropagation(); handleOpenEnvelope(); });
-      if (luxuryEnvelope) luxuryEnvelope.addEventListener('click', handleOpenEnvelope);
+      if (openEnvelopeBtn) openEnvelopeBtn.addEventListener('click', openEnvelope);
+      if (luxuryEnvelope) luxuryEnvelope.addEventListener('click', openEnvelope);
 
-      /* 2. 渲染六個章節 & 拍立得 */
+      /* 2. 渲染六個章節與拍立得、捲動淡入及顯影偵測 */
       const chaptersMount = document.getElementById('chaptersMount');
       if (chaptersMount) {
         chaptersMount.innerHTML = chaptersData.map((ch) => `
-          <section id="${ch.id}" class="chapter-block scroll-mt-14 reveal-on-scroll space-y-4">
+          <section id="${ch.id}" class="chapter-block scroll-mt-14 space-y-4 reveal-on-scroll">
             <div class="flex items-end justify-between border-b border-[#E8DCCA] pb-2">
               <div>
                 <p class="font-hand text-xl text-[#C9A96E] leading-none">Chapter ${ch.num}</p>
                 <h2 class="font-serif-tc text-xl font-bold text-[#3D322E]">${ch.title}</h2>
               </div>
-              <span class="text-[#C9A96E] text-xs tracking-widest">NO. ${ch.num}</span>
+              <span class="font-hand text-2xl text-[#C9A96E]/80">${ch.num}</span>
             </div>
 
             <div class="quote-art-card ${ch.quoteStyle}">
               ${ch.extraDecor || ''}
-              <p class="font-klee text-[14px] leading-[1.85] relative z-10">${ch.quote}</p>
+              <p class="font-klee text-[14.5px] leading-[1.9] relative z-10">${ch.quote}</p>
             </div>
 
             <div class="polaroid-widget max-w-[340px] mx-auto" data-polaroid data-default-src="${ch.src}">
-              <div class="polaroid-flip-scene ${ch.rotate}">
+              <div class="polaroid-flip-scene">
                 <div class="polaroid-flip-inner">
-                  <div class="polaroid-face polaroid-frame">
-                    <div class="washi-tape ${ch.tape} -top-2.5 left-1/2 -translate-x-1/2 w-20 -rotate-1 rounded-sm"></div>
+                  <div class="polaroid-face polaroid-frame ${ch.rotate}">
+                    <div class="washi-tape ${ch.tape} -top-2.5 left-6 w-20 -rotate-2 rounded-sm"></div>
                     <div class="polaroid-stage ${ch.portrait ? 'is-portrait' : ''}">
                       <img class="polaroid-blur-bg" alt="" aria-hidden="true" />
                       <img class="polaroid-main-img" alt="熊寶專屬拍立得 ${ch.num}" />
                       <span class="polaroid-dev-badge">Developing... 顯影中</span>
-                      <div class="polaroid-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center z-10">
+                      <div class="polaroid-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
                         <span class="text-2xl mb-1.5">📷</span>
-                        <p class="text-xs font-medium text-[#E8DDD5]">點此上傳照片</p>
-                        <p class="text-[10px] text-[#B8A59E] mt-0.5">${ch.src}</p>
+                        <p class="text-xs font-medium text-[#E8DDD5]">${ch.src}</p>
                       </div>
                     </div>
-                    <div class="mt-3 flex items-center justify-between px-1">
+                    <div class="mt-3 flex items-center justify-between px-1 gap-2">
                       <span class="font-hand text-xl text-[#3D322E]">${ch.caption}</span>
                       <div class="flex items-center gap-1.5">
-                        <button type="button" class="polaroid-replay-btn" data-action="replay-dev" title="重播顯影動畫">↺</button>
-                        <span class="text-[10px] tracking-widest text-[#A0846A]">輕觸翻面 ↻</span>
+                        <span class="text-[10px] tracking-widest text-[#A0846A]">NO. ${ch.num}</span>
+                        <button type="button" data-action="replay-dev" class="polaroid-replay-btn no-print" title="重播顯影">↺</button>
                       </div>
                     </div>
                   </div>
                   <div class="polaroid-face polaroid-back">
                     <div>
-                      <p class="font-hand text-xl text-[#B98D68] mb-2">Behind the Photo</p>
-                      <p class="font-klee text-[14px] leading-[2] text-[#3D322E]">${ch.backText}</p>
+                      <p class="text-[10px] tracking-[0.22em] text-[#B98D68] uppercase mb-3">Behind the Photo · ${ch.num}</p>
+                      <p class="font-klee text-[14px] leading-[1.95] text-[#3D322E]">${ch.backText}</p>
                     </div>
-                    <p class="text-[10px] text-right tracking-widest text-[#A0846A]">2026.12.30 · 輕觸翻回</p>
+                    <p class="text-[10px] text-right text-[#A0846A] tracking-widest">輕觸翻回正面 ↺</p>
                   </div>
                 </div>
               </div>
-
               <div class="admin-only-block no-print mt-2.5 bg-[#FFFDF9] rounded-lg p-2.5 border border-[#E5D7C4] shadow-sm space-y-2">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <button type="button" data-action="upload" class="flex-1 min-w-[84px] py-1 px-2 rounded bg-[#3D322E] text-[#FAF5EE] text-[11px] font-medium">📷 更換照片</button>
@@ -2241,27 +2685,32 @@
               </div>
             </div>
 
-            ${ch.bannerHtml}
+            ${ch.bannerHtml || ''}
           </section>
         `).join('');
       }
 
       const revealObs = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
-      }, { threshold: 0.1 });
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
       document.querySelectorAll('.reveal-on-scroll').forEach((el) => revealObs.observe(el));
 
       const developObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) { entry.target.classList.add('is-developed'); developObs.unobserve(entry.target); }
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-developed');
+            developObs.unobserve(entry.target);
+          }
         });
       }, { threshold: 0.55 });
 
       const globalInput = document.getElementById('globalPhotoInput');
       let activeUploadCallback = null;
-      const allPolaroidStates = {};
-      const allControllers = [];
-
       if (globalInput) {
         globalInput.addEventListener('change', (e) => {
           const file = e.target.files && e.target.files[0];
@@ -2272,6 +2721,8 @@
         });
       }
 
+      const allPolaroidStates = {};
+      const allControllers = [];
       const CFG_STORAGE_KEY = 'aina_polaroid_cfgs_v1';
       let savedCfgs = {};
       try { savedCfgs = JSON.parse(localStorage.getItem(CFG_STORAGE_KEY) || '{}'); } catch (_) {}
@@ -2504,11 +2955,25 @@
             el.classList.toggle('is-active', i === idx);
             el.classList.toggle('is-past', i < idx);
           });
-          if (lines[idx] && lyricsModal && lyricsModal.classList.contains('is-open')) {
-            lines[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (heroSingleLyric && lyricsData[idx]) {
+            const nextTxt = lyricsData[idx].text;
+            heroSingleLyric.classList.add('is-switching');
+            setTimeout(() => {
+              heroSingleLyric.textContent = nextTxt;
+              heroSingleLyric.classList.remove('is-switching');
+            }, 180);
+          }
+          if (floatingSingleLyric && lyricsData[idx]) {
+            const nextTxt = lyricsData[idx].text;
+            floatingSingleLyric.classList.add('is-switching');
+            setTimeout(() => {
+              floatingSingleLyric.textContent = nextTxt;
+              floatingSingleLyric.classList.remove('is-switching');
+            }, 180);
           }
         }
       }
+      syncLyricsToTime(0);
       if (bgmAudio) {
         bgmAudio.addEventListener('timeupdate', () => syncLyricsToTime(bgmAudio.currentTime));
         bgmAudio.addEventListener('play', () => updatePlayUi(true));
@@ -2520,8 +2985,14 @@
           else bgmAudio.pause();
         });
       }
-      if (openLyricsBtn && lyricsModal) openLyricsBtn.addEventListener('click', () => lyricsModal.classList.add('is-open'));
-      if (closeLyricsBtn && lyricsModal) closeLyricsBtn.addEventListener('click', () => lyricsModal.classList.remove('is-open'));
+      if (openLyricsBtn && lyricsModal) openLyricsBtn.addEventListener('click', () => {
+        lyricsModal.classList.add('is-open');
+        document.body.classList.add('lyrics-modal-open');
+      });
+      if (closeLyricsBtn && lyricsModal) closeLyricsBtn.addEventListener('click', () => {
+        lyricsModal.classList.remove('is-open');
+        document.body.classList.remove('lyrics-modal-open');
+      });
       if (lyricProgress && bgmAudio) {
         lyricProgress.addEventListener('input', (e) => {
           const val = parseFloat(e.target.value) || 0;
