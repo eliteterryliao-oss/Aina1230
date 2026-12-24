@@ -370,7 +370,7 @@
     }
     .gentle-float { animation: gentleFloat 5s ease-in-out infinite; }
 
-    /* 全螢幕浪漫粒子 / 煙火 / 花瓣 Canvas */
+    /* 全螢幕浪漫粒子 / 煙火 / 花瓣 / 彩帶 Canvas */
     #fxCanvas {
       position: fixed;
       inset: 0;
@@ -849,7 +849,7 @@
     }
 
     /* ============================================================
-       動態歌詞視窗（恢復原樣：完整捲動清單 + 當前句高亮）
+       動態歌詞視窗（完整捲動清單 + 當前句高亮）
        ============================================================ */
     .lyrics-modal {
       position: fixed;
@@ -1484,7 +1484,7 @@
   <!-- 頂部香檳金閱讀進度條 -->
   <div class="scroll-progress-bar no-print" id="scrollProgressBar"></div>
 
-  <!-- 全螢幕浪漫粒子 / 煙火 / 花瓣 Canvas -->
+  <!-- 全螢幕浪漫粒子 / 煙火 / 花瓣 / 彩帶 Canvas -->
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
   <!-- 全域隱藏圖片上傳器與背景音樂 -->
@@ -1988,7 +1988,7 @@
         </div>
       </div>
 
-      <!-- 妳心裡的生日願望 -->
+      <!-- 妳心裡的生日願望（本機封存 + 雲端接收端點支援） -->
       <div class="mt-7 bg-[#FFFDF9] border border-[#E5D7C4] rounded-xl p-4 text-left shadow-sm">
         <p class="font-serif-tc text-sm font-bold text-[#3D322E] mb-1">💌 妳心裡的生日願望</p>
         <p class="text-[11px] text-[#7D6B63] mb-3">不管什麼時候寫下它，我都會替妳實現。</p>
@@ -2010,11 +2010,24 @@
             <p class="text-[10px] tracking-[0.22em] text-[#B98D68] uppercase mb-1.5">Sealed Birthday Wish</p>
             <p id="wishSealedText" class="font-klee text-[14.5px] leading-[1.9] text-[#3D322E] whitespace-pre-line pr-8"></p>
             <p id="wishSealedTime" class="mt-3 pt-2 border-t border-dashed border-[#C9A96E]/55 text-[10px] text-[#8E703E] font-mono"></p>
-            <p class="mt-1.5 font-klee text-[12px] text-[#9E4F4B]">這個願望已經好好收下了，我會替妳實現它。</p>
+            <div class="mt-1.5 flex items-center justify-between gap-2 flex-wrap">
+              <p class="font-klee text-[12px] text-[#9E4F4B]" id="wishCloudStatus">這個願望已經好好收下了，我會替妳實現它。</p>
+              <button type="button" id="copyWishToSendBtn" class="px-2.5 py-1 rounded-full border border-[#C9A96E]/60 bg-[#FAF5EE] text-[10px] text-[#7D5844] hover:bg-[#F4E6D3]">📋 複製願望傳給我</button>
+            </div>
           </div>
           <div class="mt-2 text-right admin-only-block no-print">
             <button type="button" id="resetWishAdminBtn" class="text-[10px] text-[#9E6B4F] underline">↺ 解除封存（僅管理員）</button>
           </div>
+        </div>
+
+        <!-- 管理員專用：雲端接收網址設定 -->
+        <div class="admin-only-block no-print mt-3 pt-3 border-t border-dashed border-[#E3D4BE]">
+          <p class="text-[10.5px] font-medium text-[#6E5D56] mb-1">☁️ 雲端接收設定（僅管理員可見 · 支援 Formspree / Google Apps Script）</p>
+          <div class="flex gap-1.5">
+            <input type="url" id="wishCloudEndpointInput" class="flex-1 rounded border border-[#E3D4BE] bg-[#FAF5EE] px-2 py-1 text-[10.5px] text-[#3D322E]" placeholder="貼上 https://formspree.io/f/... 或 GAS 網址" />
+            <button type="button" id="saveWishEndpointBtn" class="px-2.5 py-1 rounded bg-[#C9A96E] text-[#2A1F1B] text-[10.5px] font-medium shrink-0">儲存</button>
+          </div>
+          <p id="wishEndpointHint" class="text-[10px] text-[#8E703E] mt-1"></p>
         </div>
       </div>
 
@@ -2133,6 +2146,9 @@
 
   <script>
     (function () {
+      // 可在此直接填入你的雲端接收網址（Formspree 或 Google Apps Script Web App URL）
+      const DEFAULT_WISH_CLOUD_ENDPOINT = "";
+
       const DEFAULT_POLAROID_CFGS = {
         "S__17440772_0.jpg": { zoom: 0.9, tx: 16.2, ty: -11.3, boxW: 325, boxH: 403 },
         "S__17440774_0.jpg": { zoom: 0.6, tx: 66.8, ty: 0.6, boxW: 322, boxH: 244 },
@@ -2382,15 +2398,57 @@
       }, { passive: true });
 
       /* ============================================================
-         0-2. 全螢幕浪漫煙火 & 花瓣粒子引擎
+         0-2. 全螢幕浪漫動畫引擎：常駐落花 + 暖金星塵 + 煙火 + 慶生彩帶雨
          ============================================================ */
       const fxCanvas = document.getElementById('fxCanvas');
       const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
-      const fxParticles = [];
+      const fxParticles = [];   // 煙火粒子
+      const fxConfetti = [];    // 慶生紙片彩帶
+      const fxPetals = [];      // 常駐飄落花瓣
+      const fxStardust = [];    // 背景暖金星塵微光
+
+      const PETAL_COLORS = ['rgba(242,215,213,0.72)', 'rgba(232,188,186,0.68)', 'rgba(250,235,232,0.76)', 'rgba(218,162,165,0.58)'];
+      const CONFETTI_COLORS = ['#F6DFB0', '#F2D7D5', '#C9A96E', '#E8A5A2', '#FFF4DC', '#D9C8E0'];
+
+      function initAmbientParticles() {
+        const w = window.innerWidth || 390;
+        const h = window.innerHeight || 844;
+        fxPetals.length = 0;
+        fxStardust.length = 0;
+
+        for (let i = 0; i < 18; i++) {
+          fxPetals.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            rx: 4.5 + Math.random() * 4.5,
+            ry: 2.2 + Math.random() * 2.5,
+            vy: 0.45 + Math.random() * 0.65,
+            vxBase: -0.25 + Math.random() * 0.5,
+            swaySpeed: 0.008 + Math.random() * 0.012,
+            swayOffset: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.025,
+            color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
+          });
+        }
+        for (let i = 0; i < 34; i++) {
+          fxStardust.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.9 + Math.random() * 1.9,
+            vy: -0.14 - Math.random() * 0.22,
+            vx: (Math.random() - 0.5) * 0.14,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.018 + Math.random() * 0.028
+          });
+        }
+      }
+
       function resizeFx() {
         if (!fxCanvas) return;
         fxCanvas.width = window.innerWidth;
         fxCanvas.height = window.innerHeight;
+        if (fxPetals.length === 0) initAmbientParticles();
       }
       window.addEventListener('resize', resizeFx);
       resizeFx();
@@ -2410,6 +2468,26 @@
           });
         }
       }
+
+      window.launchConfetti = function (count = 75) {
+        const w = window.innerWidth;
+        for (let i = 0; i < count; i++) {
+          fxConfetti.push({
+            x: Math.random() * w,
+            y: -15 - Math.random() * 220,
+            w: 5 + Math.random() * 6,
+            h: 3 + Math.random() * 4,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: 1.6 + Math.random() * 2.4,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.14,
+            sway: Math.random() * Math.PI * 2,
+            alpha: 1,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]
+          });
+        }
+      };
+
       window.launchFireworksShow = function (rounds = 3) {
         const w = window.innerWidth;
         const h = window.innerHeight;
@@ -2420,9 +2498,79 @@
         }
       };
 
+      let fxTickCount = 0;
       function tickFx() {
+        fxTickCount++;
         if (fxCtx && fxCanvas) {
-          fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+          const w = fxCanvas.width;
+          const h = fxCanvas.height;
+          const isChorus = document.body.classList.contains('mood-chorus');
+          const isOutro = document.body.classList.contains('mood-outro');
+          fxCtx.clearRect(0, 0, w, h);
+
+          // 1. 背景暖金星塵微光（副歌加密加亮，尾奏溫柔沉靜）
+          const starAlphaBoost = isChorus ? 1.45 : (isOutro ? 0.55 : 0.95);
+          for (let i = 0; i < fxStardust.length; i++) {
+            const s = fxStardust[i];
+            s.x += s.vx;
+            s.y += s.vy * (isChorus ? 1.35 : 1);
+            s.phase += s.twinkleSpeed * (isChorus ? 1.3 : 1);
+            if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+            if (s.x < -10) s.x = w + 10;
+            if (s.x > w + 10) s.x = -10;
+            const a = Math.min(1, (0.22 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase))) * starAlphaBoost);
+            fxCtx.globalAlpha = a;
+            fxCtx.fillStyle = isChorus ? '#FFF0C2' : '#F6DFB0';
+            fxCtx.beginPath();
+            fxCtx.arc(s.x, s.y, s.r * (isChorus ? 1.25 : 1), 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+
+          // 2. 常駐浪漫落花（花瓣雨）
+          const petalAlphaScale = isChorus ? 1.15 : (isOutro ? 0.55 : 0.9);
+          for (let i = 0; i < fxPetals.length; i++) {
+            const p = fxPetals[i];
+            p.y += p.vy * (isChorus ? 1.25 : 1);
+            p.x += p.vxBase + Math.sin(fxTickCount * p.swaySpeed + p.swayOffset) * 0.45;
+            p.rot += p.rotSpeed;
+            if (p.y > h + 20) {
+              p.y = -20;
+              p.x = Math.random() * w;
+            }
+            if (p.x < -20) p.x = w + 20;
+            if (p.x > w + 20) p.x = -20;
+
+            fxCtx.save();
+            fxCtx.globalAlpha = petalAlphaScale;
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.fillStyle = p.color;
+            fxCtx.beginPath();
+            fxCtx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          }
+
+          // 3. 慶生紙片彩帶雨（Confetti）
+          for (let i = fxConfetti.length - 1; i >= 0; i--) {
+            const c = fxConfetti[i];
+            c.x += c.vx + Math.sin(fxTickCount * 0.05 + c.sway) * 0.7;
+            c.y += c.vy;
+            c.rot += c.rotSpeed;
+            if (c.y > h + 30) {
+              fxConfetti.splice(i, 1);
+              continue;
+            }
+            fxCtx.save();
+            fxCtx.globalAlpha = c.y > h - 120 ? Math.max(0, (h + 20 - c.y) / 140) : 0.92;
+            fxCtx.translate(c.x, c.y);
+            fxCtx.rotate(c.rot);
+            fxCtx.fillStyle = c.color;
+            fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            fxCtx.restore();
+          }
+
+          // 4. 煙火粒子
           for (let i = fxParticles.length - 1; i >= 0; i--) {
             const p = fxParticles[i];
             p.x += p.vx;
@@ -2547,6 +2695,7 @@
           if (envelopeOverlay) envelopeOverlay.classList.add('is-dismissed');
           document.body.classList.remove('envelope-locked');
           if (window.launchFireworksShow) window.launchFireworksShow(3);
+          if (window.launchConfetti) window.launchConfetti(80);
         }, 1850);
       }
       if (openEnvelopeBtn) openEnvelopeBtn.addEventListener('click', openEnvelope);
@@ -3086,6 +3235,7 @@
         if (cakeCtaPill) cakeCtaPill.textContent = '🕯️ 蠟燭已吹熄 · 隱藏信已展開';
         if (secretLetterCard) secretLetterCard.classList.add('is-open');
         if (window.launchFireworksShow) window.launchFireworksShow(3);
+        if (window.launchConfetti) window.launchConfetti(90);
 
         let i = 0;
         const timer = setInterval(() => {
@@ -3164,9 +3314,10 @@
       }
 
       /* ============================================================
-         6. 生日願望封存（localStorage 穩定儲存）
+         6. 生日願望封存（localStorage + 雲端接收端點同步）
          ============================================================ */
       const WISH_KEY = 'aina_birthday_wish_2026_v1';
+      const WISH_ENDPOINT_KEY = 'aina_wish_cloud_endpoint_v1';
       const wishEditorWrap = document.getElementById('wishEditorWrap');
       const wishSealedWrap = document.getElementById('wishSealedWrap');
       const wishInput = document.getElementById('wishInput');
@@ -3174,7 +3325,48 @@
       const wishSavedHint = document.getElementById('wishSavedHint');
       const wishSealedText = document.getElementById('wishSealedText');
       const wishSealedTime = document.getElementById('wishSealedTime');
+      const wishCloudStatus = document.getElementById('wishCloudStatus');
+      const copyWishToSendBtn = document.getElementById('copyWishToSendBtn');
       const resetWishAdminBtn = document.getElementById('resetWishAdminBtn');
+      const wishCloudEndpointInput = document.getElementById('wishCloudEndpointInput');
+      const saveWishEndpointBtn = document.getElementById('saveWishEndpointBtn');
+      const wishEndpointHint = document.getElementById('wishEndpointHint');
+
+      function getCloudEndpoint() {
+        return (localStorage.getItem(WISH_ENDPOINT_KEY) || DEFAULT_WISH_CLOUD_ENDPOINT || '').trim();
+      }
+      if (wishCloudEndpointInput) {
+        wishCloudEndpointInput.value = getCloudEndpoint();
+      }
+      if (saveWishEndpointBtn && wishCloudEndpointInput) {
+        saveWishEndpointBtn.addEventListener('click', () => {
+          const url = wishCloudEndpointInput.value.trim();
+          localStorage.setItem(WISH_ENDPOINT_KEY, url);
+          if (wishEndpointHint) {
+            wishEndpointHint.textContent = url ? '✅ 已儲存雲端接收網址' : '已清除接收網址（僅本機封存）';
+          }
+        });
+      }
+
+      async function sendWishToCloud(text, timeStr) {
+        const endpoint = getCloudEndpoint();
+        if (!endpoint) return false;
+        try {
+          await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              from: '熊寶',
+              event: '2026.12.30 生日願望',
+              wish: text,
+              time: timeStr
+            })
+          });
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
 
       function renderWishState() {
         let data = null;
@@ -3184,22 +3376,43 @@
           if (wishSealedWrap) wishSealedWrap.classList.remove('hidden');
           if (wishSealedText) wishSealedText.textContent = data.text;
           if (wishSealedTime) wishSealedTime.textContent = `封存時間：${data.time || ''}`;
+          if (wishCloudStatus) {
+            wishCloudStatus.textContent = data.synced
+              ? '☁️ 願望已悄悄送達並封存，我會替妳實現它。'
+              : '這個願望已經好好收下了，我會替妳實現它。';
+          }
         } else {
           if (wishEditorWrap) wishEditorWrap.classList.remove('hidden');
           if (wishSealedWrap) wishSealedWrap.classList.add('hidden');
         }
       }
       if (saveWishBtn) {
-        saveWishBtn.addEventListener('click', () => {
+        saveWishBtn.addEventListener('click', async () => {
           const val = (wishInput?.value || '').trim();
           if (!val) {
             if (wishSavedHint) wishSavedHint.textContent = '請先寫下一個願望喔';
             return;
           }
+          saveWishBtn.disabled = true;
           const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
-          localStorage.setItem(WISH_KEY, JSON.stringify({ text: val, time: nowStr }));
+          const synced = await sendWishToCloud(val, nowStr);
+          localStorage.setItem(WISH_KEY, JSON.stringify({ text: val, time: nowStr, synced }));
+          saveWishBtn.disabled = false;
           renderWishState();
           if (window.launchFireworksShow) window.launchFireworksShow(2);
+          if (window.launchConfetti) window.launchConfetti(45);
+        });
+      }
+      if (copyWishToSendBtn) {
+        copyWishToSendBtn.addEventListener('click', () => {
+          const text = wishSealedText?.textContent || '';
+          if (!text) return;
+          navigator.clipboard?.writeText(`【2026.12.30 熊寶的生日願望】\n${text}`).then(() => {
+            copyWishToSendBtn.textContent = '✅ 已複製願望';
+            setTimeout(() => { copyWishToSendBtn.textContent = '📋 複製願望傳給我'; }, 2000);
+          }).catch(() => {
+            prompt('請手動複製願望：', text);
+          });
         });
       }
       if (resetWishAdminBtn) {
