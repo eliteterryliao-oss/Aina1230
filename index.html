@@ -674,14 +674,14 @@
     }
 
     /* ============================================================
-       動態歌詞視窗 + 音浪條 + 對軸工具（僅管理員可見）
+       動態歌詞視窗（方案 B｜手帳紙箋・左金線聚光版 × 繁中完整 Klee One × 100% 清晰無模糊）
        ============================================================ */
     .lyrics-modal {
       position: fixed;
       inset: 0;
       z-index: 900;
-      background: rgba(34, 24, 22, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(18, 8, 12, 0.78);
+      backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -689,52 +689,134 @@
     }
     .lyrics-modal.is-open { display: flex; }
     .lyrics-card {
+      position: relative;
       width: 100%;
       max-width: 440px;
       max-height: 86vh;
-      background: #FFFDF9;
-      border-radius: 18px;
-      border: 1px solid rgba(201, 169, 110, 0.48);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(246, 223, 176, 0.14) 0%, rgba(64, 24, 34, 0) 45%),
+        radial-gradient(circle at 86% 82%, rgba(242, 215, 213, 0.12) 0%, rgba(36, 16, 24, 0) 48%),
+        linear-gradient(160deg, rgba(64, 24, 34, 0.96) 0%, rgba(36, 16, 24, 0.97) 55%, rgba(22, 10, 16, 0.99) 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(246, 223, 176, 0.35);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 240, 220, 0.18);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      transition: box-shadow 0.8s ease, border-color 0.8s ease;
+    }
+    body.mood-chorus .lyrics-card {
+      border-color: rgba(246, 223, 176, 0.68);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6), 0 0 42px rgba(246, 210, 145, 0.32);
+    }
+    .lyrics-header {
+      background: rgba(28, 12, 18, 0.65);
+      border-bottom: 1px solid rgba(246, 223, 176, 0.18);
+    }
+    .lyrics-progress-wrap {
+      background: rgba(28, 12, 18, 0.45);
+    }
+    .lyrics-progress-wrap input[type="range"].zine-slider {
+      background: rgba(246, 223, 176, 0.22);
+      height: 5px;
+    }
+    .lyrics-progress-wrap input[type="range"].zine-slider::-webkit-slider-thumb {
+      background: linear-gradient(135deg, #FFF4DC, #C9A96E);
+      border: 2px solid #4A1E28;
+      box-shadow: 0 0 10px rgba(246, 223, 176, 0.9);
+    }
+    .lyrics-progress-wrap input[type="range"].zine-slider::-moz-range-thumb {
+      background: linear-gradient(135deg, #FFF4DC, #C9A96E);
+      border: 2px solid #4A1E28;
+      box-shadow: 0 0 10px rgba(246, 223, 176, 0.9);
+    }
+    .lyrics-vinyl {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      animation: vinylSpin 7.5s linear infinite;
+      animation-play-state: paused;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+    }
+    .lyrics-vinyl.is-playing {
+      animation-play-state: running;
     }
     .lyrics-body {
       position: relative;
       flex: 1;
       overflow-y: auto;
-      padding: 46px 22px 64px 22px;
+      padding: 52px 22px 76px 22px;
       scroll-behavior: smooth;
-      text-align: center;
+      text-align: left;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
     }
+    .lyrics-body::-webkit-scrollbar { width: 4px; }
+    .lyrics-body::-webkit-scrollbar-thumb { background: rgba(246, 223, 176, 0.25); border-radius: 999px; }
+
+    /* 方案 B：所有文字 100% 清晰銳利、絕不模糊 */
     .lyric-line {
-      margin: 0;
-      padding: 10px 10px;
+      position: relative;
+      display: block;
+      margin: 4px 0;
+      padding: 9px 16px 9px 18px;
       font-family: 'Klee One', 'Noto Serif TC', serif;
-      font-size: 14.5px;
-      line-height: 1.75;
-      color: #8C7A72;
-      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      color: rgba(250, 240, 228, 0.72);
+      border-radius: 8px;
       cursor: pointer;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.32s ease, opacity 0.32s ease, background-color 0.32s ease;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, background 0.35s ease;
     }
-    .lyric-line.is-past { opacity: 0.45; }
+    .lyric-line::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 0%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFF4DC 0%, #C9A96E 60%, #F2D7D5 100%);
+      box-shadow: 0 0 12px rgba(246, 223, 176, 0.9);
+      transform: translateY(-50%);
+      transition: height 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lyric-line.is-past {
+      color: rgba(250, 240, 228, 0.56);
+    }
     .lyric-line.is-active {
-      color: #3D2624;
       font-size: 16.5px;
       font-weight: 600;
-      opacity: 1;
-      transform: scale(1.12);
-      background: linear-gradient(90deg, rgba(242, 215, 213, 0.42), rgba(246, 223, 176, 0.48), rgba(242, 215, 213, 0.42));
-      text-shadow: 0 0 14px rgba(201, 169, 110, 0.45);
+      color: #FFF9EE;
+      transform: translateX(6px);
+      background: linear-gradient(90deg, rgba(246, 223, 176, 0.16) 0%, rgba(246, 223, 176, 0.05) 70%, transparent 100%);
+      text-shadow: 0 0 14px rgba(246, 214, 152, 0.45);
+    }
+    .lyric-line.is-active::before {
+      height: 68%;
+    }
+    .lyric-line.is-active::after {
+      content: "✦";
+      margin-left: 8px;
+      font-size: 11px;
+      color: #F6DFB0;
+      display: inline-block;
+      animation: starTwinkle 2s ease-in-out infinite;
+    }
+    body.mood-chorus .lyric-line.is-active {
+      color: #FFF4DC;
+      background: linear-gradient(90deg, rgba(246, 223, 176, 0.24) 0%, rgba(242, 215, 213, 0.1) 70%, transparent 100%);
+      text-shadow: 0 0 18px rgba(246, 214, 152, 0.65);
     }
     .lyric-time-tag {
       display: inline-block;
       margin-left: 6px;
       font-size: 10px;
-      color: #A0846A;
+      color: #F6DFB0;
       font-family: monospace;
+      opacity: 0.75;
     }
 
     .wave-bars {
@@ -1245,26 +1327,35 @@
   <!-- 動態歌詞視窗 -->
   <div id="lyricsModal" class="lyrics-modal no-print" role="dialog" aria-label="致熊寶動態歌詞">
     <div class="lyrics-card">
-      <div class="px-4 py-3 border-b border-[#EFE3D2] flex items-center justify-between bg-[#FAF5EE]">
-        <div class="flex items-center gap-2">
-          <div class="wave-bars" id="waveBars"><span></span><span></span><span></span></div>
+      <div class="lyrics-header px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="lyrics-vinyl" id="lyricsVinyl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" fill="#1C1414" stroke="rgba(246,223,176,0.45)" stroke-width="1"/>
+            <circle cx="20" cy="20" r="14" stroke="rgba(246,223,176,0.22)" stroke-width="0.7"/>
+            <circle cx="20" cy="20" r="10" stroke="rgba(242,215,213,0.2)" stroke-width="0.6"/>
+            <circle cx="20" cy="20" r="6.5" fill="#C97C76" stroke="#F6DFB0" stroke-width="0.9"/>
+            <circle cx="20" cy="20" r="2" fill="#1C1414"/>
+          </svg>
           <div>
-            <p class="font-serif-tc text-sm font-bold text-[#3D322E] leading-tight">致。熊寶</p>
-            <p class="text-[10px] text-[#8A7870]" id="lyricTimeLabel">00:00 / 05:06</p>
+            <div class="flex items-center gap-1.5">
+              <p class="font-serif-tc text-sm font-bold text-[#FFF4DC] leading-tight tracking-wide">致。熊寶</p>
+              <div class="wave-bars" id="waveBars"><span></span><span></span><span></span></div>
+            </div>
+            <p class="text-[10px] text-[#F6DFB0]/75 mt-0.5" id="lyricTimeLabel">00:00 / 05:06</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button type="button" id="previewLyricsBtn" class="px-2.5 py-1 rounded-full bg-[#F2D7D5] text-[#3D322E] text-[11px] font-medium">✨ 預覽滾動</button>
-          <button type="button" id="toggleSyncToolBtn" class="admin-only px-2.5 py-1 rounded-full bg-[#3D322E] text-[#F6DFB0] text-[11px] font-medium">🎯 對軸</button>
-          <button type="button" id="closeLyricsBtn" class="w-7 h-7 rounded-full bg-[#EFE3D2] text-[#3D322E] text-sm font-bold">✕</button>
+          <button type="button" id="previewLyricsBtn" class="px-2.5 py-1 rounded-full bg-[#F6DFB0]/90 text-[#3D1E24] text-[11px] font-semibold">✨ 預覽滾動</button>
+          <button type="button" id="toggleSyncToolBtn" class="admin-only px-2.5 py-1 rounded-full bg-[#C97C76] text-[#FFFDF9] text-[11px] font-medium">🎯 對軸</button>
+          <button type="button" id="closeLyricsBtn" class="w-7 h-7 rounded-full bg-[#FFF4DC]/15 text-[#FFF4DC] text-sm font-bold hover:bg-[#FFF4DC]/25">✕</button>
         </div>
       </div>
 
-      <div class="px-4 pt-2.5 pb-1 bg-[#FAF5EE]">
+      <div class="lyrics-progress-wrap px-4 pt-2.5 pb-1.5">
         <input type="range" id="lyricProgress" min="0" max="306" step="0.1" value="0" class="zine-slider w-full" aria-label="播放進度條" />
       </div>
 
-      <div id="syncToolbar" class="hidden px-4 py-2 bg-[#3D322E] text-[#FAF5EE] text-[11px] flex-wrap items-center gap-2">
+      <div id="syncToolbar" class="hidden px-4 py-2 bg-[#230E15] text-[#FAF5EE] text-[11px] flex-wrap items-center gap-2 border-b border-[#F6DFB0]/20">
         <button type="button" id="loadSyncMp3Btn" class="px-2.5 py-1 rounded bg-[#C9A96E] text-[#2A1F1B] font-semibold">📂 載入 MP3</button>
         <button type="button" id="markLineBtn" class="px-2.5 py-1 rounded bg-[#C97C76] text-white font-semibold">📍 記下這一句 (空白鍵)</button>
         <button type="button" id="copySyncBtn" class="px-2.5 py-1 rounded border border-[#F6DFB0] text-[#F6DFB0]">📋 複製秒數</button>
@@ -1590,6 +1681,10 @@
                 <span class="zoom-pct w-10 text-right font-medium">100%</span>
                 <button type="button" data-action="reset" class="ml-1 py-0.5 px-1.5 rounded border border-[#D8C7B2] text-[10px]">↺ 重設</button>
               </div>
+              <div class="flex items-center justify-between text-[10px] text-[#9E6B4F]">
+                <span class="save-status">自動儲存已開啟</span>
+                <button type="button" data-action="save" class="py-0.5 px-2 rounded bg-[#C9A96E] text-[#2A1F1B] font-medium">💾 儲存設定</button>
+              </div>
             </div>
           </div>
           ${ch.moodHtml}
@@ -1658,6 +1753,7 @@
 
       document.querySelectorAll('[data-polaroid]').forEach(function (widget) {
         const defaultSrc = widget.getAttribute('data-default-src') || '';
+        const STORAGE_KEY = 'aina_polaroid_cfg_' + defaultSrc;
         const flipScene = widget.querySelector('.polaroid-flip-scene');
         const stage = widget.querySelector('.polaroid-stage');
         const blurBg = widget.querySelector('.polaroid-blur-bg');
@@ -1670,18 +1766,57 @@
         const zoomOutBtn = widget.querySelector('[data-action="zoom-out"]');
         const zoomInBtn = widget.querySelector('[data-action="zoom-in"]');
         const resetBtn = widget.querySelector('[data-action="reset"]');
+        const saveBtn = widget.querySelector('[data-action="save"]');
+        const saveStatus = widget.querySelector('.save-status');
         const slider = widget.querySelector('.zine-slider');
         const zoomPct = widget.querySelector('.zoom-pct');
+
+        let customDataUrl = null;
+        let savedTransform = null;
+
+        function loadSavedState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            return JSON.parse(raw);
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function saveState(showToast) {
+          if (!state.hasImage) return;
+          const payload = {
+            zoom: state.zoom,
+            tx: state.tx,
+            ty: state.ty,
+            boxW: state.boxW,
+            boxH: state.boxH
+          };
+          if (customDataUrl) payload.src = customDataUrl;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            if (saveStatus) saveStatus.textContent = showToast ? '✅ 已儲存縮放與位置' : '✓ 已自動儲存';
+          } catch (_) {
+            try {
+              delete payload.src;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+              if (saveStatus) saveStatus.textContent = '✓ 已儲存縮放位置（照片過大未快取）';
+            } catch (err) {
+              if (saveStatus) saveStatus.textContent = '⚠️ 儲存空間已滿';
+            }
+          }
+        }
 
         const state = {
           hasImage: false, natW: 0, natH: 0, boxW: 0, boxH: 0,
           coverScale: 1, containScale: 1, zoom: 1, tx: 0, ty: 0,
           dragging: false, pointerId: null, startX: 0, startY: 0, origTx: 0, origTy: 0
         };
-
         function measure() {
           const rect = stage.getBoundingClientRect();
-          state.boxW = rect.width; state.boxH = rect.height;
+          state.boxW = rect.width;
+          state.boxH = rect.height;
           if (state.natW > 0 && state.natH > 0 && state.boxW > 0 && state.boxH > 0) {
             state.coverScale = Math.max(state.boxW / state.natW, state.boxH / state.natH);
             state.containScale = Math.min(state.boxW / state.natW, state.boxH / state.natH);
@@ -1693,16 +1828,17 @@
           mainImg.style.width = state.natW + 'px';
           mainImg.style.height = state.natH + 'px';
           mainImg.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${actualScale})`;
-          slider.value = state.zoom.toFixed(2);
-          zoomPct.textContent = Math.round(state.zoom * 100) + '%';
+          if (slider) slider.value = state.zoom.toFixed(2);
+          if (zoomPct) zoomPct.textContent = Math.round(state.zoom * 100) + '%';
         }
-        function applyCover() {
+        function applyCover(shouldSave) {
           measure(); if (!state.hasImage) return;
           state.zoom = 1;
           const s = state.coverScale;
           state.tx = (state.boxW - state.natW * s) / 2;
           state.ty = (state.boxH - state.natH * s) * 0.2;
           render();
+          if (shouldSave) saveState(false);
         }
         function applyContain() {
           measure(); if (!state.hasImage) return;
@@ -1711,6 +1847,7 @@
           state.tx = (state.boxW - state.natW * s) / 2;
           state.ty = (state.boxH - state.natH * s) / 2;
           render();
+          saveState(false);
         }
         function zoomTo(targetZoom) {
           if (!state.hasImage) return;
@@ -1723,8 +1860,15 @@
           state.zoom = clamped;
           state.tx = cx - imgX * newS; state.ty = cy - imgY * newS;
           render();
+          saveState(false);
         }
         function setPhotoSrc(src) { blurBg.src = src; mainImg.src = src; }
+
+        const initialCfg = loadSavedState();
+        if (initialCfg && typeof initialCfg.zoom === 'number') {
+          savedTransform = initialCfg;
+          if (initialCfg.src) customDataUrl = initialCfg.src;
+        }
 
         mainImg.addEventListener('load', () => {
           if (mainImg.naturalWidth > 0 && mainImg.naturalHeight > 0) {
@@ -1733,7 +1877,18 @@
             mainImg.classList.add('is-visible');
             blurBg.classList.add('is-visible');
             placeholder.classList.add('hidden');
-            applyCover();
+            if (savedTransform && typeof savedTransform.zoom === 'number') {
+              measure();
+              state.zoom = Math.max(0.4, Math.min(2.5, savedTransform.zoom));
+              const ratio = (savedTransform.boxW > 0 && state.boxW > 0) ? (state.boxW / savedTransform.boxW) : 1;
+              state.tx = (savedTransform.tx || 0) * ratio;
+              state.ty = (savedTransform.ty || 0) * ratio;
+              savedTransform = null;
+              render();
+              if (saveStatus) saveStatus.textContent = '✓ 已載入上次儲存設定';
+            } else {
+              applyCover(false);
+            }
           }
         });
         mainImg.addEventListener('error', () => {
@@ -1742,21 +1897,34 @@
           blurBg.classList.remove('is-visible');
           placeholder.classList.remove('hidden');
         });
-        if (defaultSrc) setPhotoSrc(defaultSrc);
+        if (customDataUrl) setPhotoSrc(customDataUrl);
+        else if (defaultSrc) setPhotoSrc(defaultSrc);
 
-        // 非管理員模式：輕點拍立得優雅 3D 翻面
         flipScene.addEventListener('click', () => {
           if (document.body.classList.contains('is-admin')) return;
           flipScene.classList.toggle('is-flipped');
         });
 
         uploadBtn.addEventListener('click', () => {
-          activeUploadCallback = (dataUrl) => setPhotoSrc(dataUrl);
+          activeUploadCallback = (dataUrl) => {
+            customDataUrl = dataUrl;
+            savedTransform = null;
+            setPhotoSrc(dataUrl);
+            setTimeout(() => saveState(true), 80);
+          };
           globalInput.value = ''; globalInput.click();
         });
         containBtn.addEventListener('click', applyContain);
-        coverBtn.addEventListener('click', applyCover);
-        resetBtn.addEventListener('click', applyCover);
+        coverBtn.addEventListener('click', () => applyCover(true));
+        resetBtn.addEventListener('click', () => {
+          customDataUrl = null;
+          savedTransform = null;
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          if (defaultSrc) setPhotoSrc(defaultSrc);
+          applyCover(false);
+          if (saveStatus) saveStatus.textContent = '↺ 已重設為預設值';
+        });
+        if (saveBtn) saveBtn.addEventListener('click', () => saveState(true));
         zoomOutBtn.addEventListener('click', () => zoomTo(state.zoom - 0.1));
         zoomInBtn.addEventListener('click', () => zoomTo(state.zoom + 0.1));
         slider.addEventListener('input', (e) => zoomTo(parseFloat(e.target.value) || 1));
@@ -1783,6 +1951,7 @@
             try { stage.releasePointerCapture(state.pointerId); } catch (_) {}
           }
           state.pointerId = null;
+          saveState(false);
         }
         stage.addEventListener('pointerup', stopDrag);
         stage.addEventListener('pointercancel', stopDrag);
@@ -1901,6 +2070,8 @@
 
       function updateMusicUI(playing) {
         waveBars.classList.toggle('is-playing', playing);
+        const vinyl = document.getElementById('lyricsVinyl');
+        if (vinyl) vinyl.classList.toggle('is-playing', playing);
         musicIcon.textContent = playing ? '⏸' : '▶';
         musicLabel.textContent = playing ? '暫停 致。熊寶' : '播放 致。熊寶';
       }
@@ -2094,7 +2265,6 @@
         const stars = [];
         const palette = ['#F6DFB0', '#C9A96E', '#F2D7D5', '#E8A5A2', '#FFF4DC', '#E6E0EA', '#FFD1DC', '#FFB7B2'];
 
-        // 初始化 46 片櫻花與玫瑰花瓣（豐富層次感）
         for (let i = 0; i < 46; i++) {
           petals.push({
             x: Math.random() * cw,
@@ -2109,7 +2279,6 @@
           });
         }
 
-        // 初始化 24 顆緩慢上升的暖金螢火光球
         for (let i = 0; i < 24; i++) {
           fireflies.push({
             x: Math.random() * cw,
@@ -2121,7 +2290,6 @@
           });
         }
 
-        // 在指定位置綻放一朵雙層璀璨煙火
         function spawnFirework(x, y, count = 52) {
           const cx = x !== undefined ? x : cw * (0.14 + Math.random() * 0.72);
           const cy = y !== undefined ? y : ch * (0.12 + Math.random() * 0.42);
@@ -2143,7 +2311,6 @@
           }
         }
 
-        // 發射一發帶拖尾的升空煙火火箭
         function launchRocket(targetX, targetY) {
           const x = targetX !== undefined ? targetX : cw * (0.16 + Math.random() * 0.68);
           const ty = targetY !== undefined ? targetY : ch * (0.14 + Math.random() * 0.34);
@@ -2156,14 +2323,12 @@
           });
         }
 
-        // 連續煙火秀
         window.launchFireworksShow = function (rounds = 4) {
           for (let r = 0; r < rounds; r++) {
             setTimeout(() => launchRocket(), r * 360);
           }
         };
 
-        // 劃過夜空的流星
         function spawnMeteor() {
           stars.push({
             x: Math.random() * cw * 0.8 + cw * 0.1,
@@ -2183,7 +2348,6 @@
           }
         }, 2400);
 
-        // 滑到頁尾蛋糕區時自動施放一次歡迎煙火
         let cakeFireworkFired = false;
         const cakeObs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
@@ -2196,7 +2360,6 @@
         const cakeTarget = document.getElementById('cakeCard');
         if (cakeTarget) cakeObs.observe(cakeTarget);
 
-        // 點擊螢幕任何地方都能綻放暖金星光小火花
         document.addEventListener('pointerdown', (e) => {
           if (e.target.closest('button, input, textarea, a, .polaroid-stage')) return;
           spawnFirework(e.clientX, e.clientY, 22);
@@ -2205,7 +2368,6 @@
         function animateFx() {
           ctx.clearRect(0, 0, cw, ch);
 
-          // 繪製緩慢上升的暖金螢火光球
           for (let i = 0; i < fireflies.length; i++) {
             const f = fireflies[i];
             f.phase += 0.03;
@@ -2224,7 +2386,6 @@
             ctx.restore();
           }
 
-          // 繪製雙層飄落花瓣
           for (let i = 0; i < petals.length; i++) {
             const p = petals[i];
             p.sway += 0.022;
@@ -2245,7 +2406,6 @@
             ctx.restore();
           }
 
-          // 繪製流星
           for (let i = stars.length - 1; i >= 0; i--) {
             const s = stars[i];
             s.x += s.vx; s.y += s.vy; s.life -= 0.02;
@@ -2261,7 +2421,6 @@
             ctx.stroke();
           }
 
-          // 繪製升空煙火火箭
           for (let i = rockets.length - 1; i >= 0; i--) {
             const r = rockets[i];
             r.y += r.vy;
@@ -2281,7 +2440,6 @@
             }
           }
 
-          // 繪製煙火火花與拖尾
           for (let i = fireworks.length - 1; i >= 0; i--) {
             const f = fireworks[i];
             f.px = f.x; f.py = f.y;
