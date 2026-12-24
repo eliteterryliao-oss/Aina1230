@@ -849,7 +849,7 @@
     }
 
     /* ============================================================
-       動態歌詞視窗（只顯示當前那一句）
+       動態歌詞視窗（恢復原樣：完整捲動清單 + 當前句高亮）
        ============================================================ */
     .lyrics-modal {
       position: fixed;
@@ -920,38 +920,39 @@
     .lyrics-body {
       position: relative;
       flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 220px;
       overflow-y: auto;
-      padding: 40px 24px;
+      padding: 64px 22px 110px;
       text-align: center;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
+    .lyrics-body::-webkit-scrollbar { display: none; }
     .lyric-line {
       position: relative;
-      display: none;
-      margin: 0;
-      padding: 14px 20px;
+      display: block;
+      margin: 0 auto 14px;
+      padding: 8px 14px;
       font-family: 'Klee One', 'Noto Serif TC', serif;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.85;
-      letter-spacing: 0.06em;
-      color: #FFF9EE;
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.75;
+      letter-spacing: 0.05em;
+      color: rgba(250, 240, 228, 0.42);
       border-radius: 12px;
       cursor: pointer;
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lyric-line:hover {
+      color: rgba(255, 244, 220, 0.78);
     }
     .lyric-line.is-active {
-      display: inline-block;
+      font-size: 17.5px;
+      font-weight: 600;
       color: #FFF9EE;
-      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.14) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.16) 50%, transparent 100%);
       text-shadow: 0 0 16px rgba(246, 214, 152, 0.55);
-      animation: singleLyricFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes singleLyricFadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      transform: scale(1.03);
     }
     .lyric-line.is-active::after {
       content: "✦";
@@ -963,7 +964,7 @@
     }
     body.mood-chorus .lyric-line.is-active {
       color: #FFF4DC;
-      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.22) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.24) 50%, transparent 100%);
       text-shadow: 0 0 18px rgba(246, 214, 152, 0.72);
     }
 
@@ -2080,7 +2081,7 @@
     </button>
     <button type="button" id="openLyricsBtn" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#FFFDF9] text-[#3D322E] text-xs font-medium shadow-lg border border-[#C9A96E]/65">
       <span>📜</span>
-      <span>看歌詞</span>
+      <span>致。熊寶 歌詞</span>
     </button>
     <button type="button" id="toggleMusicBtn" class="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#3D322E] text-[#FAF5EE] text-xs font-medium shadow-lg border border-[#C9A96E]/60">
       <span id="musicIcon">▶</span>
@@ -2507,6 +2508,11 @@
         if (!lyricsModal) return;
         lyricsModal.classList.add('is-open');
         document.body.classList.add('lyrics-modal-open');
+        if (lastLyricIdx >= 0 && lyricEls[lastLyricIdx]) {
+          setTimeout(() => {
+            lyricEls[lastLyricIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 80);
+        }
       }
       function closeLyricsModal() {
         if (!lyricsModal) return;
@@ -2835,7 +2841,7 @@
       });
 
       /* ============================================================
-         3. 動態歌詞渲染、同步、單句顯示、預覽滾動與管理員對軸工具
+         3. 動態歌詞渲染、同步、捲動清單與單句顯示、預覽滾動與管理員對軸工具
          ============================================================ */
       const lyricsBody = document.getElementById('lyricsBody');
       const lyricProgress = document.getElementById('lyricProgress');
@@ -2859,6 +2865,18 @@
         `).join('');
       }
       const lyricEls = Array.from(document.querySelectorAll('.lyric-line'));
+      lyricEls.forEach((el) => {
+        el.addEventListener('click', () => {
+          const i = Number(el.getAttribute('data-idx'));
+          if (!isNaN(i) && lyricsData[i]) {
+            const targetTime = lyricsData[i].t;
+            if (bgmAudio && !isNaN(bgmAudio.duration)) {
+              bgmAudio.currentTime = targetTime;
+            }
+            syncLyricsToTime(targetTime);
+          }
+        });
+      });
 
       function formatTime(sec) {
         const s = Math.max(0, Math.floor(sec || 0));
@@ -2905,6 +2923,9 @@
           lyricEls.forEach((el, i) => {
             el.classList.toggle('is-active', i === idx);
           });
+          if (idx >= 0 && lyricEls[idx] && lyricsModal && lyricsModal.classList.contains('is-open')) {
+            lyricEls[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
           const activeText = idx >= 0 ? lyricsData[idx].text : '「致。熊寶 · 前奏」';
           setSingleText(heroSingleLyric, activeText);
           setSingleText(floatingSingleLyric, idx >= 0 ? lyricsData[idx].text : '【前奏】');
