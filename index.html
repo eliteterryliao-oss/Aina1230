@@ -65,7 +65,6 @@
       pointer-events: none;
     }
 
-    /* 背景漂浮暖金散景光球 */
     .velvet-bokeh {
       position: absolute;
       border-radius: 50%;
@@ -79,7 +78,6 @@
       100% { transform: translateY(0) scale(0.95); opacity: 0.25; }
     }
 
-    /* 三句電影序章字幕 */
     .env-story-lines {
       position: relative;
       z-index: 20;
@@ -115,7 +113,6 @@
       transform: translateY(0);
     }
 
-    /* 信封本體舞台 */
     .env-stage-wrap {
       position: relative;
       z-index: 15;
@@ -144,7 +141,6 @@
       50% { opacity: 1; }
     }
 
-    /* 3D 信封 */
     .luxury-envelope {
       position: relative;
       width: min(320px, 84vw);
@@ -158,9 +154,7 @@
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-7px); }
     }
-    .luxury-envelope.is-opening {
-      animation: none;
-    }
+    .luxury-envelope.is-opening { animation: none; }
 
     .env-body {
       position: absolute;
@@ -179,7 +173,6 @@
       pointer-events: none;
     }
 
-    /* 紀念郵票與郵戳 */
     .env-stamp {
       position: absolute;
       top: 14px;
@@ -218,7 +211,6 @@
       z-index: 4;
     }
 
-    /* 內部燙金信紙 */
     .env-letter-card {
       position: absolute;
       left: 14px;
@@ -242,7 +234,6 @@
       transform: translateY(-135px) scale(1.04);
     }
 
-    /* 深紅絲絨上蓋 */
     .env-flap {
       position: absolute;
       top: 0;
@@ -262,7 +253,6 @@
       z-index: 1;
     }
 
-    /* 左右香檳絲絨緞帶 */
     .env-ribbon {
       position: absolute;
       top: 50%;
@@ -276,16 +266,9 @@
     }
     .env-ribbon.left { left: 0; border-radius: 2px 0 0 2px; }
     .env-ribbon.right { right: 0; border-radius: 0 2px 2px 0; }
-    .luxury-envelope.is-opening .env-ribbon.left {
-      transform: translateX(-110%);
-      opacity: 0;
-    }
-    .luxury-envelope.is-opening .env-ribbon.right {
-      transform: translateX(110%);
-      opacity: 0;
-    }
+    .luxury-envelope.is-opening .env-ribbon.left { transform: translateX(-110%); opacity: 0; }
+    .luxury-envelope.is-opening .env-ribbon.right { transform: translateX(110%); opacity: 0; }
 
-    /* 立體火漆蠟封 + 雙層心跳光圈 */
     .wax-seal-btn {
       position: absolute;
       top: 50%;
@@ -328,12 +311,8 @@
       0% { transform: scale(0.92); opacity: 0.85; }
       100% { transform: scale(1.68); opacity: 0; }
     }
-    .luxury-envelope.is-opening .wax-seal-btn {
-      transform: scale(1.28);
-      opacity: 0;
-    }
+    .luxury-envelope.is-opening .wax-seal-btn { transform: scale(1.28); opacity: 0; }
 
-    /* 金光擴散轉場 */
     .env-gold-burst {
       position: absolute;
       inset: 0;
@@ -344,10 +323,7 @@
       z-index: 30;
       transition: opacity 0.85s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .envelope-overlay.is-bursting .env-gold-burst {
-      opacity: 1;
-      transform: scale(2.4);
-    }
+    .envelope-overlay.is-bursting .env-gold-burst { opacity: 1; transform: scale(2.4); }
 
     /* ============================================================
        主頁面：手帳雜誌容器 & 歌詞連動氛圍呼吸
@@ -364,19 +340,11 @@
       position: relative;
       overflow-x: hidden;
       min-height: 100vh;
-      transition: filter 1.2s ease, background-color 1.2s ease;
+      transition: filter 1.2s ease, background-color 1.2s ease, box-shadow 1.2s ease;
     }
-    /* 副歌提亮 */
-    body.mood-chorus .zine-container {
-      box-shadow: 0 0 65px rgba(246, 210, 145, 0.45);
-    }
-    body.mood-chorus .fairy-bulb {
-      filter: drop-shadow(0 0 6px rgba(255, 224, 150, 0.95));
-    }
-    /* 尾奏沉靜微暗 */
-    body.mood-outro .zine-container {
-      filter: brightness(0.91) sepia(0.08);
-    }
+    body.mood-chorus .zine-container { box-shadow: 0 0 65px rgba(246, 210, 145, 0.48); }
+    body.mood-chorus .fairy-bulb { filter: drop-shadow(0 0 7px rgba(255, 224, 150, 0.98)); }
+    body.mood-outro .zine-container { filter: brightness(0.91) sepia(0.08); }
 
     @keyframes driftDown {
       0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
@@ -399,6 +367,202 @@
     }
     .gentle-float { animation: gentleFloat 5s ease-in-out infinite; }
 
+    /* 全螢幕浪漫粒子 / 煙火 / 花瓣 Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* 頂部香檳金閱讀進度條 */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #F2D7D5, #C9A96E, #F6DFB0, #C97C76);
+      box-shadow: 0 0 10px rgba(201, 169, 110, 0.8);
+      transition: width 0.1s ease-out;
+    }
+
+    /* 封面標題暖金流光動畫 */
+    .shimmer-title {
+      background: linear-gradient(120deg, #3D322E 0%, #3D322E 35%, #C9A96E 50%, #3D322E 65%, #3D322E 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 5.5s linear infinite;
+    }
+    @keyframes titleShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    /* 封面主視覺呼吸暖金光環 */
+    .hero-halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      height: 220px;
+      margin: -110px 0 0 -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 223, 176, 0.55) 0%, rgba(242, 215, 213, 0.28) 45%, rgba(250, 245, 238, 0) 72%);
+      pointer-events: none;
+      animation: haloPulse 4.2s ease-in-out infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.68; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+
+    /* 封面角飾星芒閃爍 */
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.4; }
+      50% { transform: scale(1.22) rotate(18deg); opacity: 1; }
+    }
+    .twinkle-star {
+      display: inline-block;
+      animation: starTwinkle 2.6s ease-in-out infinite;
+    }
+    .twinkle-star.delay-1 { animation-delay: 0.8s; }
+    .twinkle-star.delay-2 { animation-delay: 1.6s; }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       6 款專屬插畫感小語卡片樣式
+       ============================================================ */
+    .quote-art-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      padding: 18px 18px;
+      margin: 6px 0 8px;
+    }
+    /* 01 玫瑰花信・燙金書籤 */
+    .quote-style-1 {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(242, 215, 213, 0.65) 0%, rgba(255, 253, 249, 0) 58%),
+        linear-gradient(155deg, #FFFDF9 0%, #FCF3F1 100%);
+      border: 1px solid rgba(201, 169, 110, 0.55);
+      box-shadow: 0 10px 24px -14px rgba(157, 107, 104, 0.45);
+    }
+    .quote-style-1::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(201, 169, 110, 0.28);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    /* 02 暮色星空・彎月明信片 */
+    .quote-style-2 {
+      background:
+        radial-gradient(circle at 84% 26%, rgba(246, 223, 176, 0.25) 0%, rgba(56, 46, 78, 0) 46%),
+        linear-gradient(135deg, #2D263B 0%, #443757 58%, #6B4D5F 100%);
+      color: #FAF3E8;
+      border: 1px solid rgba(246, 223, 176, 0.35);
+      box-shadow: 0 14px 28px -14px rgba(45, 38, 59, 0.65);
+    }
+    /* 03 黑膠唱片封套・音符便條 */
+    .quote-style-3 {
+      background: linear-gradient(135deg, #FFF9F4 0%, #F7EAE4 100%);
+      border: 1px solid rgba(185, 141, 104, 0.4);
+      padding-right: 78px;
+      box-shadow: 0 10px 24px -14px rgba(61, 50, 46, 0.28);
+    }
+    .mini-vinyl-spin {
+      position: absolute;
+      right: -24px;
+      top: 50%;
+      width: 92px;
+      height: 92px;
+      margin-top: -46px;
+      animation: vinylSpin 11s linear infinite;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes noteFloat {
+      0%, 100% { transform: translateY(0) rotate(-6deg); opacity: 0.6; }
+      50% { transform: translateY(-7px) rotate(6deg); opacity: 1; }
+    }
+    .floating-note {
+      animation: noteFloat 3.2s ease-in-out infinite;
+    }
+    /* 04 時光窗框・透光玻璃箋 */
+    .quote-style-4 {
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.88) 0%, rgba(230, 224, 234, 0.65) 52%, rgba(242, 215, 213, 0.55) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 12px 26px -14px rgba(96, 78, 112, 0.35);
+      backdrop-filter: blur(8px);
+    }
+    .quote-style-4::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 60%;
+      height: 180%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 248, 232, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: rotate(22deg);
+      pointer-events: none;
+    }
+    /* 05 暖絨信箋・小熊擁抱郵票貼 */
+    .quote-style-5 {
+      background:
+        radial-gradient(circle at 12% 88%, rgba(246, 223, 176, 0.35) 0%, rgba(255, 253, 249, 0) 55%),
+        linear-gradient(180deg, #FFFDF9 0%, #FDF1EC 100%);
+      border: 1.5px dashed rgba(201, 169, 110, 0.62);
+      padding-right: 68px;
+      box-shadow: 0 12px 28px -14px rgba(185, 120, 108, 0.35);
+    }
+    /* 06 燭光紀念票根・串燈夜景橫幅 */
+    .quote-style-6 {
+      background: linear-gradient(135deg, #3C2D2B 0%, #573B37 55%, #3C2D2B 100%);
+      color: #FDF4E7;
+      border: 1px solid rgba(201, 169, 110, 0.6);
+      padding-top: 28px;
+      padding-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 14px 30px -14px rgba(60, 45, 43, 0.65);
+    }
+    .quote-style-6::before,
+    .quote-style-6::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      margin-top: -9px;
+      border-radius: 50%;
+      background: var(--bg-cream);
+      border: 1px solid rgba(201, 169, 110, 0.55);
+    }
+    .quote-style-6::before { left: -10px; }
+    .quote-style-6::after { right: -10px; }
+
     .washi-tape {
       position: absolute;
       height: 20px;
@@ -419,8 +583,13 @@
       position: relative;
     }
 
+    /* 浪漫氛圍照片柔和濾鏡 */
+    .mood-photo {
+      filter: saturate(0.82) contrast(0.95) sepia(0.08) brightness(0.98);
+    }
+
     /* ============================================================
-       拍立得 3D 翻面看背面悄悄話
+       拍立得 3D 翻面看背面悄悄話 + 雙層模糊底圖引擎
        ============================================================ */
     .polaroid-flip-scene {
       perspective: 1100px;
@@ -442,8 +611,7 @@
       position: absolute;
       inset: 0;
       transform: rotateY(180deg);
-      background:
-        repeating-linear-gradient(180deg, #FFFDF9 0px, #FFFDF9 27px, rgba(201, 169, 110, 0.28) 28px);
+      background: repeating-linear-gradient(180deg, #FFFDF9 0px, #FFFDF9 27px, rgba(201, 169, 110, 0.28) 28px);
       border-radius: 6px;
       padding: 24px 20px;
       box-shadow: 0 14px 32px -10px rgba(61, 50, 46, 0.22), 0 0 0 1px rgba(201, 169, 110, 0.32);
@@ -469,19 +637,22 @@
       background: linear-gradient(135deg, #F2D7D5 0%, #FAF5EE 52%, #E6E0EA 100%);
       touch-action: none;
       user-select: none;
-      cursor: grab;
+      -webkit-user-select: none;
     }
+    body.is-admin .polaroid-stage { cursor: grab; }
+    body.is-admin .polaroid-stage.is-dragging { cursor: grabbing; }
     .polaroid-stage.is-portrait { aspect-ratio: 4 / 5; }
-    .polaroid-stage.is-dragging { cursor: grabbing; }
+
     .polaroid-blur-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; filter: blur(16px); opacity: 0.55; transform: scale(1.15);
-      pointer-events: none; display: none;
+      pointer-events: none; user-select: none; display: none;
     }
     .polaroid-blur-bg.is-visible { display: block; }
     .polaroid-main-img {
       position: absolute; top: 0; left: 0; max-width: none; max-height: none;
-      transform-origin: 0 0; pointer-events: none; display: none;
+      transform-origin: 0 0; pointer-events: none; user-select: none;
+      -webkit-user-drag: none; will-change: transform; display: none;
     }
     .polaroid-main-img.is-visible { display: block; }
 
@@ -492,6 +663,11 @@
     }
     input[type="range"].zine-slider::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold); border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 5px rgba(61, 50, 46, 0.28); cursor: pointer;
+    }
+    input[type="range"].zine-slider::-moz-range-thumb {
       width: 16px; height: 16px; border-radius: 50%;
       background: var(--gold); border: 2px solid #FFFFFF;
       box-shadow: 0 2px 5px rgba(61, 50, 46, 0.28); cursor: pointer;
@@ -561,7 +737,6 @@
       font-family: monospace;
     }
 
-    /* 迷你音浪條 */
     .wave-bars {
       display: inline-flex;
       align-items: flex-end;
@@ -575,9 +750,7 @@
       background: #C9A96E;
       transition: height 0.2s ease;
     }
-    .wave-bars.is-playing span {
-      animation: waveBounce 0.9s ease-in-out infinite;
-    }
+    .wave-bars.is-playing span { animation: waveBounce 0.9s ease-in-out infinite; }
     .wave-bars.is-playing span:nth-child(2) { animation-delay: 0.18s; }
     .wave-bars.is-playing span:nth-child(3) { animation-delay: 0.36s; }
     @keyframes waveBounce {
@@ -628,26 +801,19 @@
       100% { transform: scale(1.12) rotate(3deg); }
     }
 
-    /* 手寫打字機隱藏信 */
     .secret-letter-card {
       max-height: 0;
       opacity: 0;
       overflow: hidden;
       transition: max-height 1.1s ease, opacity 0.9s ease, margin-top 0.6s ease;
     }
-    .secret-letter-card.is-open {
-      max-height: 680px;
-      opacity: 1;
-      margin-top: 18px;
-    }
+    .secret-letter-card.is-open { max-height: 680px; opacity: 1; margin-top: 18px; }
 
-    /* 管理員模式控制項預設隱藏 */
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
-    body.is-admin .admin-only-block { display: block !important; }
     .admin-only-block { display: none !important; }
+    body.is-admin .admin-only-block { display: block !important; }
 
-    /* 復古餐券 */
     .ticket-card {
       background: #FFFDF8;
       border: 1px solid #DCCBB1;
@@ -662,18 +828,23 @@
     .nav-scroll { scrollbar-width: none; }
     .nav-scroll::-webkit-scrollbar { display: none; }
 
+    /* 1:1 列印與 PDF 匯出保護 */
     @media print {
-      .no-print, .envelope-overlay, .petal-layer, .lyrics-modal { display: none !important; }
+      @page { size: A4 portrait; margin: 8mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { background: #FAF5EE !important; }
       body.envelope-locked { overflow: visible; height: auto; }
-      .zine-container { max-width: 100%; box-shadow: none; }
+      .no-print, .envelope-overlay, .petal-layer, .lyrics-modal { display: none !important; }
+      .zine-container { max-width: 100% !important; width: 100% !important; box-shadow: none !important; border: none !important; }
+      .polaroid-frame, .chapter-block, .note-card, .ticket-card { break-inside: avoid; page-break-inside: avoid; }
+      .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+      .gentle-float { animation: none !important; }
     }
   </style>
 </head>
 <body class="envelope-locked">
 
-  <!-- 背景音樂 -->
   <audio id="bgmAudio" src="bgm.mp3" preload="metadata"></audio>
-  <!-- 隱藏照片與對軸音檔上傳器 -->
   <input type="file" id="globalPhotoInput" accept="image/*" class="hidden" />
   <input type="file" id="syncAudioInput" accept="audio/*" class="hidden" />
 
@@ -686,14 +857,12 @@
     <div class="velvet-bokeh" style="width:160px;height:160px;left:18%;bottom:10%;animation-duration:12s;animation-delay:2s;"></div>
     <div class="velvet-bokeh" style="width:110px;height:110px;right:14%;bottom:18%;animation-duration:10s;animation-delay:0.5s;"></div>
 
-    <!-- 序章三句引言（第 4 組） -->
     <div class="env-story-lines" id="storyLinesWrap">
       <p class="env-story-line" id="storyLine1">沒能一直陪妳走下去，是我心裡最輕的遺憾。</p>
       <p class="env-story-line" id="storyLine2">但能遇見妳、記得妳的笑，卻是我最大的幸運。</p>
       <p class="env-story-line accent" id="storyLine3">熊寶，拆開這封信吧，生日快樂。</p>
     </div>
 
-    <!-- 燙金緞帶火漆信封 -->
     <div class="env-stage-wrap" id="envStageWrap">
       <div class="luxury-envelope" id="luxuryEnvelope">
         <div class="env-body">
@@ -718,28 +887,33 @@
         <div class="env-flap"></div>
         <div class="env-ribbon left"></div>
         <div class="env-ribbon right"></div>
-
-        <button type="button" class="wax-seal-btn" id="openEnvelopeBtn" aria-label="輕觸火漆蠟封拆封">
-          <span class="text-[11px] leading-none">12.30</span>
-          <span class="text-[9px] mt-0.5 opacity-90">拆封</span>
+        <button type="button" id="openEnvelopeBtn" class="wax-seal-btn" aria-label="輕觸拆封">
+          <span>12.30</span>
+          <span class="text-[9px] font-normal tracking-widest mt-0.5">拆封</span>
         </button>
       </div>
-      <p class="env-stage-hint">輕觸紅色火漆蠟封 · 開啟這份生日禮物</p>
+      <p class="env-stage-hint">✦ 請輕觸紅色火漆蠟封拆封 ✦</p>
     </div>
 
     <div class="env-gold-burst"></div>
   </div>
 
-  <!-- 飄落星點與花瓣層 -->
+  <!-- 頂部香檳金閱讀進度條 -->
+  <div id="scrollProgressBar" class="scroll-progress-bar no-print"></div>
+
+  <!-- 全螢幕高畫質粒子特效畫布（煙火 / 櫻花玫瑰花瓣雨 / 金色星塵 / 流星 / 點擊火花） -->
+  <canvas id="fxCanvas" class="no-print" aria-hidden="true"></canvas>
+
+  <!-- 飄落星點與花瓣背景層（完整 6 顆） -->
   <div class="petal-layer no-print" aria-hidden="true">
-    <div class="petal text-[#C9A96E]/60" style="left: 8%; animation-duration: 14s; font-size: 12px;">✦</div>
+    <div class="petal text-[#C9A96E]/60" style="left: 8%; animation-duration: 14s; animation-delay: 0s; font-size: 12px;">✦</div>
     <div class="petal text-[#E5B8B5]/70" style="left: 24%; animation-duration: 17s; animation-delay: 2s; font-size: 14px;">❀</div>
     <div class="petal text-[#C9A96E]/50" style="left: 45%; animation-duration: 19s; animation-delay: 5s; font-size: 10px;">✧</div>
     <div class="petal text-[#C9BACF]/70" style="left: 68%; animation-duration: 16s; animation-delay: 1s; font-size: 13px;">✿</div>
     <div class="petal text-[#E5B8B5]/60" style="left: 85%; animation-duration: 15s; animation-delay: 4s; font-size: 11px;">✦</div>
+    <div class="petal text-[#C9A96E]/55" style="left: 93%; animation-duration: 21s; animation-delay: 7s; font-size: 12px;">❀</div>
   </div>
 
-  <!-- 主頁面容器 -->
   <div class="zine-container pb-28">
 
     <!-- 頂部極簡導覽列 -->
@@ -757,7 +931,7 @@
     </nav>
 
     <!-- 封面主視覺 -->
-    <header id="cover" class="relative px-6 pt-8 pb-9 text-center">
+    <header id="cover" class="relative px-6 pt-9 pb-10 text-center">
       <!-- 溫暖小燈串 SVG -->
       <svg class="w-full h-11 mb-2" viewBox="0 0 440 48" fill="none" aria-hidden="true">
         <path d="M0 10 Q110 34 220 14 Q330 34 440 10" stroke="#C9A96E" stroke-width="1.2" opacity="0.75"/>
@@ -773,18 +947,24 @@
       <p class="text-[10px] tracking-[0.28em] uppercase text-[#A0846A] font-medium mb-2">
         Happy Birthday · 2026.12.30 · Keepsake Zine
       </p>
-      <h1 class="font-serif-tc text-[28px] leading-snug font-bold tracking-wider text-[#3D322E]">
+      <h1 class="font-serif-tc text-[28px] leading-snug font-bold tracking-wider shimmer-title">
         給熊寶的<br />生日紀念誌
       </h1>
       <p class="font-hand text-2xl text-[#B98D68] mt-1 tracking-wide">
         12.30 熊寶生日快樂
       </p>
 
-      <!-- 主視覺可愛小熊 SVG -->
+      <!-- 主視覺原創 SVG：完整細節（彎月、紙飛機虛線軌跡、星芒光點、小白愛心封蠟、底座弧線） -->
       <div class="relative flex justify-center my-4">
-        <svg class="gentle-float" width="210" height="162" viewBox="0 0 240 185" fill="none" aria-label="彎月與抱封蠟情書的小熊">
-          <path d="M58 26 C40 34 33 56 44 74 C53 89 72 95 88 87 C73 91 58 84 52 70 C45 55 50 37 58 26 Z" fill="#F6E6C6" stroke="#C9A96E" stroke-width="1.3"/>
-          <path d="M168 38 L206 24 L182 54 L177 42 Z" fill="#FFFDF9" stroke="#3D322E" stroke-width="1.3"/>
+        <div class="hero-halo" aria-hidden="true"></div>
+        <span class="twinkle-star absolute top-3 left-8 text-[#C9A96E] text-sm pointer-events-none" aria-hidden="true">✦</span>
+        <span class="twinkle-star delay-1 absolute top-10 right-7 text-[#D9A7A4] text-xs pointer-events-none" aria-hidden="true">✧</span>
+        <span class="twinkle-star delay-2 absolute bottom-4 left-12 text-[#C9A96E] text-xs pointer-events-none" aria-hidden="true">❀</span>
+        <svg class="gentle-float relative z-10" width="220" height="170" viewBox="0 0 240 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="彎月與抱封蠟情書的小熊">
+          <path d="M196 86 L198 92 L204 94 L198 96 L196 102 L194 96 L188 94 L194 92 Z" fill="#C9A96E"/>
+          <path d="M40 112 L41.5 116 L45.5 117.5 L41.5 119 L40 123 L38.5 119 L34.5 117.5 L38.5 116 Z" fill="#D9A7A4"/>
+          <circle cx="145" cy="24" r="2" fill="#C9A96E"/>
+          <circle cx="88" cy="40" r="1.5" fill="#C9A96E"/>
           <circle cx="96" cy="72" r="13" fill="#E8D5C4" stroke="#3D322E" stroke-width="1.6"/>
           <circle cx="96" cy="72" r="6" fill="#F2D7D5"/>
           <circle cx="144" cy="72" r="13" fill="#E8D5C4" stroke="#3D322E" stroke-width="1.6"/>
@@ -799,10 +979,12 @@
           <path d="M117 103 Q120 105.5 123 103" stroke="#3D322E" stroke-width="1.3" stroke-linecap="round"/>
           <path d="M92 162 C92 135 103 122 120 122 C137 122 148 135 148 162 Z" fill="#EFE0D1" stroke="#3D322E" stroke-width="1.6"/>
           <rect x="98" y="129" width="44" height="30" rx="3" fill="#FFFDF9" stroke="#3D322E" stroke-width="1.4"/>
-          <path d="M98 129 L120 146 L142 129" stroke="#C9A96E" stroke-width="1.3"/>
+          <path d="M98 129 L120 146 L142 129" stroke="#C9A96E" stroke-width="1.3" stroke-linejoin="round"/>
           <circle cx="120" cy="145" r="5" fill="#C97C76" stroke="#3D322E" stroke-width="1.1"/>
+          <path d="M118.2 144.8 C118.2 143.6 119.5 143.2 120 144.2 C120.5 143.2 121.8 143.6 121.8 144.8 C121.8 146.1 120 147.2 120 147.2 C120 147.2 118.2 146.1 118.2 144.8 Z" fill="#FFFDF9"/>
           <circle cx="96" cy="145" r="7" fill="#EFE0D1" stroke="#3D322E" stroke-width="1.5"/>
           <circle cx="144" cy="145" r="7" fill="#EFE0D1" stroke="#3D322E" stroke-width="1.5"/>
+          <path d="M72 166 Q120 174 168 166" stroke="#C9A96E" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
         </svg>
       </div>
 
@@ -812,6 +994,19 @@
           「時間走得太快了，快到我來不及把每一次看妳笑的瞬間都留住。所以我把這一個晚上折成一封信，送給最珍貴的熊寶。」
         </p>
       </div>
+
+      <!-- 浪漫氛圍插頁 1：夕陽餘暉 -->
+      <div class="mt-7 relative rounded-xl overflow-hidden shadow-md border border-[#E8DCCA]">
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+          alt="夕陽餘暉氛圍照片"
+          class="mood-photo w-full h-36 object-cover"
+          onerror="this.src='https://placehold.co/900x360/F2D7D5/3D322E?text=Sunset+Memory'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#3D322E]/45 via-transparent to-transparent flex items-end p-3">
+          <span class="font-hand text-white/95 text-lg tracking-wider">Dusk always feels like a quiet promise.</span>
+        </div>
+      </div>
     </header>
 
     <div class="flex items-center justify-center gap-3 px-8 text-[#C9A96E]/70">
@@ -820,40 +1015,181 @@
       <span class="h-px flex-1 bg-[#DFCFAE]"></span>
     </div>
 
-    <!-- 拍立得六個章節容器（由 JS 動態渲染並支援 3D 翻面與管理員編輯） -->
+    <!-- 六個章節（完整手繪 SVG + 氛圍插頁照片 + 拍立得 3D 翻面 + 管理員完整調整工具列） -->
     <main class="px-5 py-8 space-y-12" id="chaptersMount"></main>
 
-    <!-- 附錄：辛殿麻辣鍋生日餐券 -->
-    <section id="appendix" class="px-5 pt-2 pb-6 scroll-mt-14">
-      <div class="text-center mb-4">
+    <!-- 附錄｜今晚，先好好吃頓飯吧（辛殿麻辣鍋 完整中英文復古餐券） -->
+    <section id="appendix" class="px-5 pt-2 pb-6 scroll-mt-14 reveal-on-scroll">
+      <div class="text-center mb-5">
         <p class="text-[10px] tracking-[0.26em] uppercase text-[#A0846A]">Appendix • 2026.12.30 Dinner Menu</p>
         <h2 class="font-serif-tc text-lg font-bold text-[#3D322E] mt-1">附錄｜今晚，先好好吃頓飯吧</h2>
         <p class="text-[11px] text-[#7D6B63] mt-0.5">2026.12.30 生日晚餐｜辛殿麻辣鍋 Xindian Hotpot</p>
       </div>
-      <div class="ticket-card rounded-sm p-5 text-[12px] text-[#4A3D37] space-y-3">
+
+      <div class="ticket-card rounded-sm p-5 space-y-5 text-[12px] text-[#4A3D37]">
         <div>
-          <h3 class="font-serif-tc font-bold text-sm border-b border-[#E3D4BE] pb-1 mb-1.5 flex justify-between">
-            <span>嚴選肉品</span><span class="font-hand text-base text-[#A0846A] font-normal">Meat</span>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between">
+            <span>嚴選肉品</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Meat</span>
           </h3>
-          <p class="leading-relaxed text-[11.5px]">紐西蘭頂級小沙朗、美國CAB安格斯黑牛、Choice頂級牛五花、安格斯雪花牛、特級小菲力、Prime無骨牛小排、特級嫩肩、穀飼牛舌、黑毛豬、培根豬、羔羊捲、羊五花。</p>
+          <ul class="space-y-1">
+            <li class="flex justify-between gap-2"><span>紐西蘭頂級小沙朗 <span class="text-[10px] text-[#8A7870]">New Zealand Prime Sirloin</span></span><span class="shrink-0 text-[10px] px-1.5 rounded bg-[#F2D7D5] text-[#6B413E]">建議熟度 7分</span></li>
+            <li class="flex justify-between gap-2"><span>美國CAB安格斯黑牛 <span class="text-[10px] text-[#8A7870]">U.S. CAB Angus Beef</span></span><span class="shrink-0 text-[10px] px-1.5 rounded bg-[#F2D7D5] text-[#6B413E]">建議熟度 8分</span></li>
+            <li class="flex justify-between gap-2"><span>美國Choice頂級後腹牛五花 <span class="text-[10px] text-[#8A7870]">U.S. Choice Prime Brisket</span></span><span class="shrink-0 text-[10px] px-1.5 rounded bg-[#F2D7D5] text-[#6B413E]">建議熟度 7分</span></li>
+            <li class="flex justify-between gap-2"><span>美國CAB安格斯雪花牛 <span class="text-[10px] text-[#8A7870]">U.S. CAB Angus Brisket</span></span><span class="shrink-0 text-[10px] px-1.5 rounded bg-[#E6E0EA] text-[#4C4252]">建議熟度 5分</span></li>
+            <li class="flex justify-between gap-2"><span>美國Choice特級小菲力 <span class="text-[10px] text-[#8A7870]">U.S. Choice Fillet</span></span><span class="shrink-0 text-[10px] px-1.5 rounded bg-[#E6E0EA] text-[#4C4252]">建議熟度 5分</span></li>
+            <li class="flex justify-between gap-2"><span>美國Prime無骨牛小排 <span class="text-[10px] text-[#8A7870]">U.S. Prime Boneless Short Rib</span></span><span class="shrink-0 text-[10px] px-1.5 rounded bg-[#E6E0EA] text-[#4C4252]">建議熟度 5分</span></li>
+            <li class="flex justify-between gap-2"><span>美國Choice特級嫩肩 <span class="text-[10px] text-[#8A7870]">U.S. Choice Top Graded Chuck</span></span><span class="shrink-0 text-[10px] px-1.5 rounded bg-[#E6E0EA] text-[#4C4252]">建議熟度 5分</span></li>
+            <li>Prime級穀飼牛牛舌 <span class="text-[10px] text-[#8A7870]">Ox Tongue</span></li>
+            <li>台灣特級黑毛豬 <span class="text-[10px] text-[#8A7870]">Pork Belly</span></li>
+            <li>台灣上等培根豬 <span class="text-[10px] text-[#8A7870]">Bacon</span></li>
+            <li>紐西蘭羔羊捲 <span class="text-[10px] text-[#8A7870]">New Zealand Lamb Rolls</span></li>
+            <li>紐西蘭羊五花 <span class="text-[10px] text-[#8A7870]">New Zealand Lamb Belly</span></li>
+          </ul>
+          <p class="mt-2 text-[10px] text-[#7D6B63] leading-relaxed bg-[#FAF5EE] p-2 border border-[#ECE0CF]">
+            本餐廳肉品已經通過認證，請安心食用（U.S.D.A. PRIME / Certified Angus Beef）。<br />
+            用餐時間為第一位貴賓進場時間開始算起；最後點餐為餐期結束前最後 30 分鐘。
+          </p>
         </div>
+
         <div>
-          <h3 class="font-serif-tc font-bold text-sm border-b border-[#E3D4BE] pb-1 mb-1.5 flex justify-between">
-            <span>海鮮・滷味・鍋物・甜點</span><span class="font-hand text-base text-[#A0846A] font-normal">Selections</span>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between">
+            <span>海鮮直送</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Seafood</span>
           </h3>
-          <p class="leading-relaxed text-[11.5px]">大白蝦、蛤蠣、東港鮮蚵、北海扇貝、小花枝、小卷、私房肥腸/牛肚/牛筋、手打蝦仁滑/花枝滑、手作奶酪、千層蛋糕、彩虹起司蛋糕。</p>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11.5px]">
+            <div>大白蝦 <span class="text-[10px] text-[#8A7870]">Shrimp</span></div>
+            <div>深海小花枝 <span class="text-[10px] text-[#8A7870]">Small Cuttlefish</span></div>
+            <div>蛤蠣 <span class="text-[10px] text-[#8A7870]">Clams</span></div>
+            <div>深海小章魚 <span class="text-[10px] text-[#8A7870]">Deep Sea Octopus</span></div>
+            <div>東港鮮蚵 <span class="text-[10px] text-[#8A7870]">Donggang Oyster</span></div>
+            <div>澎湖透抽圈 <span class="text-[10px] text-[#8A7870]">Penghu Squid Rings</span></div>
+            <div>鮮魚切片 <span class="text-[10px] text-[#8A7870]">Fresh Fish Slice</span></div>
+            <div>澎湖小卷 <span class="text-[10px] text-[#8A7870]">Fresh Neritic Squid</span></div>
+            <div>鮮鱸魚片 <span class="text-[10px] text-[#8A7870]">Fresh Sea Bass Fillet</span></div>
+            <div>北海扇貝 <span class="text-[10px] text-[#8A7870]">Scallops</span></div>
+          </div>
+          <p class="mt-1.5 text-[10px] text-[#7D6B63]">※ 海鮮食材，貝類注意帶有細殼；魚片帶有刺，請小心食用。</p>
+        </div>
+
+        <div>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between">
+            <span>滷製品（獨家私房）</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Braised Specialties</span>
+          </h3>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px]">
+            <span>私房肥腸 <span class="text-[10px] text-[#8A7870]">Pork Intestine</span></span>
+            <span>私房牛肚 <span class="text-[10px] text-[#8A7870]">Tripe</span></span>
+            <span>私房牛筋 <span class="text-[10px] text-[#8A7870]">Beef Tendon</span></span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between">
+            <span>鍋物精選</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Hot Pot Selections</span>
+          </h3>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11.5px]">
+            <div>招牌豆皮 <span class="text-[10px] text-[#8A7870]">Bean Curd Sheet</span></div>
+            <div>手作老油條 <span class="text-[10px] text-[#8A7870]">Fried Bread Stick (Chinese Fritter)</span></div>
+            <div>招牌凍豆腐 <span class="text-[10px] text-[#8A7870]">Frozen Tofu</span></div>
+            <div>基隆甜不辣 <span class="text-[10px] text-[#8A7870]">Keelung Fish Cake</span></div>
+            <div>手作魚餃 <span class="text-[10px] text-[#8A7870]">Fish Dumpling</span></div>
+            <div>手作蛋餃 <span class="text-[10px] text-[#8A7870]">Egg Dumpling</span></div>
+            <div>經典豆腐包 <span class="text-[10px] text-[#8A7870]">Classic Tofu Bun</span></div>
+            <div>日式干貝燒 <span class="text-[10px] text-[#8A7870]">Japanese Style Grilled Scallop</span></div>
+            <div>芋頭控貢丸 <span class="text-[10px] text-[#8A7870]">Taro Ball</span></div>
+            <div>鱈魚爆漿丸 <span class="text-[10px] text-[#8A7870]">Cod Fish Roe Ball</span></div>
+            <div>手打鴨肉丸 <span class="text-[10px] text-[#8A7870]">Duck Meatball</span></div>
+            <div>手打蝦仁滑 <span class="text-[10px] text-[#8A7870]">Fresh Shrimp Paste</span></div>
+            <div>手打花枝滑 <span class="text-[10px] text-[#8A7870]">Fresh Cuttlefish Paste</span></div>
+            <div>麻吉夾心燒 <span class="text-[10px] text-[#8A7870]">Mochi</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between">
+            <span>麵類</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Noodles &amp; Rice</span>
+          </h3>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11.5px]">
+            <div>白飯 <span class="text-[10px] text-[#8A7870]">Rice</span></div>
+            <div>手工烏龍麵 <span class="text-[10px] text-[#8A7870]">Handmade Udon</span></div>
+            <div>王子麵 <span class="text-[10px] text-[#8A7870]">Instant Noodle</span></div>
+            <div>蒟蒻捲 <span class="text-[10px] text-[#8A7870]">Konnyaku Rolls</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between">
+            <span>蔬果區</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Vegetables</span>
+          </h3>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11.5px]">
+            <div>綠花椰菜 <span class="text-[10px] text-[#8A7870]">Broccoli</span></div>
+            <div>水蓮 <span class="text-[10px] text-[#8A7870]">White Water Snowflake</span></div>
+            <div>大白菜 <span class="text-[10px] text-[#8A7870]">Chinese Cabbage</span></div>
+            <div>大陸妹 <span class="text-[10px] text-[#8A7870]">Chinese Lettuce</span></div>
+            <div>高麗菜 <span class="text-[10px] text-[#8A7870]">Cabbage</span></div>
+            <div>玉米筍 <span class="text-[10px] text-[#8A7870]">Baby Corn</span></div>
+            <div>蘿蔔片捲 <span class="text-[10px] text-[#8A7870]">Radish Slice Roll</span></div>
+            <div>甜玉米 <span class="text-[10px] text-[#8A7870]">Sweet Corn</span></div>
+            <div>牛番茄 <span class="text-[10px] text-[#8A7870]">Buffalo Tomato</span></div>
+            <div>大黃瓜 <span class="text-[10px] text-[#8A7870]">Cucumber</span></div>
+            <div>南瓜 <span class="text-[10px] text-[#8A7870]">Pumpkin</span></div>
+            <div>芋頭 <span class="text-[10px] text-[#8A7870]">Taro</span></div>
+            <div>絲瓜 <span class="text-[10px] text-[#8A7870]">Loofah</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between">
+            <span>養生菇類</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Mushroom</span>
+          </h3>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11.5px]">
+            <div>新鮮香菇 <span class="text-[10px] text-[#8A7870]">Shiitake Mushroom</span></div>
+            <div>鴻喜菇 <span class="text-[10px] text-[#8A7870]">Shimeji Mushroom</span></div>
+            <div>杏包菇 <span class="text-[10px] text-[#8A7870]">King Oyster Mushroom</span></div>
+            <div>有機黑木耳 <span class="text-[10px] text-[#8A7870]">Organic Black Fungus</span></div>
+            <div>金針菇 <span class="text-[10px] text-[#8A7870]">Enoki Mushroom</span></div>
+            <div>白精靈菇 <span class="text-[10px] text-[#8A7870]">White Peony Mushroom</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between">
+            <span>甜點</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Dessert</span>
+          </h3>
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11.5px]">
+            <div>手作奶酪 <span class="text-[10px] text-[#8A7870]">Panna Cotta</span></div>
+            <div>千層蛋糕 <span class="text-[10px] text-[#8A7870]">Mille Crepes</span></div>
+            <div>彩虹起司蛋糕 <span class="text-[10px] text-[#8A7870]">Rainbow Cheesecake</span></div>
+            <div>麻辣起司蛋糕 <span class="text-[10px] text-[#8A7870]">Spicy Cheesecake</span></div>
+          </div>
+        </div>
+
+        <!-- 酒類飲料 Beer & Liquor（已移除 NT$ 68 標價） -->
+        <div>
+          <h3 class="font-serif-tc font-bold text-sm text-[#3D322E] border-b border-[#E3D4BE] pb-1 mb-2 flex justify-between items-center">
+            <span>酒類飲料</span>
+            <span class="font-hand text-base text-[#A0846A] font-normal">Beer &amp; Liquor</span>
+          </h3>
+          <div class="space-y-1 text-[11.5px]">
+            <div>台灣金牌啤酒 <span class="text-[10px] text-[#8A7870]">Taiwan Beer</span></div>
+            <div>KAKAO水蜜桃沙瓦 <span class="text-[10px] text-[#8A7870]">KAKAO Peach Sour</span></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 頁尾：發光吹蠟燭許願卡片 + 手寫打字機隱藏信（版本二）+ 明年願望封存 -->
-    <section class="px-5 pt-4 pb-8 text-center">
+    <section class="px-5 pt-4 pb-8 text-center reveal-on-scroll">
       <div class="cake-interactive-card" id="cakeCard" role="button" tabindex="0" aria-label="點一下吹熄蠟燭許願">
         <svg class="mx-auto mb-2" width="108" height="96" viewBox="0 0 110 96" fill="none">
-          <!-- 蠟燭與火焰 -->
           <rect x="49" y="18" width="12" height="24" rx="2" fill="#F2D7D5" stroke="#3D322E" stroke-width="1.6"/>
           <path id="cakeFlame" class="cake-flame" d="M55 16 C49 9 55 2 55 2 C55 2 61 9 55 16 Z" fill="#F6C667" stroke="#C98A2E" stroke-width="1.1"/>
-          <!-- 蛋糕本體 -->
           <rect x="22" y="42" width="66" height="36" rx="8" fill="#FFFDF9" stroke="#3D322E" stroke-width="1.8"/>
           <path d="M22 54 Q33 63 44 54 T66 54 T88 54" stroke="#F2D7D5" stroke-width="8" stroke-linecap="round"/>
           <path d="M16 78 H94" stroke="#C9A96E" stroke-width="3" stroke-linecap="round"/>
@@ -862,7 +1198,6 @@
         <div class="cake-cta-pill" id="cakeCtaPill">👇 點一下吹熄蠟燭・解鎖隱藏信 ✨</div>
       </div>
 
-      <!-- 手寫打字機隱藏信（版本二） -->
       <div class="secret-letter-card text-left" id="secretLetterCard">
         <div class="note-card rounded-xl p-5 border border-[#C9A96E]/55 bg-[#FFFDF9]">
           <div class="washi-tape tape-gold -top-2.5 left-1/2 -translate-x-1/2 w-24 rounded-sm"></div>
@@ -871,7 +1206,6 @@
         </div>
       </div>
 
-      <!-- 寫給明年的願望小紙條（localStorage 封存） -->
       <div class="mt-7 bg-[#FFFDF9] border border-[#E5D7C4] rounded-xl p-4 text-left shadow-sm">
         <p class="font-serif-tc text-sm font-bold text-[#3D322E] mb-1">💌 寫給明年的願望小紙條</p>
         <p class="text-[11px] text-[#7D6B63] mb-2.5">寫下妳今年的小心願封存起來，之後隨時打開都看得到。</p>
@@ -885,22 +1219,26 @@
 
     <footer class="px-6 py-4 text-center text-[11px] text-[#8A7870]">
       <p class="font-hand text-xl text-[#B98D68]">Forever grateful for you, 熊寶.</p>
-      <p class="mt-1 tracking-widest">2026.12.30 給熊寶的生日紀念誌</p>
+      <p class="mt-1 tracking-widest">2026.12.30 給熊寶的生日紀念誌 • MADE WITH LOVE</p>
       <button type="button" id="adminToggleBtn" class="no-print mt-3 text-[10px] text-[#B5A396] underline">
         管理員入口
       </button>
     </footer>
   </div>
 
-  <!-- 右下角浮動音樂與歌詞膠囊 -->
+  <!-- 右下角浮動控制列（含 儲存為 PDF + 看歌詞 + 播放 致。熊寶） -->
   <div class="no-print fixed bottom-5 right-4 z-50 flex items-center gap-2">
+    <button type="button" onclick="window.print()" class="flex items-center gap-1 px-3 py-2.5 rounded-full bg-[#FFFDF9] text-[#3D322E] text-xs font-medium shadow-lg border border-[#C9A96E]/65" title="儲存為 PDF">
+      <span>🖨️</span>
+      <span class="hidden sm:inline">PDF</span>
+    </button>
     <button type="button" id="openLyricsBtn" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#FFFDF9] text-[#3D322E] text-xs font-medium shadow-lg border border-[#C9A96E]/65">
       <span>📜</span>
       <span>看歌詞</span>
     </button>
     <button type="button" id="toggleMusicBtn" class="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#3D322E] text-[#FAF5EE] text-xs font-medium shadow-lg border border-[#C9A96E]/60">
       <span id="musicIcon">▶</span>
-      <span>致。熊寶</span>
+      <span id="musicLabel">播放 致。熊寶</span>
     </button>
   </div>
 
@@ -922,12 +1260,10 @@
         </div>
       </div>
 
-      <!-- 進度條 -->
       <div class="px-4 pt-2.5 pb-1 bg-[#FAF5EE]">
         <input type="range" id="lyricProgress" min="0" max="306" step="0.1" value="0" class="zine-slider w-full" aria-label="播放進度條" />
       </div>
 
-      <!-- 僅管理員可見的對軸工具列 -->
       <div id="syncToolbar" class="hidden px-4 py-2 bg-[#3D322E] text-[#FAF5EE] text-[11px] flex-wrap items-center gap-2">
         <button type="button" id="loadSyncMp3Btn" class="px-2.5 py-1 rounded bg-[#C9A96E] text-[#2A1F1B] font-semibold">📂 載入 MP3</button>
         <button type="button" id="markLineBtn" class="px-2.5 py-1 rounded bg-[#C97C76] text-white font-semibold">📍 記下這一句 (空白鍵)</button>
@@ -958,7 +1294,6 @@
       setTimeout(() => s3.classList.add('is-shown'), 3550);
       setTimeout(() => envStage.classList.add('is-ready'), 4900);
 
-      // 輕點序章空白處可提前顯示信封
       overlay.addEventListener('click', (e) => {
         if (!envStage.classList.contains('is-ready') && e.target.closest('#storyLinesWrap')) {
           s1.classList.add('is-shown');
@@ -973,110 +1308,301 @@
         if (envelopeOpened) return;
         envelopeOpened = true;
         env.classList.add('is-opening');
-
-        // 趁使用者點擊手勢準時播放《致。熊寶》
         bgm.play().then(() => updateMusicUI(true)).catch(() => {});
-
-        setTimeout(() => overlay.classList.add('is-bursting'), 1450);
+        setTimeout(() => {
+          overlay.classList.add('is-bursting');
+          if (window.launchFireworksShow) window.launchFireworksShow(4);
+        }, 1450);
         setTimeout(() => {
           overlay.classList.add('is-dismissed');
           document.body.classList.remove('envelope-locked');
+          if (window.launchFireworksShow) window.launchFireworksShow(3);
         }, 2300);
       }
       openBtn.addEventListener('click', (e) => { e.stopPropagation(); openEnvelopeRitual(); });
       env.addEventListener('click', openEnvelopeRitual);
 
       /* ==========================================================
-         2. 拍立得六章節 + 3D 翻面背面悄悄話 + 管理員編輯
+         2. 六個章節完整還原（手繪 SVG + 氛圍插頁照片 + 3D 翻面 + 管理員完整工具列）
          ========================================================== */
       const chapters = [
         {
           id: 'ch1', no: '01', en: 'Chapter 01', title: '最初的溫柔',
           quote: '「有些遇見，其實從一開始就帶著一點點怕失去的溫柔。」',
+          quoteHtml: `
+            <div class="quote-art-card quote-style-1">
+              <svg class="absolute top-0 left-4 w-5 h-7 pointer-events-none" viewBox="0 0 20 28" fill="none" aria-hidden="true">
+                <path d="M0 0 H20 V26 L10 19 L0 26 Z" fill="#E9B9B5" opacity="0.9"/>
+              </svg>
+              <svg class="absolute -bottom-2 -right-2 w-20 h-20 pointer-events-none opacity-45" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="52" cy="50" r="14" fill="#F2D7D5"/>
+                <path d="M40 54 C46 42 58 42 62 52 C60 62 46 62 40 54 Z" stroke="#B97B76" stroke-width="1.2"/>
+                <path d="M22 68 C32 58 40 56 46 52" stroke="#8C9B89" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <p class="relative z-10 pt-2 pl-6 font-klee text-[14.5px] leading-[1.9] text-[#4A3633]">
+                「有些遇見，其實從一開始就帶著一點點怕失去的溫柔。」
+              </p>
+              <p class="relative z-10 text-right font-hand text-base text-[#C9A96E] mt-1">rose &amp; first warmth</p>
+            </div>
+          `,
           src: 'S__17440772_0.jpg', caption: 'The Gentle Beginning', portrait: true,
-          backNote: '那天其實我一直偷偷在記住妳笑起來的樣子，心裡想著：能遇見妳真的好幸運。'
+          backNote: '那天其實我一直偷偷在記住妳笑起來的樣子，心裡想著：能遇見妳真的好幸運。',
+          svg: `<svg width="56" height="44" viewBox="0 0 64 50" fill="none" aria-hidden="true">
+            <path d="M12 42 C24 34 34 24 44 12" stroke="#7E8D7B" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M27 31 C20 28 19 22 25 22 C28 22 28 27 27 31 Z" fill="#DDE5D7" stroke="#5A6958" stroke-width="1"/>
+            <path d="M35 23 C42 22 45 27 39 30 C36 31 35 26 35 23 Z" fill="#DDE5D7" stroke="#5A6958" stroke-width="1"/>
+            <circle cx="46" cy="12" r="7" fill="#F2D7D5" stroke="#9D6B68" stroke-width="1.2"/>
+            <path d="M43 12 C44 9 48 9 49 12 C49 15 44 15 43 12 Z" stroke="#9D6B68" stroke-width="1"/>
+          </svg>`,
+          moodHtml: ''
         },
         {
           id: 'ch2', no: '02', en: 'Chapter 02', title: '欠世界很多個夜晚',
           quote: '「我總覺得我們還欠世界很多個慢慢散步的夜晚，如果時間能為妳停一秒就好了。」',
+          quoteHtml: `
+            <div class="quote-art-card quote-style-2">
+              <svg class="absolute top-2.5 right-3 w-16 h-14 pointer-events-none" viewBox="0 0 68 56" fill="none" aria-hidden="true">
+                <path d="M42 10 C30 14 27 28 34 38 C40 46 52 48 60 42 C50 44 41 39 38 30 C35 22 38 14 42 10 Z" fill="#F6DFB0" opacity="0.9"/>
+                <circle class="twinkle-star" cx="18" cy="16" r="1.8" fill="#FFF4DC"/>
+                <circle class="twinkle-star delay-1" cx="10" cy="34" r="1.4" fill="#F2D7D5"/>
+                <circle class="twinkle-star delay-2" cx="24" cy="44" r="1.2" fill="#F6DFB0"/>
+              </svg>
+              <p class="relative z-10 pr-12 font-klee text-[14.2px] leading-[1.9] text-[#FAF3E8]">
+                「我總覺得我們還欠世界很多個慢慢散步的夜晚，如果時間能為妳停一秒就好了。」
+              </p>
+              <svg class="w-full h-4 mt-1.5 opacity-60" viewBox="0 0 260 16" fill="none" aria-hidden="true">
+                <path d="M0 10 Q65 2 130 10 T260 8" stroke="#F6DFB0" stroke-width="1" stroke-dasharray="3 4"/>
+              </svg>
+            </div>
+          `,
           src: 'S__17440774_0.jpg', caption: 'Slow Evening Walks', portrait: false,
-          backNote: '如果可以，真想把每一個和妳吹晚風、聊廢話的夜晚，都偷偷裝進玻璃罐裡。'
+          backNote: '如果可以，真想把每一個和妳吹晚風、聊廢話的夜晚，都偷偷裝進玻璃罐裡。',
+          svg: `<svg width="56" height="44" viewBox="0 0 64 50" fill="none" aria-hidden="true">
+            <path d="M8 22 C18 14 28 30 40 20" stroke="#C9A96E" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+            <path d="M22 36 C32 30 44 40 56 32" stroke="#C9A96E" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+            <path d="M44 12 C52 10 56 16 51 22 C46 25 41 20 44 12 Z" fill="#F2D7D5" stroke="#8C6B63" stroke-width="1.1"/>
+            <path d="M20 26 C26 24 29 29 25 34 C21 36 18 32 20 26 Z" fill="#E6E0EA" stroke="#6E5D70" stroke-width="1.1"/>
+          </svg>`,
+          moodHtml: `<div class="relative rounded-xl overflow-hidden shadow-sm border border-[#E8DCCA]">
+            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80" alt="夜晚燈串微光氛圍照片" class="mood-photo w-full h-32 object-cover" onerror="this.src='https://placehold.co/900x320/E6E0EA/3D322E?text=Warm+Fairy+Lights'" />
+          </div>`
         },
         {
           id: 'ch3', no: '03', en: 'Chapter 03', title: '最軟、最真實的妳',
           quote: '「謝謝妳在這麼吵雜的世界裡，願意把最軟、最真實的自己交給我。」',
+          quoteHtml: `
+            <div class="quote-art-card quote-style-3">
+              <span class="floating-note absolute top-2.5 right-14 text-[#C9A96E] text-sm pointer-events-none" aria-hidden="true">♪</span>
+              <span class="floating-note absolute bottom-2.5 right-16 text-[#C97C76] text-xs pointer-events-none" style="animation-delay:0.9s;" aria-hidden="true">♫</span>
+              <svg class="mini-vinyl-spin" viewBox="0 0 92 92" fill="none" aria-hidden="true">
+                <circle cx="46" cy="46" r="42" fill="#3D322E" stroke="#241C19" stroke-width="2"/>
+                <circle cx="46" cy="46" r="32" stroke="#C9A96E" stroke-width="0.9" opacity="0.45"/>
+                <circle cx="46" cy="46" r="22" stroke="#F2D7D5" stroke-width="0.8" opacity="0.35"/>
+                <circle cx="46" cy="46" r="14" fill="#F2D7D5" stroke="#C9A96E" stroke-width="1.2"/>
+                <circle cx="46" cy="46" r="4" fill="#3D322E"/>
+              </svg>
+              <p class="inline-block text-[10px] tracking-[0.2em] text-[#A0846A] mb-1">SIDE A · QUIET TRACK</p>
+              <p class="relative z-10 font-klee text-[14.2px] leading-[1.85] text-[#3D322E]">
+                「謝謝妳在這麼吵雜的世界裡，願意把最軟、最真實的自己交給我。」
+              </p>
+            </div>
+          `,
           src: 'S__17440776_0.jpg', caption: 'Quiet Melody', portrait: false,
-          backNote: '妳不用永遠那麼懂事、那麼堅強，在這裡，妳隨時都可以放心做回小朋友。'
+          backNote: '妳不用永遠那麼懂事、那麼堅強，在這裡，妳隨時都可以放心做回小朋友。',
+          svg: `<svg width="56" height="44" viewBox="0 0 64 50" fill="none" aria-hidden="true">
+            <circle cx="26" cy="26" r="16" fill="#4E423E" stroke="#3D322E" stroke-width="1.3"/>
+            <circle cx="26" cy="26" r="11" stroke="#C9A96E" stroke-width="0.7" opacity="0.6"/>
+            <circle cx="26" cy="26" r="5.5" fill="#F2D7D5" stroke="#3D322E" stroke-width="1"/>
+            <circle cx="26" cy="26" r="1.5" fill="#3D322E"/>
+            <path d="M48 22 V10 L56 8 V20" stroke="#C9A96E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="46" cy="22" r="2.5" fill="#C9A96E"/>
+            <circle cx="54" cy="20" r="2.5" fill="#C9A96E"/>
+          </svg>`,
+          moodHtml: ''
         },
         {
           id: 'ch4', no: '04', en: 'Chapter 04', title: '此刻就不怕了',
           quote: '「偶爾想起以後各有各的忙碌，心裡會有點酸；但只要此刻妳還在面前笑，我就什麼都不怕了。」',
+          quoteHtml: `
+            <div class="quote-art-card quote-style-4">
+              <div class="flex items-center gap-2 mb-1.5 opacity-80">
+                <span class="w-4 h-px bg-[#C9A96E]"></span>
+                <span class="text-[10px] tracking-[0.22em] text-[#846E8C] uppercase">Through the Window</span>
+              </div>
+              <p class="relative z-10 font-klee text-[14.2px] leading-[1.9] text-[#3D322E]">
+                「偶爾想起以後各有各的忙碌，心裡會有點酸；但只要此刻妳還在面前笑，我就什麼都不怕了。」
+              </p>
+              <div class="mt-2 flex items-center justify-end gap-1.5 text-[#C9A96E] text-xs">
+                <span>✧</span>
+                <span class="font-hand text-base text-[#7D6682]">right here, right now</span>
+              </div>
+            </div>
+          `,
           src: 'S__17440771_0.jpg', caption: 'Stay Right Here', portrait: true,
-          backNote: '有些酸酸的感覺我總習慣藏起來，只想讓妳每次想到我的時候，嘴角都是揚起來的。'
+          backNote: '有些酸酸的感覺我總習慣藏起來，只想讓妳每次想到我的時候，嘴角都是揚起來的。',
+          svg: `<svg width="50" height="46" viewBox="0 0 54 50" fill="none" aria-hidden="true">
+            <path d="M16 10 H38 M16 40 H38" stroke="#3D322E" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M19 10 C19 20 27 23 27 25 C27 27 19 30 19 40 H35 C35 30 27 27 27 25 C27 23 35 20 35 10 Z" fill="#FFFDF9" stroke="#C9A96E" stroke-width="1.3"/>
+            <path d="M22 38 L27 31 L32 38 Z" fill="#EBD3AC"/>
+            <circle cx="44" cy="14" r="1.8" fill="#C9A96E"/>
+            <path d="M10 22 L11 25 L14 26 L11 27 L10 30 L9 27 L6 26 L9 25 Z" fill="#D9A7A4"/>
+          </svg>`,
+          moodHtml: `<div class="relative rounded-xl overflow-hidden shadow-sm border border-[#E8DCCA]">
+            <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=900&q=80" alt="雨後窗邊散景氛圍照片" class="mood-photo w-full h-32 object-cover" onerror="this.src='https://placehold.co/900x320/F2D7D5/3D322E?text=Rainy+Window+Bokeh'" />
+          </div>`
         },
         {
           id: 'ch5', no: '05', en: 'Chapter 05', title: '替我抱抱妳',
           quote: '「祝妳生日快樂，願妳被這個世界溫柔對待；就算有一天我沒辦法一直陪在身邊，也希望這份心意能替我抱抱妳。」',
+          quoteHtml: `
+            <div class="quote-art-card quote-style-5">
+              <div class="absolute top-3 right-3 w-11 h-14 bg-[#FFFDF9] border border-dashed border-[#C9A96E] rounded-sm flex flex-col items-center justify-center shadow-sm rotate-3 pointer-events-none">
+                <svg width="26" height="22" viewBox="0 0 32 28" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="8" r="3" fill="#E8D5C4" stroke="#6E5D56" stroke-width="1"/>
+                  <circle cx="22" cy="8" r="3" fill="#E8D5C4" stroke="#6E5D56" stroke-width="1"/>
+                  <circle cx="16" cy="14" r="7" fill="#EFE0D1" stroke="#6E5D56" stroke-width="1"/>
+                  <path d="M14 23 C14 21 15.5 20.5 16 21.8 C16.5 20.5 18 21 18 23 C18 24.5 16 26 16 26 C16 26 14 24.5 14 23 Z" fill="#C97C76"/>
+                </svg>
+                <span class="text-[8px] font-serif-tc text-[#8C4A46] mt-0.5">12.30</span>
+              </div>
+              <p class="relative z-10 font-klee text-[14.2px] leading-[1.9] text-[#463430]">
+                「祝妳生日快樂，願妳被這個世界溫柔對待；就算有一天我沒辦法一直陪在身邊，也希望這份心意能替我抱抱妳。」
+              </p>
+              <p class="relative z-10 text-[10px] tracking-[0.18em] text-[#B98D68] mt-1.5">— WITH A WARM HUG</p>
+            </div>
+          `,
           src: 'S__17440773_0.jpg', caption: 'May You Always Be Held', portrait: false,
-          backNote: '如果哪天世界對妳太吵、太冷了，記得回頭看看，這份祝福一直都在這裡陪妳。'
+          backNote: '如果哪天世界對妳太吵、太冷了，記得回頭看看，這份祝福一直都在這裡陪妳。',
+          svg: `<svg width="64" height="46" viewBox="0 0 74 50" fill="none" aria-hidden="true">
+            <circle cx="22" cy="14" r="4" fill="#E8D5C4" stroke="#3D322E" stroke-width="1.2"/>
+            <circle cx="34" cy="14" r="4" fill="#E8D5C4" stroke="#3D322E" stroke-width="1.2"/>
+            <circle cx="28" cy="21" r="9" fill="#EFE0D1" stroke="#3D322E" stroke-width="1.3"/>
+            <path d="M18 44 C18 32 22 28 28 28 C34 28 38 32 38 44 Z" fill="#EFE0D1" stroke="#3D322E" stroke-width="1.3"/>
+            <circle cx="42" cy="16" r="3.5" fill="#DEC7B3" stroke="#3D322E" stroke-width="1.2"/>
+            <circle cx="53" cy="16" r="3.5" fill="#DEC7B3" stroke="#3D322E" stroke-width="1.2"/>
+            <circle cx="47.5" cy="22.5" r="8" fill="#E8D5C4" stroke="#3D322E" stroke-width="1.3"/>
+            <path d="M38 44 C38 33 42 29 47.5 29 C53 29 57 33 57 44 Z" fill="#E8D5C4" stroke="#3D322E" stroke-width="1.3"/>
+            <path d="M38 10 C38 8 40 7.5 41 9 C42 7.5 44 8 44 10 C44 12 41 14 41 14 C41 14 38 12 38 10 Z" fill="#F2D7D5" stroke="#B67E7A" stroke-width="1"/>
+          </svg>`,
+          moodHtml: `<div class="relative rounded-xl overflow-hidden shadow-sm border border-[#E8DCCA]">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="仙女棒火花氛圍照片" class="mood-photo w-full h-32 object-cover" onerror="this.src='https://placehold.co/900x320/E6E0EA/3D322E?text=Sparkler+Night'" />
+          </div>`
         },
         {
           id: 'ch6', no: '06', en: 'Chapter 06', title: '今晚的燈火，和最好的妳',
           quote: '「今天不談明天，不談分離，只談今晚的燈火，和眼前最好的妳。」',
+          quoteHtml: `
+            <div class="quote-art-card quote-style-6">
+              <svg class="absolute top-0 left-0 w-full h-7 pointer-events-none" viewBox="0 0 320 28" fill="none" aria-hidden="true">
+                <path d="M0 6 Q80 22 160 8 Q240 22 320 6" stroke="#C9A96E" stroke-width="1" opacity="0.65"/>
+                <circle class="fairy-bulb" cx="44" cy="13" r="3" fill="#F6DFB0"/>
+                <circle class="fairy-bulb" cx="104" cy="15" r="2.6" fill="#F2D7D5"/>
+                <circle class="fairy-bulb" cx="160" cy="10" r="3.4" fill="#FFF4DC"/>
+                <circle class="fairy-bulb" cx="216" cy="15" r="2.6" fill="#F2D7D5"/>
+                <circle class="fairy-bulb" cx="276" cy="13" r="3" fill="#F6DFB0"/>
+              </svg>
+              <p class="relative z-10 px-2 font-klee text-[14.5px] leading-[1.9] text-[#FAF0E0]">
+                「今天不談明天，不談分離，只談今晚的燈火，和眼前最好的妳。」
+              </p>
+              <p class="relative z-10 mt-1.5 text-[10px] tracking-[0.26em] text-[#F6DFB0]/85 uppercase">
+                ADMIT ONE · 2026.12.30
+              </p>
+            </div>
+          `,
           src: 'S__17440775_0.jpg', caption: 'Tonight & Always', portrait: false,
-          backNote: '熊寶，生日快樂。謝謝妳出現在我的生命裡，成為最溫柔、也最難忘的風景。'
+          backNote: '熊寶，生日快樂。謝謝妳出現在我的生命裡，成為最溫柔、也最難忘的風景。',
+          svg: `<svg width="62" height="46" viewBox="0 0 68 50" fill="none" aria-hidden="true">
+            <rect x="18" y="20" width="9" height="22" rx="1.5" fill="#F2D7D5" stroke="#3D322E" stroke-width="1.2"/>
+            <path d="M22.5 18 C20 14 22.5 10 22.5 8 C22.5 10 25 14 22.5 18 Z" fill="#F6DFB0" stroke="#C9A96E" stroke-width="1"/>
+            <path d="M12 42 H33" stroke="#3D322E" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M40 28 L49 18 L55 24 L45 31 Z" fill="#FFFDF9" stroke="#3D322E" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M49 18 L43 12 L46 21" stroke="#C9A96E" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M55 24 L61 20" stroke="#3D322E" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>`,
+          moodHtml: `<div class="relative rounded-xl overflow-hidden shadow-sm border border-[#E8DCCA]">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80" alt="乾燥玫瑰與信紙氛圍照片" class="mood-photo w-full h-36 object-cover" onerror="this.src='https://placehold.co/900x360/F2D7D5/3D322E?text=Dried+Roses+%26+Letter'" />
+            <div class="absolute inset-0 bg-[#3D322E]/35 flex flex-col items-center justify-center text-white p-4 text-center">
+              <svg width="42" height="42" viewBox="0 0 40 40" fill="none" class="mb-1" aria-hidden="true">
+                <circle cx="20" cy="20" r="16" fill="#C97C76" stroke="#FAF5EE" stroke-width="1.2"/>
+                <circle cx="20" cy="20" r="13.5" fill="none" stroke="#FAF5EE" stroke-width="0.6" stroke-dasharray="1.5 1.5"/>
+                <text x="20" y="22.8" text-anchor="middle" fill="#FAF5EE" font-size="8.2" font-family="serif" font-weight="bold" letter-spacing="0.3">12.30</text>
+              </svg>
+              <p class="font-serif-tc text-sm tracking-widest">2026.12.30 · 熊寶生日快樂</p>
+            </div>
+          </div>`
         }
       ];
 
       const mount = document.getElementById('chaptersMount');
       mount.innerHTML = chapters.map((ch, idx) => `
-        <section id="${ch.id}" class="scroll-mt-14 space-y-4">
+        <section id="${ch.id}" class="chapter-block scroll-mt-14 space-y-4 reveal-on-scroll">
           <div class="flex items-end justify-between border-b border-[#E8DCCA] pb-2">
             <div>
               <p class="font-hand text-xl text-[#C9A96E] leading-none">${ch.en}</p>
               <h2 class="font-serif-tc text-xl font-bold text-[#3D322E]">${ch.title}</h2>
             </div>
-            <span class="text-[10px] tracking-widest text-[#A0846A]">NO. ${ch.no}</span>
+            ${ch.svg}
           </div>
-          <p class="font-klee text-[14.5px] leading-relaxed text-[#52433D] pl-3 border-l-2 border-[#C9A96E]">${ch.quote}</p>
-          <div class="max-w-[340px] mx-auto" data-polaroid-idx="${idx}">
+          ${ch.quoteHtml}
+          <div class="polaroid-widget max-w-[340px] mx-auto" data-polaroid data-default-src="${ch.src}">
             <div class="polaroid-flip-scene" title="輕點翻面看背面悄悄話">
               <div class="polaroid-flip-inner">
                 <div class="polaroid-face polaroid-frame ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
                   <div class="washi-tape ${idx % 3 === 0 ? 'tape-rose -top-2.5 left-6' : idx % 3 === 1 ? 'tape-gold -top-2.5 right-6' : 'tape-lilac -top-2.5 left-1/2 -translate-x-1/2'} w-20 rounded-sm"></div>
                   <div class="polaroid-stage ${ch.portrait ? 'is-portrait' : ''}">
-                    <img class="polaroid-blur-bg" src="${ch.src}" alt="" />
-                    <img class="polaroid-main-img is-visible" src="${ch.src}" alt="熊寶拍立得 ${ch.no}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.previousElementSibling.style.display='none';" />
-                    <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center -z-10">
-                      <span class="text-2xl mb-1">📷</span>
+                    <img class="polaroid-blur-bg" alt="" aria-hidden="true" />
+                    <img class="polaroid-main-img" alt="熊寶專屬拍立得 ${ch.no}" />
+                    <div class="polaroid-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                      <span class="text-2xl mb-1.5">📷</span>
                       <p class="text-[11px] text-[#8A7870]">${ch.src}</p>
                     </div>
                   </div>
                   <div class="mt-3 flex items-center justify-between px-1">
                     <span class="font-hand text-xl text-[#3D322E]">${ch.caption}</span>
-                    <span class="text-[10px] text-[#B98D68]">輕點翻面 ↺</span>
+                    <span class="text-[10px] tracking-widest text-[#A0846A]">2026.12.30 · NO. ${ch.no}</span>
                   </div>
+                  <p class="no-print text-right text-[10px] text-[#B98D68] mt-0.5 pr-1">輕點翻面看悄悄話 ↺</p>
                 </div>
                 <div class="polaroid-face polaroid-back">
-                  <p class="font-hand text-xl text-[#C9A96E]">Behind This Photo · ${ch.no}</p>
+                  <div class="flex items-start justify-between">
+                    <p class="font-hand text-xl text-[#C9A96E]">Behind This Photo · ${ch.no}</p>
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                      <circle cx="18" cy="18" r="14" stroke="#C97C76" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+                      <path d="M18 23.5 C18 23.5 11.5 19.2 11.5 14.8 C11.5 12.6 13.3 11 15.2 11 C16.5 11 17.5 11.8 18 12.8 C18.5 11.8 19.5 11 20.8 11 C22.7 11 24.5 12.6 24.5 14.8 C24.5 19.2 18 23.5 18 23.5 Z" fill="#F2D7D5" stroke="#C97C76" stroke-width="1"/>
+                    </svg>
+                  </div>
                   <p class="font-klee text-[14.5px] leading-[1.95] text-[#3D322E]">「${ch.backNote}」</p>
                   <p class="text-right text-[10px] tracking-widest text-[#A0846A]">— 2026.12.30 輕點翻回正面</p>
                 </div>
               </div>
             </div>
-            <div class="admin-only-block no-print mt-2 bg-[#FFFDF9] rounded-lg p-2 border border-[#E5D7C4] text-[11px]">
-              <button type="button" class="w-full py-1 rounded bg-[#3D322E] text-[#FAF5EE]" data-upload-idx="${idx}">📷 更換這張照片（管理員）</button>
+            <!-- 完整管理員智慧調整工具列（拖曳/縮放/contain/cover/重設） -->
+            <div class="admin-only-block no-print mt-2.5 bg-[#FFFDF9] rounded-lg p-2.5 border border-[#E5D7C4] shadow-sm space-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-action="upload" class="flex-1 min-w-[84px] py-1 px-2 rounded bg-[#3D322E] text-[#FAF5EE] text-[11px] font-medium">📷 更換照片</button>
+                <button type="button" data-action="contain" class="py-1 px-2 rounded bg-[#F2D7D5]/75 text-[#3D322E] text-[11px] font-medium">🖼️ 完整縮進框內</button>
+                <button type="button" data-action="cover" class="py-1 px-2 rounded bg-[#E6E0EA]/85 text-[#3D322E] text-[11px] font-medium">⬜ 自動填滿</button>
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px] text-[#6E5D56]">
+                <button type="button" data-action="zoom-out" class="w-6 h-6 rounded bg-[#F3ECE2] font-bold">−</button>
+                <input type="range" class="zine-slider flex-1" min="0.4" max="2.5" step="0.02" value="1" aria-label="縮放比例" />
+                <button type="button" data-action="zoom-in" class="w-6 h-6 rounded bg-[#F3ECE2] font-bold">＋</button>
+                <span class="zoom-pct w-10 text-right font-medium">100%</span>
+                <button type="button" data-action="reset" class="ml-1 py-0.5 px-1.5 rounded border border-[#D8C7B2] text-[10px]">↺ 重設</button>
+              </div>
             </div>
           </div>
+          ${ch.moodHtml}
         </section>
       `).join('');
 
-      // 拍立得 3D 翻面（非管理員模式或點擊卡片時翻面）
-      mount.querySelectorAll('.polaroid-flip-scene').forEach((scene) => {
-        scene.addEventListener('click', () => {
-          scene.classList.toggle('is-flipped');
+      // Scroll Reveal 捲動淡入
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
         });
-      });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
 
       // 管理員模式切換（密碼 1230）
       const adminToggleBtn = document.getElementById('adminToggleBtn');
@@ -1096,29 +1622,178 @@
         }
       });
 
-      // 管理員更換照片
-      const globalPhotoInput = document.getElementById('globalPhotoInput');
-      let pendingImgTarget = null;
-      mount.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-upload-idx]');
-        if (!btn) return;
-        const wrap = mount.querySelector(`[data-polaroid-idx="${btn.dataset.uploadIdx}"]`);
-        pendingImgTarget = wrap;
-        globalPhotoInput.value = '';
-        globalPhotoInput.click();
-      });
-      globalPhotoInput.addEventListener('change', (e) => {
+      // 完整拍立得照片引擎（自動壓縮 1400px + 雙層模糊底圖 + contain/cover + 滑順 Pointer Events 拖曳）
+      const globalInput = document.getElementById('globalPhotoInput');
+      let activeUploadCallback = null;
+      const allControllers = [];
+
+      function compressImageFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const tempImg = new Image();
+          tempImg.onload = function () {
+            const maxEdge = 1400;
+            let w = tempImg.naturalWidth, h = tempImg.naturalHeight;
+            if (w > maxEdge || h > maxEdge) {
+              if (w >= h) { h = Math.round((h * maxEdge) / w); w = maxEdge; }
+              else { w = Math.round((w * maxEdge) / h); h = maxEdge; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(tempImg, 0, 0, w, h);
+            try { callback(canvas.toDataURL('image/jpeg', 0.88)); }
+            catch (err) { callback(ev.target.result); }
+          };
+          tempImg.onerror = () => callback(ev.target.result);
+          tempImg.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      globalInput.addEventListener('change', function (e) {
         const file = e.target.files && e.target.files[0];
-        if (!file || !pendingImgTarget) return;
-        const url = URL.createObjectURL(file);
-        const mainImg = pendingImgTarget.querySelector('.polaroid-main-img');
-        const blurBg = pendingImgTarget.querySelector('.polaroid-blur-bg');
-        mainImg.src = url; mainImg.style.display = 'block';
-        blurBg.src = url; blurBg.style.display = 'block';
+        if (!file || !activeUploadCallback) return;
+        compressImageFile(file, activeUploadCallback);
       });
 
+      document.querySelectorAll('[data-polaroid]').forEach(function (widget) {
+        const defaultSrc = widget.getAttribute('data-default-src') || '';
+        const flipScene = widget.querySelector('.polaroid-flip-scene');
+        const stage = widget.querySelector('.polaroid-stage');
+        const blurBg = widget.querySelector('.polaroid-blur-bg');
+        const mainImg = widget.querySelector('.polaroid-main-img');
+        const placeholder = widget.querySelector('.polaroid-placeholder');
+
+        const uploadBtn = widget.querySelector('[data-action="upload"]');
+        const containBtn = widget.querySelector('[data-action="contain"]');
+        const coverBtn = widget.querySelector('[data-action="cover"]');
+        const zoomOutBtn = widget.querySelector('[data-action="zoom-out"]');
+        const zoomInBtn = widget.querySelector('[data-action="zoom-in"]');
+        const resetBtn = widget.querySelector('[data-action="reset"]');
+        const slider = widget.querySelector('.zine-slider');
+        const zoomPct = widget.querySelector('.zoom-pct');
+
+        const state = {
+          hasImage: false, natW: 0, natH: 0, boxW: 0, boxH: 0,
+          coverScale: 1, containScale: 1, zoom: 1, tx: 0, ty: 0,
+          dragging: false, pointerId: null, startX: 0, startY: 0, origTx: 0, origTy: 0
+        };
+
+        function measure() {
+          const rect = stage.getBoundingClientRect();
+          state.boxW = rect.width; state.boxH = rect.height;
+          if (state.natW > 0 && state.natH > 0 && state.boxW > 0 && state.boxH > 0) {
+            state.coverScale = Math.max(state.boxW / state.natW, state.boxH / state.natH);
+            state.containScale = Math.min(state.boxW / state.natW, state.boxH / state.natH);
+          }
+        }
+        function render() {
+          if (!state.hasImage) return;
+          const actualScale = state.coverScale * state.zoom;
+          mainImg.style.width = state.natW + 'px';
+          mainImg.style.height = state.natH + 'px';
+          mainImg.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${actualScale})`;
+          slider.value = state.zoom.toFixed(2);
+          zoomPct.textContent = Math.round(state.zoom * 100) + '%';
+        }
+        function applyCover() {
+          measure(); if (!state.hasImage) return;
+          state.zoom = 1;
+          const s = state.coverScale;
+          state.tx = (state.boxW - state.natW * s) / 2;
+          state.ty = (state.boxH - state.natH * s) * 0.2;
+          render();
+        }
+        function applyContain() {
+          measure(); if (!state.hasImage) return;
+          state.zoom = Math.max(0.4, Math.min(2.5, state.containScale / state.coverScale));
+          const s = state.coverScale * state.zoom;
+          state.tx = (state.boxW - state.natW * s) / 2;
+          state.ty = (state.boxH - state.natH * s) / 2;
+          render();
+        }
+        function zoomTo(targetZoom) {
+          if (!state.hasImage) return;
+          measure();
+          const clamped = Math.max(0.4, Math.min(2.5, targetZoom));
+          const oldS = state.coverScale * state.zoom;
+          const newS = state.coverScale * clamped;
+          const cx = state.boxW / 2, cy = state.boxH / 2;
+          const imgX = (cx - state.tx) / oldS, imgY = (cy - state.ty) / oldS;
+          state.zoom = clamped;
+          state.tx = cx - imgX * newS; state.ty = cy - imgY * newS;
+          render();
+        }
+        function setPhotoSrc(src) { blurBg.src = src; mainImg.src = src; }
+
+        mainImg.addEventListener('load', () => {
+          if (mainImg.naturalWidth > 0 && mainImg.naturalHeight > 0) {
+            state.natW = mainImg.naturalWidth; state.natH = mainImg.naturalHeight;
+            state.hasImage = true;
+            mainImg.classList.add('is-visible');
+            blurBg.classList.add('is-visible');
+            placeholder.classList.add('hidden');
+            applyCover();
+          }
+        });
+        mainImg.addEventListener('error', () => {
+          state.hasImage = false;
+          mainImg.classList.remove('is-visible');
+          blurBg.classList.remove('is-visible');
+          placeholder.classList.remove('hidden');
+        });
+        if (defaultSrc) setPhotoSrc(defaultSrc);
+
+        // 非管理員模式：輕點拍立得優雅 3D 翻面
+        flipScene.addEventListener('click', () => {
+          if (document.body.classList.contains('is-admin')) return;
+          flipScene.classList.toggle('is-flipped');
+        });
+
+        uploadBtn.addEventListener('click', () => {
+          activeUploadCallback = (dataUrl) => setPhotoSrc(dataUrl);
+          globalInput.value = ''; globalInput.click();
+        });
+        containBtn.addEventListener('click', applyContain);
+        coverBtn.addEventListener('click', applyCover);
+        resetBtn.addEventListener('click', applyCover);
+        zoomOutBtn.addEventListener('click', () => zoomTo(state.zoom - 0.1));
+        zoomInBtn.addEventListener('click', () => zoomTo(state.zoom + 0.1));
+        slider.addEventListener('input', (e) => zoomTo(parseFloat(e.target.value) || 1));
+
+        stage.addEventListener('pointerdown', (e) => {
+          if (!document.body.classList.contains('is-admin') || !state.hasImage) return;
+          state.dragging = true; state.pointerId = e.pointerId;
+          state.startX = e.clientX; state.startY = e.clientY;
+          state.origTx = state.tx; state.origTy = state.ty;
+          stage.classList.add('is-dragging');
+          if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+        stage.addEventListener('pointermove', (e) => {
+          if (!state.dragging || e.pointerId !== state.pointerId) return;
+          state.tx = state.origTx + (e.clientX - state.startX);
+          state.ty = state.origTy + (e.clientY - state.startY);
+          render(); e.preventDefault();
+        });
+        function stopDrag() {
+          if (!state.dragging) return;
+          state.dragging = false; stage.classList.remove('is-dragging');
+          if (state.pointerId !== null && stage.releasePointerCapture) {
+            try { stage.releasePointerCapture(state.pointerId); } catch (_) {}
+          }
+          state.pointerId = null;
+        }
+        stage.addEventListener('pointerup', stopDrag);
+        stage.addEventListener('pointercancel', stopDrag);
+        allControllers.push({ measure, render });
+      });
+
+      window.addEventListener('resize', () => allControllers.forEach((c) => { c.measure(); c.render(); }));
+      window.addEventListener('beforeprint', () => allControllers.forEach((c) => { c.measure(); c.render(); }));
+
       /* ==========================================================
-         3. 《致。熊寶》42 句動態歌詞（總長 05:06 / 精準對軸時間）
+         3. 《致。熊寶》42 句原版歌詞（總長 05:06 / 精準對軸時間）
          ========================================================== */
       const TOTAL_SEC = 306;
       const defaultLyricTimes = [
@@ -1129,48 +1804,48 @@
         273.8,282.1
       ];
       const lyricsText = [
-        "夜色輕輕落下　把喧囂都關在門外",
-        "今晚的燈火　只為妳安靜地亮起來",
-        "總覺得時間走得太快　來不及留住",
-        "妳每一次笑起來　最溫柔的弧度",
-        "謝謝妳把最軟　最真實的自己交給我",
-        "在這麼吵雜的世界裡　陪我走過",
-        "那些沒說出口的心事　我都輕輕折好",
-        "收進十二月三十號　給熊寶的城堡",
-        "生日快樂　我最珍貴的熊寶",
-        "願妳往後的每個明天　都平安自由",
-        "就算有一天　我不能一直陪在妳身邊",
-        "也希望這首歌　能替我溫柔擁抱妳",
-        "不談明天　不談分離　只談今晚的星光",
-        "妳值得被這整個世界　好好珍藏",
-        "如果有天妳累了　覺得有點孤單",
-        "記得回頭看看　我一直都在",
-        "我們還欠世界　很多個慢慢散步的夜晚",
-        "如果時間　能為妳停一秒就好了",
-        "偶爾想起以後　各有各的忙碌",
-        "心裡總會有點酸　有點捨不得",
-        "但我更想看見妳　笑得比今天更燦爛",
-        "比從前的每一天　都更輕盈勇敢",
-        "所以今晚不掉眼淚　把願望交給燭光",
-        "每一句沒說的喜歡　都化作祝福飛翔",
-        "生日快樂　我最珍貴的熊寶",
-        "願妳往後的每個明天　都平安自由",
-        "就算有一天　我不能一直陪在妳身邊",
-        "也希望這首歌　能替我溫柔擁抱妳",
-        "不談明天　不談分離　只談今晚的星光",
-        "妳值得被這整個世界　好好珍藏",
-        "如果有天妳累了　覺得有點孤單",
-        "記得回頭看看　我一直都在",
-        "生日快樂　謝謝妳曾經出現在我生命裡",
-        "那些一起走過的路　都是最美的回憶",
-        "不管未來妳要去向　哪一片遠方",
-        "都要記得自己　原本就閃閃發亮",
-        "生日快樂　我最珍貴的熊寶",
-        "願妳被理解　被愛著　永遠不孤單",
-        "燭火熄滅　願希望在心底慢慢發芽",
-        "熊寶　生日快樂　要一直幸福啊",
-        "— 致。熊寶 —",
-        "2026.12.30"
+        "燈光閃耀，眼眶閃過淚的倒影",
+        "你的名字，依舊在我心底溫熱安靜",
+        "今年燭火，搖曳燃燒著漫長",
+        "每個願望，悄悄繞進你臉龐",
+        "陪伴時光，像細雨後的晴朗",
+        "心底的話，卻始終沒能講",
+        "舊日光芒，陪我們遊走四方",
+        "終究還是，奔向各自的遠方",
+        "你眼裡，那抹淡淡的哀傷",
+        "舉杯祝福，淚意無法抵擋",
+        "生日快樂，這一句輕聲給熊寶",
+        "往後餘生，都變成心底的記號",
+        "失眠夜裡，為你點亮一道微光",
+        "我的祝福，陪著你闖向遠方",
+        "就算轉身，也緊記你所有模樣",
+        "生日快樂，是我最後給你的歌唱",
+        "風把心願，捲向不同的天空",
+        "我們明白，再回頭已沒可能",
+        "你會擁有，新陽光遼闊希望",
+        "而我遠遠，守護你平安無恙",
+        "相片泛黃，那笑臉逐漸淡去",
+        "揮別那刻，淚光讓昨日迷離",
+        "曾緊握的手，明天終究分開",
+        "但守護你，是我不變的期待",
+        "生日快樂，這一句輕聲給熊寶",
+        "往後餘生，都變成心底的記號",
+        "失眠夜裡，為你點亮一道微光",
+        "我的祝福，陪著你闖向遠方",
+        "就算轉身，也緊記你所有模樣",
+        "生日快樂，是我最後給你的歌唱",
+        "如果孤單夜裡，抬頭望著星空",
+        "請相信我，默默守護你夢中",
+        "願你有天，遇見真正懂你的人",
+        "幸福如煙火，為你閃耀光芒",
+        "生日快樂，這一句輕聲給熊寶",
+        "往後餘生，都變成心底的記號",
+        "失眠夜裡，為你點亮一道微光",
+        "我的祝福，陪著你闖向遠方",
+        "就算轉身，也緊記你所有模樣",
+        "生日快樂，是我最後給你的歌唱",
+        "燭火熄滅，願希望在心底發芽",
+        "再見了熊寶，往後沒我，也要好好的啊"
       ];
 
       let lyricTimes = [...defaultLyricTimes];
@@ -1179,13 +1854,12 @@
       const lyricTimeLabel = document.getElementById('lyricTimeLabel');
       const waveBars = document.getElementById('waveBars');
       const musicIcon = document.getElementById('musicIcon');
+      const musicLabel = document.getElementById('musicLabel');
 
       function fmt(sec) {
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
+        const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
         return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       }
-
       function renderLyrics() {
         lyricsBody.innerHTML = lyricsText.map((line, i) => `
           <p class="lyric-line" data-idx="${i}">
@@ -1200,16 +1874,14 @@
         lyricProgress.value = Math.min(TOTAL_SEC, t);
         lyricTimeLabel.textContent = `${fmt(t)} / 05:06`;
 
-        // 歌詞連動氛圍呼吸（副歌提亮 / 尾奏沉靜）
-        const isChorus = (t >= 70 && t < 114) || (t >= 176 && t < 233) || (t >= 250 && t < 265);
-        const isOutro = t >= 265;
+        const isChorus = (t >= 84 && t < 120) || (t >= 176 && t < 214) || (t >= 233 && t < 273);
+        const isOutro = t >= 273;
         document.body.classList.toggle('mood-chorus', isChorus);
         document.body.classList.toggle('mood-outro', isOutro);
 
         let idx = -1;
         for (let i = 0; i < lyricTimes.length; i++) {
-          if (t >= lyricTimes[i]) idx = i;
-          else break;
+          if (t >= lyricTimes[i]) idx = i; else break;
         }
         if (idx === currentActiveIdx) return;
         currentActiveIdx = idx;
@@ -1230,6 +1902,7 @@
       function updateMusicUI(playing) {
         waveBars.classList.toggle('is-playing', playing);
         musicIcon.textContent = playing ? '⏸' : '▶';
+        musicLabel.textContent = playing ? '暫停 致。熊寶' : '播放 致。熊寶';
       }
 
       bgm.addEventListener('timeupdate', () => updateLyricsAt(bgm.currentTime));
@@ -1237,8 +1910,7 @@
       bgm.addEventListener('pause', () => updateMusicUI(false));
 
       document.getElementById('toggleMusicBtn').addEventListener('click', () => {
-        if (bgm.paused) bgm.play().catch(() => {});
-        else bgm.pause();
+        if (bgm.paused) bgm.play().catch(() => {}); else bgm.pause();
       });
 
       const lyricsModal = document.getElementById('lyricsModal');
@@ -1246,32 +1918,24 @@
       document.getElementById('closeLyricsBtn').addEventListener('click', () => lyricsModal.classList.remove('is-open'));
       lyricsModal.addEventListener('click', (e) => { if (e.target === lyricsModal) lyricsModal.classList.remove('is-open'); });
 
-      // 點擊某句歌詞跳轉
       lyricsBody.addEventListener('click', (e) => {
         const line = e.target.closest('.lyric-line');
         if (!line) return;
-        const i = Number(line.dataset.idx);
-        const t = lyricTimes[i] || 0;
-        bgm.currentTime = t;
-        updateLyricsAt(t);
+        const t = lyricTimes[Number(line.dataset.idx)] || 0;
+        bgm.currentTime = t; updateLyricsAt(t);
       });
-
       lyricProgress.addEventListener('input', (e) => {
         const t = parseFloat(e.target.value) || 0;
-        bgm.currentTime = t;
-        updateLyricsAt(t);
+        bgm.currentTime = t; updateLyricsAt(t);
       });
 
-      // ✨ 預覽滾動（無須 mp3 也能預覽動態放大）
-      let previewTimer = null;
-      let previewSec = 14;
+      let previewTimer = null, previewSec = 14;
       const previewBtn = document.getElementById('previewLyricsBtn');
       previewBtn.addEventListener('click', () => {
         if (previewTimer) {
           clearInterval(previewTimer); previewTimer = null;
           previewBtn.textContent = '✨ 預覽滾動';
-          updateMusicUI(false);
-          return;
+          updateMusicUI(false); return;
         }
         previewBtn.textContent = '⏹ 停止預覽';
         updateMusicUI(true);
@@ -1282,7 +1946,6 @@
         }, 120);
       });
 
-      // 🎯 管理員對軸工具
       const toggleSyncToolBtn = document.getElementById('toggleSyncToolBtn');
       const syncAudioInput = document.getElementById('syncAudioInput');
       const syncStatus = document.getElementById('syncStatus');
@@ -1302,7 +1965,6 @@
         syncCursor = 0;
         syncStatus.textContent = `第 1 / ${lyricsText.length} 句`;
       });
-
       function markCurrentLine() {
         if (syncCursor >= lyricsText.length) return;
         const sec = Math.round(bgm.currentTime * 10) / 10;
@@ -1316,12 +1978,19 @@
       document.getElementById('markLineBtn').addEventListener('click', markCurrentLine);
       document.getElementById('copySyncBtn').addEventListener('click', () => {
         const text = JSON.stringify(lyricTimes);
-        navigator.clipboard.writeText(text).then(() => alert('已複製秒數陣列！'));
-      });
-      window.addEventListener('keydown', (e) => {
-        if (e.code === 'Space' && document.body.classList.contains('is-admin') && !syncToolbar.classList.contains('hidden')) {
-          e.preventDefault();
-          markCurrentLine();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            syncStatus.textContent = '✅ 已複製秒數陣列！';
+          }).catch(() => {
+            syncStatus.textContent = '請手動複製秒數';
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); syncStatus.textContent = '✅ 已複製秒數陣列！'; } catch (_) {}
+          ta.remove();
         }
       });
 
@@ -1348,16 +2017,14 @@
       const cakeCtaPill = document.getElementById('cakeCtaPill');
       const secretCard = document.getElementById('secretLetterCard');
       const typewriterEl = document.getElementById('typewriterText');
-      let candleOut = false;
-      let typedOnce = false;
+      let candleOut = false, typedOnce = false;
 
       function startTypewriter() {
         if (typedOnce) return;
         typedOnce = true;
         let i = 0;
         const timer = setInterval(() => {
-          typewriterEl.textContent += secretText[i];
-          i++;
+          typewriterEl.textContent += secretText[i]; i++;
           if (i >= secretText.length) clearInterval(timer);
         }, 42);
       }
@@ -1370,6 +2037,7 @@
           cakeCtaPill.textContent = '🕯️ 點一下重新點亮蠟燭';
           secretCard.classList.add('is-open');
           startTypewriter();
+          if (window.launchFireworksShow) window.launchFireworksShow(4);
         } else {
           cakeTitle.textContent = '閉上眼睛，在心裡許一個願望吧';
           cakeCtaPill.textContent = '👇 點一下吹熄蠟燭・解鎖隱藏信 ✨';
@@ -1392,7 +2060,254 @@
         if (!val) return;
         localStorage.setItem('aina_2026_wish', val);
         wishSavedHint.textContent = '✨ 願望已溫柔封存';
+        if (window.launchFireworksShow) window.launchFireworksShow(2);
       });
+
+      /* ==========================================================
+         6. 頂部香檳金閱讀進度條
+         ========================================================== */
+      const progressBar = document.getElementById('scrollProgressBar');
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct + '%';
+      }, { passive: true });
+
+      /* ==========================================================
+         7. 全螢幕高畫質浪漫粒子引擎（升空煙火 × 雙層花瓣雨 × 螢火光球 × 流星 × 點擊火花）
+         ========================================================== */
+      const fxCanvas = document.getElementById('fxCanvas');
+      if (fxCanvas) {
+        const ctx = fxCanvas.getContext('2d');
+        let cw = 0, ch = 0;
+        function resizeFx() {
+          cw = fxCanvas.width = window.innerWidth;
+          ch = fxCanvas.height = window.innerHeight;
+        }
+        resizeFx();
+        window.addEventListener('resize', resizeFx);
+
+        const rockets = [];
+        const fireworks = [];
+        const petals = [];
+        const fireflies = [];
+        const stars = [];
+        const palette = ['#F6DFB0', '#C9A96E', '#F2D7D5', '#E8A5A2', '#FFF4DC', '#E6E0EA', '#FFD1DC', '#FFB7B2'];
+
+        // 初始化 46 片櫻花與玫瑰花瓣（豐富層次感）
+        for (let i = 0; i < 46; i++) {
+          petals.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            r: 4 + Math.random() * 6.5,
+            vx: -0.45 + Math.random() * 1.0,
+            vy: 0.6 + Math.random() * 1.35,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.045,
+            sway: Math.random() * Math.PI * 2,
+            color: i % 4 === 0 ? 'rgba(242, 215, 213, 0.78)' : i % 4 === 1 ? 'rgba(246, 223, 176, 0.65)' : i % 4 === 2 ? 'rgba(232, 175, 180, 0.7)' : 'rgba(255, 232, 236, 0.72)'
+          });
+        }
+
+        // 初始化 24 顆緩慢上升的暖金螢火光球
+        for (let i = 0; i < 24; i++) {
+          fireflies.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            r: 2.2 + Math.random() * 4.5,
+            vy: -0.18 - Math.random() * 0.32,
+            phase: Math.random() * Math.PI * 2,
+            color: i % 2 === 0 ? '#F6DFB0' : '#F2D7D5'
+          });
+        }
+
+        // 在指定位置綻放一朵雙層璀璨煙火
+        function spawnFirework(x, y, count = 52) {
+          const cx = x !== undefined ? x : cw * (0.14 + Math.random() * 0.72);
+          const cy = y !== undefined ? y : ch * (0.12 + Math.random() * 0.42);
+          const color = palette[Math.floor(Math.random() * palette.length)];
+          const color2 = palette[Math.floor(Math.random() * palette.length)];
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+            const speed = 1.8 + Math.random() * 4.2;
+            fireworks.push({
+              x: cx, y: cy,
+              px: cx, py: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              life: 1,
+              decay: 0.011 + Math.random() * 0.013,
+              size: 1.8 + Math.random() * 2.5,
+              color: Math.random() < 0.68 ? color : color2
+            });
+          }
+        }
+
+        // 發射一發帶拖尾的升空煙火火箭
+        function launchRocket(targetX, targetY) {
+          const x = targetX !== undefined ? targetX : cw * (0.16 + Math.random() * 0.68);
+          const ty = targetY !== undefined ? targetY : ch * (0.14 + Math.random() * 0.34);
+          rockets.push({
+            x: x,
+            y: ch + 10,
+            vy: -(7.2 + Math.random() * 2.8),
+            targetY: ty,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+
+        // 連續煙火秀
+        window.launchFireworksShow = function (rounds = 4) {
+          for (let r = 0; r < rounds; r++) {
+            setTimeout(() => launchRocket(), r * 360);
+          }
+        };
+
+        // 劃過夜空的流星
+        function spawnMeteor() {
+          stars.push({
+            x: Math.random() * cw * 0.8 + cw * 0.1,
+            y: Math.random() * ch * 0.25,
+            vx: -4.4 - Math.random() * 2.2,
+            vy: 2.3 + Math.random() * 1.4,
+            life: 1
+          });
+        }
+
+        setInterval(() => {
+          if (Math.random() < 0.65) spawnMeteor();
+          if (document.body.classList.contains('mood-chorus')) {
+            launchRocket();
+          } else if (!document.body.classList.contains('envelope-locked') && Math.random() < 0.38) {
+            launchRocket();
+          }
+        }, 2400);
+
+        // 滑到頁尾蛋糕區時自動施放一次歡迎煙火
+        let cakeFireworkFired = false;
+        const cakeObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !cakeFireworkFired) {
+              cakeFireworkFired = true;
+              window.launchFireworksShow(3);
+            }
+          });
+        }, { threshold: 0.45 });
+        const cakeTarget = document.getElementById('cakeCard');
+        if (cakeTarget) cakeObs.observe(cakeTarget);
+
+        // 點擊螢幕任何地方都能綻放暖金星光小火花
+        document.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button, input, textarea, a, .polaroid-stage')) return;
+          spawnFirework(e.clientX, e.clientY, 22);
+        });
+
+        function animateFx() {
+          ctx.clearRect(0, 0, cw, ch);
+
+          // 繪製緩慢上升的暖金螢火光球
+          for (let i = 0; i < fireflies.length; i++) {
+            const f = fireflies[i];
+            f.phase += 0.03;
+            f.y += f.vy;
+            f.x += Math.sin(f.phase * 0.7) * 0.35;
+            if (f.y < -12) { f.y = ch + 12; f.x = Math.random() * cw; }
+            const alpha = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(f.phase));
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = f.color;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = f.color;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // 繪製雙層飄落花瓣
+          for (let i = 0; i < petals.length; i++) {
+            const p = petals[i];
+            p.sway += 0.022;
+            p.x += p.vx + Math.sin(p.sway) * 0.55;
+            p.y += p.vy * (document.body.classList.contains('mood-chorus') ? 1.45 : 1);
+            p.angle += p.spin;
+            if (p.y > ch + 20) { p.y = -18; p.x = Math.random() * cw; }
+            if (p.x > cw + 20) p.x = -18;
+            if (p.x < -20) p.x = cw + 18;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // 繪製流星
+          for (let i = stars.length - 1; i >= 0; i--) {
+            const s = stars[i];
+            s.x += s.vx; s.y += s.vy; s.life -= 0.02;
+            if (s.life <= 0) { stars.splice(i, 1); continue; }
+            const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 11, s.y - s.vy * 11);
+            grad.addColorStop(0, `rgba(246, 223, 176, ${s.life})`);
+            grad.addColorStop(1, 'rgba(246, 223, 176, 0)');
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(s.x - s.vx * 11, s.y - s.vy * 11);
+            ctx.stroke();
+          }
+
+          // 繪製升空煙火火箭
+          for (let i = rockets.length - 1; i >= 0; i--) {
+            const r = rockets[i];
+            r.y += r.vy;
+            ctx.save();
+            ctx.strokeStyle = r.color;
+            ctx.lineWidth = 2.2;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = r.color;
+            ctx.beginPath();
+            ctx.moveTo(r.x, r.y);
+            ctx.lineTo(r.x, r.y + 18);
+            ctx.stroke();
+            ctx.restore();
+            if (r.y <= r.targetY) {
+              spawnFirework(r.x, r.y, 54);
+              rockets.splice(i, 1);
+            }
+          }
+
+          // 繪製煙火火花與拖尾
+          for (let i = fireworks.length - 1; i >= 0; i--) {
+            const f = fireworks[i];
+            f.px = f.x; f.py = f.y;
+            f.x += f.vx; f.y += f.vy;
+            f.vy += 0.048;
+            f.vx *= 0.985;
+            f.life -= f.decay;
+            if (f.life <= 0) { fireworks.splice(i, 1); continue; }
+            ctx.save();
+            ctx.globalAlpha = f.life;
+            ctx.strokeStyle = f.color;
+            ctx.lineWidth = f.size;
+            ctx.lineCap = 'round';
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = f.color;
+            ctx.beginPath();
+            ctx.moveTo(f.px, f.py);
+            ctx.lineTo(f.x, f.y);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          requestAnimationFrame(animateFx);
+        }
+        requestAnimationFrame(animateFx);
+      }
     })();
   </script>
 </body>
