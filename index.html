@@ -900,7 +900,7 @@
     </button>
     <button type="button" id="toggleMusicBtn" class="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#3D322E] text-[#FAF5EE] text-xs font-medium shadow-lg border border-[#C9A96E]/60">
       <span id="musicIcon">▶</span>
-      <span id="musicLabel">播放 致。熊寶</span>
+      <span>致。熊寶</span>
     </button>
   </div>
 
@@ -1071,7 +1071,7 @@
         </section>
       `).join('');
 
-      // 拍立得 3D 翻面
+      // 拍立得 3D 翻面（非管理員模式或點擊卡片時翻面）
       mount.querySelectorAll('.polaroid-flip-scene').forEach((scene) => {
         scene.addEventListener('click', () => {
           scene.classList.toggle('is-flipped');
@@ -1118,7 +1118,7 @@
       });
 
       /* ==========================================================
-         3. 《致。熊寶》42 句原版歌詞（總長 05:06 / 精準對軸時間）
+         3. 《致。熊寶》42 句動態歌詞（總長 05:06 / 精準對軸時間）
          ========================================================== */
       const TOTAL_SEC = 306;
       const defaultLyricTimes = [
@@ -1129,48 +1129,48 @@
         273.8,282.1
       ];
       const lyricsText = [
-        "燈光閃耀，眼眶閃過淚的倒影",
-        "你的名字，依舊在我心底溫熱安靜",
-        "今年燭火，搖曳燃燒著漫長",
-        "每個願望，悄悄繞進你臉龐",
-        "陪伴時光，像細雨後的晴朗",
-        "心底的話，卻始終沒能講",
-        "舊日光芒，陪我們遊走四方",
-        "終究還是，奔向各自的遠方",
-        "你眼裡，那抹淡淡的哀傷",
-        "舉杯祝福，淚意無法抵擋",
-        "生日快樂，這一句輕聲給熊寶",
-        "往後餘生，都變成心底的記號",
-        "失眠夜裡，為你點亮一道微光",
-        "我的祝福，陪著你闖向遠方",
-        "就算轉身，也緊記你所有模樣",
-        "生日快樂，是我最後給你的歌唱",
-        "風把心願，捲向不同的天空",
-        "我們明白，再回頭已沒可能",
-        "你會擁有，新陽光遼闊希望",
-        "而我遠遠，守護你平安無恙",
-        "相片泛黃，那笑臉逐漸淡去",
-        "揮別那刻，淚光讓昨日迷離",
-        "曾緊握的手，明天終究分開",
-        "但守護你，是我不變的期待",
-        "生日快樂，這一句輕聲給熊寶",
-        "往後餘生，都變成心底的記號",
-        "失眠夜裡，為你點亮一道微光",
-        "我的祝福，陪著你闖向遠方",
-        "就算轉身，也緊記你所有模樣",
-        "生日快樂，是我最後給你的歌唱",
-        "如果孤單夜裡，抬頭望著星空",
-        "請相信我，默默守護你夢中",
-        "願你有天，遇見真正懂你的人",
-        "幸福如煙火，為你閃耀光芒",
-        "生日快樂，這一句輕聲給熊寶",
-        "往後餘生，都變成心底的記號",
-        "失眠夜裡，為你點亮一道微光",
-        "我的祝福，陪著你闖向遠方",
-        "就算轉身，也緊記你所有模樣",
-        "生日快樂，是我最後給你的歌唱",
-        "燭火熄滅，願希望在心底發芽",
-        "再見了熊寶，往後沒我，也要好好的啊"
+        "夜色輕輕落下　把喧囂都關在門外",
+        "今晚的燈火　只為妳安靜地亮起來",
+        "總覺得時間走得太快　來不及留住",
+        "妳每一次笑起來　最溫柔的弧度",
+        "謝謝妳把最軟　最真實的自己交給我",
+        "在這麼吵雜的世界裡　陪我走過",
+        "那些沒說出口的心事　我都輕輕折好",
+        "收進十二月三十號　給熊寶的城堡",
+        "生日快樂　我最珍貴的熊寶",
+        "願妳往後的每個明天　都平安自由",
+        "就算有一天　我不能一直陪在妳身邊",
+        "也希望這首歌　能替我溫柔擁抱妳",
+        "不談明天　不談分離　只談今晚的星光",
+        "妳值得被這整個世界　好好珍藏",
+        "如果有天妳累了　覺得有點孤單",
+        "記得回頭看看　我一直都在",
+        "我們還欠世界　很多個慢慢散步的夜晚",
+        "如果時間　能為妳停一秒就好了",
+        "偶爾想起以後　各有各的忙碌",
+        "心裡總會有點酸　有點捨不得",
+        "但我更想看見妳　笑得比今天更燦爛",
+        "比從前的每一天　都更輕盈勇敢",
+        "所以今晚不掉眼淚　把願望交給燭光",
+        "每一句沒說的喜歡　都化作祝福飛翔",
+        "生日快樂　我最珍貴的熊寶",
+        "願妳往後的每個明天　都平安自由",
+        "就算有一天　我不能一直陪在妳身邊",
+        "也希望這首歌　能替我溫柔擁抱妳",
+        "不談明天　不談分離　只談今晚的星光",
+        "妳值得被這整個世界　好好珍藏",
+        "如果有天妳累了　覺得有點孤單",
+        "記得回頭看看　我一直都在",
+        "生日快樂　謝謝妳曾經出現在我生命裡",
+        "那些一起走過的路　都是最美的回憶",
+        "不管未來妳要去向　哪一片遠方",
+        "都要記得自己　原本就閃閃發亮",
+        "生日快樂　我最珍貴的熊寶",
+        "願妳被理解　被愛著　永遠不孤單",
+        "燭火熄滅　願希望在心底慢慢發芽",
+        "熊寶　生日快樂　要一直幸福啊",
+        "— 致。熊寶 —",
+        "2026.12.30"
       ];
 
       let lyricTimes = [...defaultLyricTimes];
@@ -1179,7 +1179,6 @@
       const lyricTimeLabel = document.getElementById('lyricTimeLabel');
       const waveBars = document.getElementById('waveBars');
       const musicIcon = document.getElementById('musicIcon');
-      const musicLabel = document.getElementById('musicLabel');
 
       function fmt(sec) {
         const m = Math.floor(sec / 60);
@@ -1202,8 +1201,8 @@
         lyricTimeLabel.textContent = `${fmt(t)} / 05:06`;
 
         // 歌詞連動氛圍呼吸（副歌提亮 / 尾奏沉靜）
-        const isChorus = (t >= 84 && t < 120) || (t >= 176 && t < 214) || (t >= 233 && t < 273);
-        const isOutro = t >= 273;
+        const isChorus = (t >= 70 && t < 114) || (t >= 176 && t < 233) || (t >= 250 && t < 265);
+        const isOutro = t >= 265;
         document.body.classList.toggle('mood-chorus', isChorus);
         document.body.classList.toggle('mood-outro', isOutro);
 
@@ -1231,7 +1230,6 @@
       function updateMusicUI(playing) {
         waveBars.classList.toggle('is-playing', playing);
         musicIcon.textContent = playing ? '⏸' : '▶';
-        musicLabel.textContent = playing ? '暫停 致。熊寶' : '播放 致。熊寶';
       }
 
       bgm.addEventListener('timeupdate', () => updateLyricsAt(bgm.currentTime));
