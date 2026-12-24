@@ -1451,6 +1451,12 @@
       <button type="button" id="adminToggleBtn" class="no-print mt-3 text-[10px] text-[#D8C7BA]/75 underline">
         管理員入口
       </button>
+      <div class="admin-only-block no-print mt-2">
+        <button type="button" id="copyAllPhotoCfgBtn" class="px-3 py-1 rounded-full bg-[#C9A96E] text-[#2A1F1B] text-[10px] font-medium shadow">
+          📋 一鍵複製全部照片設定
+        </button>
+        <p id="copyAllPhotoCfgStatus" class="text-[10px] text-[#F6DFB0] mt-1"></p>
+      </div>
     </footer>
   </div>
 
@@ -1972,6 +1978,55 @@
           }
         }
       });
+
+      const copyAllPhotoCfgBtn = document.getElementById('copyAllPhotoCfgBtn');
+      const copyAllPhotoCfgStatus = document.getElementById('copyAllPhotoCfgStatus');
+      if (copyAllPhotoCfgBtn) {
+        copyAllPhotoCfgBtn.addEventListener('click', () => {
+          const result = {};
+          document.querySelectorAll('[data-polaroid]').forEach((widget) => {
+            const key = widget.getAttribute('data-default-src') || '';
+            if (!key) return;
+            try {
+              const raw = localStorage.getItem('aina_polaroid_cfg_' + key);
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                result[key] = {
+                  zoom: Math.round((parsed.zoom || 1) * 1000) / 1000,
+                  tx: Math.round((parsed.tx || 0) * 10) / 10,
+                  ty: Math.round((parsed.ty || 0) * 10) / 10,
+                  boxW: Math.round(parsed.boxW || 0),
+                  boxH: Math.round(parsed.boxH || 0)
+                };
+              }
+            } catch (_) {}
+          });
+          const text = JSON.stringify(result);
+          if (Object.keys(result).length === 0) {
+            if (copyAllPhotoCfgStatus) copyAllPhotoCfgStatus.textContent = '尚未偵測到已儲存的照片調整紀錄';
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              if (copyAllPhotoCfgStatus) copyAllPhotoCfgStatus.textContent = '✅ 已複製全部設定！請貼給我即可同步至所有裝置';
+            }).catch(() => {
+              if (copyAllPhotoCfgStatus) copyAllPhotoCfgStatus.textContent = text;
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              if (copyAllPhotoCfgStatus) copyAllPhotoCfgStatus.textContent = '✅ 已複製全部設定！請貼給我即可同步至所有裝置';
+            } catch (_) {
+              if (copyAllPhotoCfgStatus) copyAllPhotoCfgStatus.textContent = text;
+            }
+            ta.remove();
+          }
+        });
+      }
 
       const globalInput = document.getElementById('globalPhotoInput');
       let activeUploadCallback = null;
