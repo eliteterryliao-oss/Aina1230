@@ -364,21 +364,6 @@
     body.mood-chorus .fairy-bulb { filter: drop-shadow(0 0 7px rgba(255, 224, 150, 0.98)); }
     body.mood-outro .zine-container { filter: brightness(0.91) sepia(0.08); }
 
-    @keyframes driftDown {
-      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.78; }
-      85% { opacity: 0.65; }
-      100% { transform: translateY(105vh) translateX(28px) rotate(180deg); opacity: 0; }
-    }
-    .petal-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 5;
-    }
-    .petal { position: absolute; top: -20px; animation: driftDown linear infinite; }
-
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(2deg); }
@@ -422,7 +407,6 @@
       100% { background-position: -200% center; }
     }
 
-    /* 封面主視覺呼吸暖金光環 */
     .hero-halo {
       position: absolute;
       top: 50%;
@@ -440,17 +424,12 @@
       50% { transform: scale(1.14); opacity: 1; }
     }
 
-    /* 封面角飾星芒閃爍 */
     @keyframes starTwinkle {
       0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.4; }
       50% { transform: scale(1.22) rotate(18deg); opacity: 1; }
     }
-    .twinkle-star {
-      display: inline-block;
-      animation: starTwinkle 2.6s ease-in-out infinite;
-    }
+    .twinkle-star { display: inline-block; animation: starTwinkle 2.6s ease-in-out infinite; }
     .twinkle-star.delay-1 { animation-delay: 0.8s; }
-    .twinkle-star.delay-2 { animation-delay: 1.6s; }
 
     .reveal-on-scroll {
       opacity: 0;
@@ -472,11 +451,7 @@
       border: 1px solid rgba(201, 169, 110, 0.35);
       box-shadow: 0 12px 28px -12px rgba(45, 28, 30, 0.45);
     }
-    .farewell-banner svg {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
+    .farewell-banner svg { display: block; width: 100%; height: 100%; }
     @keyframes rainFall {
       0% { transform: translate(0, -18px); opacity: 0; }
       20% { opacity: 0.55; }
@@ -561,20 +536,11 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    @keyframes noteFloat {
-      0%, 100% { transform: translateY(0) rotate(-6deg); opacity: 0.6; }
-      50% { transform: translateY(-7px) rotate(6deg); opacity: 1; }
-    }
-    .floating-note {
-      animation: noteFloat 3.2s ease-in-out infinite;
-    }
     .quote-style-4 {
       background:
         linear-gradient(125deg, rgba(255, 255, 255, 0.88) 0%, rgba(230, 224, 234, 0.65) 52%, rgba(242, 215, 213, 0.55) 100%);
       border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 12px 26px -14px rgba(96, 78, 112, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 26px -14px rgba(96, 78, 112, 0.35);
       backdrop-filter: blur(8px);
     }
     .quote-style-4::after {
@@ -640,9 +606,7 @@
       position: relative;
     }
 
-    /* ============================================================
-       劃掉的草稿：極具殺傷力的真心話便條
-       ============================================================ */
+    /* 劃掉的草稿 */
     .crossed-draft-card {
       position: relative;
       background: linear-gradient(180deg, rgba(255, 251, 245, 0.94) 0%, rgba(248, 236, 232, 0.94) 100%);
@@ -663,9 +627,7 @@
       text-decoration-thickness: 1.6px;
     }
 
-    /* ============================================================
-       顯眼版每年循環生日倒數卡片
-       ============================================================ */
+    /* 顯眼版每年循環生日倒數卡片 */
     .countdown-card {
       background: linear-gradient(160deg, rgba(58, 30, 38, 0.92) 0%, rgba(34, 18, 25, 0.96) 100%);
       border: 1px solid rgba(246, 223, 176, 0.55);
@@ -700,9 +662,7 @@
       color: rgba(246, 223, 176, 0.78);
     }
 
-    /* ============================================================
-       已封存願望信箋（燙金邊框＋紅色 12.30 封蠟印章）
-       ============================================================ */
+    /* 已封存願望信箋 */
     .wish-sealed-letter {
       position: relative;
       background: linear-gradient(160deg, #FFFDF8 0%, #FAF0E2 100%);
@@ -733,25 +693,15 @@
       transform: rotate(8deg);
     }
 
-    /* ============================================================
-       拍立得 3D 翻面看背面悄悄話 + 雙層模糊底圖 + 3 階段真實顯影動畫 (4.0 秒)
-       ============================================================ */
-    .polaroid-flip-scene {
-      perspective: 1100px;
-      cursor: pointer;
-    }
+    /* 拍立得 3D 翻面 + 3 階段真實顯影動畫 (4.0 秒) */
+    .polaroid-flip-scene { perspective: 1100px; cursor: pointer; }
     .polaroid-flip-inner {
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .polaroid-flip-scene.is-flipped .polaroid-flip-inner {
-      transform: rotateY(180deg);
-    }
-    .polaroid-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
+    .polaroid-flip-scene.is-flipped .polaroid-flip-inner { transform: rotateY(180deg); }
+    .polaroid-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .polaroid-back {
       position: absolute;
       inset: 0;
@@ -788,7 +738,6 @@
     body.is-admin .polaroid-stage.is-dragging { cursor: grabbing; }
     .polaroid-stage.is-portrait { aspect-ratio: 4 / 5; }
 
-    /* 3 階段顯影覆蓋膜 */
     .polaroid-stage::after {
       content: "";
       position: absolute;
@@ -808,7 +757,6 @@
       100% { opacity: 0; }
     }
 
-    /* 主圖 3 階段顯影 */
     .polaroid-main-img {
       position: absolute; top: 0; left: 0; max-width: none; max-height: none;
       transform-origin: 0 0; pointer-events: none; user-select: none;
@@ -828,7 +776,6 @@
       100% { filter: brightness(1) contrast(1) saturate(1) blur(0px) sepia(0); opacity: 1; }
     }
 
-    /* 底層模糊色暈同步顯影 */
     .polaroid-blur-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; filter: blur(16px) saturate(0) brightness(0.15); opacity: 0; transform: scale(1.15);
@@ -860,9 +807,7 @@
       pointer-events: none;
       opacity: 0;
     }
-    .polaroid-stage.is-developed .polaroid-dev-badge {
-      animation: devBadgeFade 4s ease forwards;
-    }
+    .polaroid-stage.is-developed .polaroid-dev-badge { animation: devBadgeFade 4s ease forwards; }
     @keyframes devBadgeFade {
       0% { opacity: 0; }
       10% { opacity: 0.92; }
@@ -884,10 +829,7 @@
       cursor: pointer;
       transition: transform 0.25s ease, background 0.2s ease;
     }
-    .polaroid-replay-btn:hover {
-      background: #F2E6D6;
-      transform: rotate(-35deg);
-    }
+    .polaroid-replay-btn:hover { background: #F2E6D6; transform: rotate(-35deg); }
 
     /* 縮放滑桿 */
     input[type="range"].zine-slider {
@@ -907,7 +849,7 @@
     }
 
     /* ============================================================
-       動態歌詞視窗（方案 B）
+       動態歌詞視窗（只顯示當前那一句）
        ============================================================ */
     .lyrics-modal {
       position: fixed;
@@ -967,57 +909,50 @@
       filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
     }
     .lyrics-vinyl.is-playing { animation-play-state: running; }
+
+    .wave-bars { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px; }
+    .wave-bars span { width: 2.5px; height: 4px; border-radius: 999px; background: #C9A96E; transition: height 0.2s ease; }
+    .wave-bars.is-playing span { animation: waveBounce 0.9s ease-in-out infinite; }
+    .wave-bars.is-playing span:nth-child(2) { animation-delay: 0.18s; }
+    .wave-bars.is-playing span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes waveBounce { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+
     .lyrics-body {
       position: relative;
       flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
       overflow-y: auto;
-      padding: 52px 22px 76px 22px;
-      scroll-behavior: smooth;
-      text-align: left;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+      padding: 40px 24px;
+      text-align: center;
     }
-    .lyrics-body::-webkit-scrollbar { width: 4px; }
-    .lyrics-body::-webkit-scrollbar-thumb { background: rgba(246, 223, 176, 0.25); border-radius: 999px; }
-
     .lyric-line {
       position: relative;
-      display: block;
-      margin: 4px 0;
-      padding: 9px 16px 9px 18px;
+      display: none;
+      margin: 0;
+      padding: 14px 20px;
       font-family: 'Klee One', 'Noto Serif TC', serif;
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.85;
-      letter-spacing: 0.04em;
-      color: rgba(250, 240, 228, 0.72);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, background 0.35s ease;
-    }
-    .lyric-line::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 50%;
-      width: 3px;
-      height: 0%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #FFF4DC 0%, #C9A96E 60%, #F2D7D5 100%);
-      box-shadow: 0 0 12px rgba(246, 223, 176, 0.9);
-      transform: translateY(-50%);
-      transition: height 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .lyric-line.is-past { color: rgba(250, 240, 228, 0.56); }
-    .lyric-line.is-active {
-      font-size: 16.5px;
+      font-size: 18px;
       font-weight: 600;
+      line-height: 1.85;
+      letter-spacing: 0.06em;
       color: #FFF9EE;
-      transform: translateX(6px);
-      background: linear-gradient(90deg, rgba(246, 223, 176, 0.16) 0%, rgba(246, 223, 176, 0.05) 70%, transparent 100%);
-      text-shadow: 0 0 14px rgba(246, 214, 152, 0.45);
+      border-radius: 12px;
+      cursor: pointer;
     }
-    .lyric-line.is-active::before { height: 68%; }
+    .lyric-line.is-active {
+      display: inline-block;
+      color: #FFF9EE;
+      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.14) 50%, transparent 100%);
+      text-shadow: 0 0 16px rgba(246, 214, 152, 0.55);
+      animation: singleLyricFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes singleLyricFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .lyric-line.is-active::after {
       content: "✦";
       margin-left: 8px;
@@ -1028,16 +963,9 @@
     }
     body.mood-chorus .lyric-line.is-active {
       color: #FFF4DC;
-      background: linear-gradient(90deg, rgba(246, 223, 176, 0.24) 0%, rgba(242, 215, 213, 0.1) 70%, transparent 100%);
-      text-shadow: 0 0 18px rgba(246, 214, 152, 0.65);
+      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.22) 50%, transparent 100%);
+      text-shadow: 0 0 18px rgba(246, 214, 152, 0.72);
     }
-
-    .wave-bars { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px; }
-    .wave-bars span { width: 2.5px; height: 4px; border-radius: 999px; background: #C9A96E; transition: height 0.2s ease; }
-    .wave-bars.is-playing span { animation: waveBounce 0.9s ease-in-out infinite; }
-    .wave-bars.is-playing span:nth-child(2) { animation-delay: 0.18s; }
-    .wave-bars.is-playing span:nth-child(3) { animation-delay: 0.36s; }
-    @keyframes waveBounce { 0%, 100% { height: 4px; } 50% { height: 14px; } }
 
     /* 頁尾發光吹蠟燭互動卡片 */
     .cake-interactive-card {
@@ -1085,9 +1013,7 @@
       100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-20px) scaleX(1.3); }
     }
 
-    /* ============================================================
-       隱藏信內的「還有一句一直沒說完的話…」與辰宇落雁體手寫逐字舊信紙
-       ============================================================ */
+    /* 隱藏信內的辰宇落雁體手寫逐字舊信紙 */
     .secret-letter-card {
       max-height: 0;
       opacity: 0;
@@ -1111,11 +1037,7 @@
       cursor: pointer;
       transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
     }
-    .truth-toggle-btn:hover {
-      background: #F4E6D3;
-      border-color: #C9A96E;
-      transform: translateY(-1px);
-    }
+    .truth-toggle-btn:hover { background: #F4E6D3; border-color: #C9A96E; transform: translateY(-1px); }
 
     .truth-letter-box {
       max-height: 0;
@@ -1123,11 +1045,7 @@
       overflow: hidden;
       transition: max-height 1.1s ease, opacity 0.8s ease, margin-top 0.5s ease;
     }
-    .truth-letter-box.is-open {
-      max-height: 1100px;
-      opacity: 1;
-      margin-top: 16px;
-    }
+    .truth-letter-box.is-open { max-height: 1100px; opacity: 1; margin-top: 16px; }
     .truth-paper {
       position: relative;
       background:
@@ -1161,13 +1079,8 @@
       margin-left: 2px;
       animation: inkBlink 0.9s step-end infinite;
     }
-    .ink-cursor.is-done {
-      display: none;
-    }
-    @keyframes inkBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
+    .ink-cursor.is-done { display: none; }
+    @keyframes inkBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
     /* ============================================================
        首頁黑膠唱片轉動區 × 唱針互動 × 即時單句動態歌詞
@@ -1208,11 +1121,7 @@
       letter-spacing: 0.2em;
       color: rgba(246, 223, 176, 0.78);
     }
-    .turntable-led-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .turntable-led-wrap { display: inline-flex; align-items: center; gap: 6px; }
     .turntable-led {
       width: 7px;
       height: 7px;
@@ -1245,9 +1154,7 @@
       pointer-events: none;
       transition: opacity 0.6s ease;
     }
-    .hero-vinyl-stage.is-playing .turntable-ambient {
-      opacity: 0.95;
-    }
+    .hero-vinyl-stage.is-playing .turntable-ambient { opacity: 0.95; }
     .turntable-platter {
       position: relative;
       width: 204px;
@@ -1311,9 +1218,7 @@
       z-index: 3;
     }
     .hero-vinyl-stage.is-playing .hero-vinyl-disc,
-    .hero-vinyl-section.is-playing .hero-vinyl-disc {
-      animation-play-state: running;
-    }
+    .hero-vinyl-section.is-playing .hero-vinyl-disc { animation-play-state: running; }
     .hero-vinyl-photo-wrap {
       position: relative;
       width: 102px;
@@ -1358,9 +1263,7 @@
       z-index: 8;
       filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
     }
-    .hero-vinyl-stage.is-playing .hero-tonearm {
-      transform: rotate(2deg);
-    }
+    .hero-vinyl-stage.is-playing .hero-tonearm { transform: rotate(2deg); }
     .hero-vinyl-meta {
       margin-top: 10px;
       display: flex;
@@ -1401,66 +1304,13 @@
       text-align: center;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    .hero-lyric-single.is-switching {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    .lyrics-body {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 220px;
-      overflow-y: auto;
-      padding: 40px 24px;
-      text-align: center;
-    }
-    .lyrics-body::-webkit-scrollbar { width: 4px; }
-    .lyrics-body::-webkit-scrollbar-thumb { background: rgba(246, 223, 176, 0.25); border-radius: 999px; }
+    .hero-lyric-single.is-switching { opacity: 0; transform: translateY(6px); }
 
-    .lyric-line {
+    .ticket-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(201, 169, 110, 0.55);
+      box-shadow: 0 12px 28px -12px rgba(61, 50, 46, 0.2);
       position: relative;
-      display: none;
-      margin: 0;
-      padding: 14px 20px;
-      font-family: 'Klee One', 'Noto Serif TC', serif;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.85;
-      letter-spacing: 0.06em;
-      color: #FFF9EE;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: opacity 0.4s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .lyric-line::before {
-      display: none;
-    }
-    .lyric-line.is-past { display: none; }
-    .lyric-line.is-active {
-      display: inline-block;
-      color: #FFF9EE;
-      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.14) 50%, transparent 100%);
-      text-shadow: 0 0 16px rgba(246, 214, 152, 0.55);
-      animation: singleLyricFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes singleLyricFadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .lyric-line.is-active::after {
-      content: "✦";
-      margin-left: 8px;
-      font-size: 11px;
-      color: #F6DFB0;
-      display: inline-block;
-      animation: starTwinkle 2s ease-in-out infinite;
-    }
-    body.mood-chorus .lyric-line.is-active {
-      color: #FFF4DC;
-      background: linear-gradient(90deg, transparent 0%, rgba(246, 223, 176, 0.22) 50%, transparent 100%);
-      text-shadow: 0 0 18px rgba(246, 214, 152, 0.72);
     }
     .ticket-card::before {
       content: "";
@@ -1498,14 +1348,7 @@
       transition: height 0.35s ease, opacity 0.35s ease;
     }
     .capsule-anim-stage.is-active { height: 76px; opacity: 1; }
-    .cap-shell-wrap {
-      position: relative;
-      width: 84px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .cap-shell-wrap { position: relative; width: 84px; height: 36px; display: flex; align-items: center; justify-content: center; }
     .cap-half {
       position: absolute;
       top: 0;
@@ -1514,16 +1357,8 @@
       border: 1.5px solid rgba(255, 244, 220, 0.65);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
     }
-    .cap-half-left {
-      left: 0;
-      border-radius: 999px 0 0 999px;
-      background: linear-gradient(180deg, #D99597, #A85E61);
-    }
-    .cap-half-right {
-      right: 0;
-      border-radius: 0 999px 999px 0;
-      background: linear-gradient(180deg, #FAE8C2, #D5B272);
-    }
+    .cap-half-left { left: 0; border-radius: 999px 0 0 999px; background: linear-gradient(180deg, #D99597, #A85E61); }
+    .cap-half-right { right: 0; border-radius: 0 999px 999px 0; background: linear-gradient(180deg, #FAE8C2, #D5B272); }
     .cap-inner-glow {
       width: 34px;
       height: 34px;
@@ -1568,11 +1403,7 @@
       border: 1px solid rgba(246, 223, 176, 0.32);
       cursor: pointer;
     }
-    .capsule-history-chip.is-current {
-      background: #F6DFB0;
-      color: #3D2426;
-      font-weight: 600;
-    }
+    .capsule-history-chip.is-current { background: #F6DFB0; color: #3D2426; font-weight: 600; }
 
     /* 管理員限定區塊 */
     .admin-only, .admin-only-block { display: none !important; }
@@ -1602,9 +1433,7 @@
       cursor: pointer;
       transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.3s ease;
     }
-    .floating-lyric-bar:hover {
-      border-color: rgba(246, 223, 176, 0.82);
-    }
+    .floating-lyric-bar:hover { border-color: rgba(246, 223, 176, 0.82); }
     body.envelope-locked .floating-lyric-bar,
     body.lyrics-modal-open .floating-lyric-bar {
       opacity: 0;
@@ -1630,10 +1459,7 @@
       max-width: min(76vw, 390px);
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    .floating-lyric-text.is-switching {
-      opacity: 0;
-      transform: translateY(5px);
-    }
+    .floating-lyric-text.is-switching { opacity: 0; transform: translateY(5px); }
     body.mood-chorus .floating-lyric-bar {
       border-color: rgba(246, 223, 176, 0.78);
       box-shadow: 0 10px 30px rgba(18, 8, 12, 0.48), 0 0 24px rgba(246, 214, 152, 0.32);
@@ -1647,7 +1473,7 @@
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html, body { background: #FAF5EE !important; }
       .zine-container { max-width: 100% !important; width: 100% !important; box-shadow: none !important; border: none !important; }
-      .no-print, .petal-layer, #fxCanvas, .envelope-overlay, .scroll-progress-bar { display: none !important; }
+      .no-print, #fxCanvas, .envelope-overlay, .scroll-progress-bar { display: none !important; }
       .polaroid-frame, .chapter-block, .note-card, .ticket-card { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
@@ -1662,6 +1488,7 @@
 
   <!-- 全域隱藏圖片上傳器與背景音樂 -->
   <input type="file" id="globalPhotoInput" accept="image/*" class="hidden" />
+  <input type="file" id="syncMp3Input" accept="audio/*" class="hidden" />
   <audio id="bgmAudio" src="bgm.mp3" preload="auto" loop></audio>
 
   <!-- 開場儀式：深酒紅絲絨暮色 × 電影序章三句引言 × 燙金緞帶火漆信封 -->
@@ -1804,7 +1631,6 @@
 
           <div class="turntable-platter">
             <div class="hero-vinyl-disc" id="heroVinylDisc">
-              <!-- 繞圓弧形字環 -->
               <svg class="hero-vinyl-ring-svg" viewBox="0 0 192 192" aria-hidden="true">
                 <defs>
                   <path id="vinylTextRing" d="M 96,96 m -62,0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0" />
@@ -1828,12 +1654,9 @@
             </div>
           </div>
 
-          <!-- 精密 S 型金屬唱臂 SVG -->
           <svg class="hero-tonearm" viewBox="0 0 78 146" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- 底座外環 -->
             <circle cx="54" cy="28" r="16" fill="#2A201D" stroke="#C9A96E" stroke-width="1.4"/>
             <circle cx="54" cy="28" r="11" fill="#3D2F28" stroke="#F6DFB0" stroke-width="0.9"/>
-            <!-- 配重塊 -->
             <rect x="46" y="4" width="16" height="12" rx="2.5" fill="url(#armBrass)" stroke="#231815" stroke-width="1"/>
             <defs>
               <linearGradient id="armBrass" x1="0" y1="0" x2="1" y2="0">
@@ -1842,12 +1665,9 @@
                 <stop offset="100%" stop-color="#7E5E36"/>
               </linearGradient>
             </defs>
-            <!-- 轉軸中心 -->
             <circle cx="54" cy="28" r="5" fill="#C9A96E" stroke="#1F1614" stroke-width="1"/>
-            <!-- S 型唱臂管 -->
             <path d="M54 28 C54 56, 48 68, 40 84 C34 96, 28 106, 24 118" stroke="#241916" stroke-width="6.5" stroke-linecap="round"/>
             <path d="M54 28 C54 56, 48 68, 40 84 C34 96, 28 106, 24 118" stroke="url(#armBrass)" stroke-width="3.6" stroke-linecap="round"/>
-            <!-- 唱頭殼 Headshell -->
             <g transform="translate(22,120) rotate(-26)">
               <rect x="-8" y="-6" width="16" height="22" rx="2.5" fill="#2B211E" stroke="#C9A96E" stroke-width="1.1"/>
               <line x1="6" y1="10" x2="12" y2="12" stroke="#F6DFB0" stroke-width="1.4" stroke-linecap="round"/>
@@ -2491,51 +2311,143 @@
       ];
 
       const lyricsData = [
-        { t: 0, text: "【前奏】" },
-        { t: 18, text: "空氣裡還留著 你喜歡的香氣" },
-        { t: 25, text: "像一個不願醒來的 溫柔夢境" },
-        { t: 32, text: "我數著日子 看時鐘慢慢走" },
-        { t: 39, text: "想把此刻的你 悄悄留在我心底" },
-        { t: 46, text: "你總是笑著 說一切都沒關係" },
-        { t: 53, text: "把所有的溫柔 都留給了世界" },
-        { t: 60, text: "只有我知道 在沒人看見的夜裡" },
-        { t: 67, text: "你有多渴望 一個安靜的擁抱" },
-        { t: 74, text: "熊寶啊 生日快樂" },
-        { t: 81, text: "雖然時間總是不肯為誰停留" },
-        { t: 88, text: "我還是想在今晚 為你點亮一道微光" },
-        { t: 95, text: "照亮你接下來 每一段未知的遠方" },
-        { t: 102, text: "熊寶啊 生日快樂" },
-        { t: 109, text: "別忘了你其實 比想像中還勇敢" },
-        { t: 116, text: "就算有一天 我們走向各自的日常" },
-        { t: 123, text: "這份想你平安的心意 永遠都不會變" },
-        { t: 132, text: "【間奏】" },
-        { t: 148, text: "曾以為我們 還有很多個明天" },
-        { t: 155, text: "可以一起去吹海風 看日出" },
-        { t: 162, text: "後來才明白 有些最美的風景" },
-        { t: 169, text: "只適合在記憶裡 慢慢回味" },
-        { t: 176, text: "我學會把不捨 摺進這一首歌裡" },
-        { t: 183, text: "不打擾你的前進 也不忘記你的好" },
-        { t: 190, text: "如果哪一天 你走累了、想歇一會" },
-        { t: 197, text: "請記得 回頭看看 我一直都在" },
-        { t: 204, text: "熊寶啊 生日快樂" },
-        { t: 211, text: "雖然時間總是不肯為誰停留" },
-        { t: 218, text: "我還是想在今晚 為你點亮一道微光" },
-        { t: 225, text: "照亮你接下來 每一段未知的遠方" },
-        { t: 232, text: "熊寶啊 生日快樂" },
-        { t: 239, text: "別忘了你其實 比想像中還勇敢" },
-        { t: 246, text: "就算有一天 我們走向各自的日常" },
-        { t: 253, text: "這份想你平安的心意 永遠都不會變" },
-        { t: 262, text: "願你被這個世界 溫柔地對待" },
-        { t: 269, text: "願你的眼淚 都有人懂得擦乾" },
-        { t: 276, text: "願你不用再硬撐 也不用再孤單" },
-        { t: 283, text: "這是我送給你的 最深最深的祝福" },
-        { t: 290, text: "燭火熄滅 願希望在心底發芽" },
-        { t: 296, text: "生日快樂 熊寶" },
-        { t: 301, text: "永遠祝福你" },
-        { t: 305, text: "【尾奏】" }
+        { t: 15.5, text: "燈光閃耀，眼眶閃過淚的倒影" },
+        { t: 25.1, text: "你的名字，依舊在我心底溫熱安靜" },
+        { t: 36.6, text: "今年燭火，搖曳燃燒著漫長" },
+        { t: 43.6, text: "每個願望，悄悄繞進你臉龐" },
+        { t: 50.9, text: "陪伴時光，像細雨後的晴朗" },
+        { t: 55.6, text: "心底的話，卻始終沒能講" },
+        { t: 59.2, text: "舊日光芒，陪我們遊走四方" },
+        { t: 63.3, text: "終究還是，奔向各自的遠方" },
+        { t: 70.2, text: "你眼裡，那抹淡淡的哀傷" },
+        { t: 76.2, text: "舉杯祝福，淚意無法抵擋" },
+        { t: 84.2, text: "生日快樂，這一句輕聲給熊寶" },
+        { t: 91, text: "往後餘生，都變成心底的記號" },
+        { t: 98.6, text: "失眠夜裡，為你點亮一道微光" },
+        { t: 103.6, text: "我的祝福，陪著你闖向遠方" },
+        { t: 107.6, text: "就算轉身，也緊記你所有模樣" },
+        { t: 113.8, text: "生日快樂，是我最後給你的歌唱" },
+        { t: 134, text: "風把心願，捲向不同的天空" },
+        { t: 138, text: "我們明白，再回頭已沒可能" },
+        { t: 141.6, text: "你會擁有，新陽光遼闊希望" },
+        { t: 144.8, text: "而我遠遠，守護你平安無恙" },
+        { t: 149, text: "相片泛黃，那笑臉逐漸淡去" },
+        { t: 154.8, text: "揮別那刻，淚光讓昨日迷離" },
+        { t: 162.1, text: "曾緊握的手，明天終究分開" },
+        { t: 166.7, text: "但守護你，是我不變的期待" },
+        { t: 176.3, text: "生日快樂，這一句輕聲給熊寶" },
+        { t: 183.3, text: "往後餘生，都變成心底的記號" },
+        { t: 191.4, text: "失眠夜裡，為你點亮一道微光" },
+        { t: 195.8, text: "我的祝福，陪著你闖向遠方" },
+        { t: 199.9, text: "就算轉身，也緊記你所有模樣" },
+        { t: 206.3, text: "生日快樂，是我最後給你的歌唱" },
+        { t: 214.7, text: "如果孤單夜裡，抬頭望著星空" },
+        { t: 218.2, text: "請相信我，默默守護你夢中" },
+        { t: 221.7, text: "願你有天，遇見真正懂你的人" },
+        { t: 225.8, text: "幸福如煙火，為你閃耀光芒" },
+        { t: 233.3, text: "生日快樂，這一句輕聲給熊寶" },
+        { t: 242.9, text: "往後餘生，都變成心底的記號" },
+        { t: 250.7, text: "失眠夜裡，為你點亮一道微光" },
+        { t: 255.2, text: "我的祝福，陪著你闖向遠方" },
+        { t: 259.2, text: "就算轉身，也緊記你所有模樣" },
+        { t: 265.3, text: "生日快樂，是我最後給你的歌唱" },
+        { t: 273.8, text: "燭火熄滅，願希望在心底發芽" },
+        { t: 282.1, text: "再見了熊寶，往後沒我，也要好好的啊" }
       ];
 
-      /* 1. 開場儀式 */
+      const lonelyNightNotes = [
+        "「記得嗎？妳其實比自己以為的還勇敢很多，再撐一下就會天亮了。」",
+        "「今天有沒有好好吃飯、好好睡覺？就算忙得忘了自己，也別忘了先抱抱自己。」",
+        "「如果此刻覺得有點安靜、有點孤單，那就把手機放下來，深呼吸，想像我還在那裡聽妳說廢話。」",
+        "「有些路只能自己走一段，但沒關係，妳不用每一步都走得很漂亮，平安就好。」",
+        "「就算現在隔著各自的忙碌，那份想妳平安、想妳被溫柔對待的心意，一直都沒變。」",
+        "「難過的時候不用硬擠笑容，也不必急著想通。哭一下、發個呆，都是可以的。」",
+        "「如果今天的世界太吵、對妳太兇了，記得這個網頁還幫妳留著一盞小小的暖燈。」",
+        "「我偶爾也會在吹晚風的時候想起妳，然後在心裡安靜地說一句：希望熊寶今天過得不錯。」",
+        "「時間會帶走很多東西，但帶不走妳曾經那麼真誠笑過的樣子，也帶不走我記得妳的好。」",
+        "「晚安，熊寶。明天醒來如果還是覺得累，也沒關係，至少今晚先好好睡一覺吧。」",
+        "「不用怕會打擾我，也不用硬撐著裝沒事——只要妳需要的時候，我一直都在。」"
+      ];
+
+      /* ============================================================
+         0. 頂部閱讀進度條
+         ============================================================ */
+      const scrollProgressBar = document.getElementById('scrollProgressBar');
+      window.addEventListener('scroll', () => {
+        if (!scrollProgressBar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        scrollProgressBar.style.width = pct.toFixed(1) + '%';
+      }, { passive: true });
+
+      /* ============================================================
+         0-2. 全螢幕浪漫煙火 & 花瓣粒子引擎
+         ============================================================ */
+      const fxCanvas = document.getElementById('fxCanvas');
+      const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+      const fxParticles = [];
+      function resizeFx() {
+        if (!fxCanvas) return;
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeFx);
+      resizeFx();
+
+      function spawnBurst(x, y, count = 42, palette = ['#F6DFB0', '#F2D7D5', '#C9A96E', '#FFF4DC', '#E8A5A2']) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.4 + Math.random() * 4.4;
+          fxParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            size: 1.8 + Math.random() * 2.8,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.016,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+      window.launchFireworksShow = function (rounds = 3) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        for (let r = 0; r < rounds; r++) {
+          setTimeout(() => {
+            spawnBurst(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.36), 44);
+          }, r * 420);
+        }
+      };
+
+      function tickFx() {
+        if (fxCtx && fxCanvas) {
+          fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+          for (let i = fxParticles.length - 1; i >= 0; i--) {
+            const p = fxParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.045;
+            p.vx *= 0.985;
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) {
+              fxParticles.splice(i, 1);
+              continue;
+            }
+            fxCtx.globalAlpha = Math.max(0, p.alpha);
+            fxCtx.fillStyle = p.color;
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+          fxCtx.globalAlpha = 1;
+        }
+        requestAnimationFrame(tickFx);
+      }
+      requestAnimationFrame(tickFx);
+
+      /* ============================================================
+         1. 開場儀式與音樂播放連動
+         ============================================================ */
       const envelopeOverlay = document.getElementById('envelopeOverlay');
       const luxuryEnvelope = document.getElementById('luxuryEnvelope');
       const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
@@ -2546,6 +2458,7 @@
       const bgmAudio = document.getElementById('bgmAudio');
       const musicIcon = document.getElementById('musicIcon');
       const musicLabel = document.getElementById('musicLabel');
+      const toggleMusicBtn = document.getElementById('toggleMusicBtn');
       const waveBars = document.getElementById('waveBars');
       const lyricsVinyl = document.getElementById('lyricsVinyl');
       const heroVinylStage = document.getElementById('heroVinylStage');
@@ -2556,6 +2469,7 @@
       const heroVinylStatus = document.getElementById('heroVinylStatus');
       const floatingLyricBar = document.getElementById('floatingLyricBar');
       const floatingSingleLyric = document.getElementById('floatingSingleLyric');
+      const lyricsModal = document.getElementById('lyricsModal');
 
       setTimeout(() => { if (storyLine1) storyLine1.classList.add('is-shown'); }, 400);
       setTimeout(() => { if (storyLine2) storyLine2.classList.add('is-shown'); }, 1500);
@@ -2573,32 +2487,44 @@
         if (heroVinylStatus) heroVinylStatus.textContent = playing ? '正在播放 · 致。熊寶' : '輕觸唱片 · 致。熊寶';
       }
 
-      if (heroVinylStage && bgmAudio) {
-        heroVinylStage.addEventListener('click', () => {
-          if (bgmAudio.paused) bgmAudio.play().catch(() => {});
-          else bgmAudio.pause();
-        });
+      if (bgmAudio) {
+        bgmAudio.addEventListener('play', () => updatePlayUi(true));
+        bgmAudio.addEventListener('pause', () => updatePlayUi(false));
       }
-      if (heroLyricWrap) {
-        heroLyricWrap.addEventListener('click', () => {
-          const lm = document.getElementById('lyricsModal');
-          if (lm) {
-            lm.classList.add('is-open');
-            document.body.classList.add('lyrics-modal-open');
-          }
-        });
+
+      function toggleBgm() {
+        if (!bgmAudio) return;
+        if (bgmAudio.paused) {
+          bgmAudio.play().catch(() => {});
+        } else {
+          bgmAudio.pause();
+        }
       }
-      if (floatingLyricBar) {
-        floatingLyricBar.addEventListener('click', () => {
-          const lm = document.getElementById('lyricsModal');
-          if (lm) {
-            lm.classList.add('is-open');
-            document.body.classList.add('lyrics-modal-open');
-          }
+      if (heroVinylStage) heroVinylStage.addEventListener('click', toggleBgm);
+      if (toggleMusicBtn) toggleMusicBtn.addEventListener('click', toggleBgm);
+
+      function openLyricsModal() {
+        if (!lyricsModal) return;
+        lyricsModal.classList.add('is-open');
+        document.body.classList.add('lyrics-modal-open');
+      }
+      function closeLyricsModal() {
+        if (!lyricsModal) return;
+        lyricsModal.classList.remove('is-open');
+        document.body.classList.remove('lyrics-modal-open');
+      }
+      if (heroLyricWrap) heroLyricWrap.addEventListener('click', openLyricsModal);
+      if (floatingLyricBar) floatingLyricBar.addEventListener('click', openLyricsModal);
+      const openLyricsBtn = document.getElementById('openLyricsBtn');
+      const closeLyricsBtn = document.getElementById('closeLyricsBtn');
+      if (openLyricsBtn) openLyricsBtn.addEventListener('click', openLyricsModal);
+      if (closeLyricsBtn) closeLyricsBtn.addEventListener('click', closeLyricsModal);
+      if (lyricsModal) {
+        lyricsModal.addEventListener('click', (e) => {
+          if (e.target === lyricsModal) closeLyricsModal();
         });
       }
 
-      /* 1-2. 點擊火漆蠟封拆封信封 → 展開信紙 → 暖金轉場 → 自動播放音樂與煙火 */
       let envelopeOpened = false;
       function openEnvelope(e) {
         if (e) e.stopPropagation();
@@ -2620,7 +2546,9 @@
       if (openEnvelopeBtn) openEnvelopeBtn.addEventListener('click', openEnvelope);
       if (luxuryEnvelope) luxuryEnvelope.addEventListener('click', openEnvelope);
 
-      /* 2. 渲染六個章節與拍立得、捲動淡入及顯影偵測 */
+      /* ============================================================
+         2. 渲染六個章節與拍立得、捲動淡入及 3 階段顯影偵測
+         ============================================================ */
       const chaptersMount = document.getElementById('chaptersMount');
       if (chaptersMount) {
         chaptersMount.innerHTML = chaptersData.map((ch) => `
@@ -2721,8 +2649,6 @@
         });
       }
 
-      const allPolaroidStates = {};
-      const allControllers = [];
       const CFG_STORAGE_KEY = 'aina_polaroid_cfgs_v1';
       let savedCfgs = {};
       try { savedCfgs = JSON.parse(localStorage.getItem(CFG_STORAGE_KEY) || '{}'); } catch (_) {}
@@ -2760,7 +2686,6 @@
           coverScale: 1, containScale: 1, zoom: 1, tx: 0, ty: 0,
           dragging: false, pointerId: null, startX: 0, startY: 0, origTx: 0, origTy: 0
         };
-        allPolaroidStates[key] = state;
 
         function measure() {
           const rect = stage.getBoundingClientRect();
@@ -2891,147 +2816,223 @@
           state.origTx = state.tx;
           state.origTy = state.ty;
           stage.classList.add('is-dragging');
-          if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
-          e.preventDefault();
+          stage.setPointerCapture(e.pointerId);
         });
         stage.addEventListener('pointermove', (e) => {
           if (!state.dragging || e.pointerId !== state.pointerId) return;
           state.tx = state.origTx + (e.clientX - state.startX);
           state.ty = state.origTy + (e.clientY - state.startY);
           render();
-          e.preventDefault();
         });
-        const stopDrag = () => {
-          if (!state.dragging) return;
+        const endDrag = (e) => {
+          if (!state.dragging || (e.pointerId != null && e.pointerId !== state.pointerId)) return;
           state.dragging = false;
           stage.classList.remove('is-dragging');
-          state.pointerId = null;
           persistCfg();
         };
-        stage.addEventListener('pointerup', stopDrag);
-        stage.addEventListener('pointercancel', stopDrag);
-
-        allControllers.push({ measure, render });
+        stage.addEventListener('pointerup', endDrag);
+        stage.addEventListener('pointercancel', endDrag);
       });
 
-      window.addEventListener('resize', () => allControllers.forEach((c) => { c.measure(); c.render(); }));
-
-      /* 3. 動態歌詞視窗 */
-      const toggleMusicBtn = document.getElementById('toggleMusicBtn');
-      const openLyricsBtn = document.getElementById('openLyricsBtn');
-      const closeLyricsBtn = document.getElementById('closeLyricsBtn');
-      const lyricsModal = document.getElementById('lyricsModal');
+      /* ============================================================
+         3. 動態歌詞渲染、同步、單句顯示、預覽滾動與管理員對軸工具
+         ============================================================ */
       const lyricsBody = document.getElementById('lyricsBody');
       const lyricProgress = document.getElementById('lyricProgress');
       const lyricTimeLabel = document.getElementById('lyricTimeLabel');
       const previewLyricsBtn = document.getElementById('previewLyricsBtn');
+      const toggleSyncToolBtn = document.getElementById('toggleSyncToolBtn');
+      const syncToolbar = document.getElementById('syncToolbar');
+      const loadSyncMp3Btn = document.getElementById('loadSyncMp3Btn');
+      const syncMp3Input = document.getElementById('syncMp3Input');
+      const markLineBtn = document.getElementById('markLineBtn');
+      const copySyncBtn = document.getElementById('copySyncBtn');
+      const syncStatus = document.getElementById('syncStatus');
 
-      function fmtSec(s) {
-        const m = Math.floor(s / 60);
-        const sec = Math.floor(s % 60);
-        return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-      }
+      let lastLyricIdx = -999;
+      let previewTimer = null;
+      let syncCursor = 0;
+
       if (lyricsBody) {
-        lyricsBody.innerHTML = lyricsData.map((l, i) => `
-          <span class="lyric-line" data-idx="${i}" data-t="${l.t}">${l.text}</span>
+        lyricsBody.innerHTML = lyricsData.map((line, i) => `
+          <span class="lyric-line" data-idx="${i}">${line.text}</span>
         `).join('');
       }
-      let currentLyricIdx = -1;
+      const lyricEls = Array.from(document.querySelectorAll('.lyric-line'));
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function setSingleText(el, text) {
+        if (!el || el.textContent === text) return;
+        el.classList.add('is-switching');
+        setTimeout(() => {
+          el.textContent = text;
+          el.classList.remove('is-switching');
+        }, 160);
+      }
+
       function syncLyricsToTime(sec) {
-        if (lyricProgress && !lyricProgress.matches(':active')) lyricProgress.value = sec;
-        const dur = (bgmAudio && isFinite(bgmAudio.duration) && bgmAudio.duration > 0) ? bgmAudio.duration : 306;
-        if (lyricTimeLabel) lyricTimeLabel.textContent = `${fmtSec(sec)} / ${fmtSec(dur)}`;
-        let idx = 0;
+        const dur = (bgmAudio && bgmAudio.duration && !isNaN(bgmAudio.duration)) ? bgmAudio.duration : 306;
+        if (lyricProgress) {
+          lyricProgress.max = dur.toFixed(1);
+          lyricProgress.value = Math.min(dur, Math.max(0, sec)).toFixed(1);
+        }
+        if (lyricTimeLabel) {
+          lyricTimeLabel.textContent = `${formatTime(sec)} / ${formatTime(dur)}`;
+        }
+
+        let idx = -1;
         for (let i = 0; i < lyricsData.length; i++) {
           if (sec >= lyricsData[i].t) idx = i;
+          else break;
         }
-        const inChorus = (sec >= 74 && sec <= 128) || (sec >= 204 && sec <= 260);
-        document.body.classList.toggle('mood-chorus', inChorus);
-        document.body.classList.toggle('mood-outro', sec >= 286);
-        if (idx !== currentLyricIdx) {
-          currentLyricIdx = idx;
-          const lines = lyricsBody ? lyricsBody.querySelectorAll('.lyric-line') : [];
-          lines.forEach((el, i) => {
+
+        const isChorus =
+          (sec >= 84.2 && sec < 126) ||
+          (sec >= 176.3 && sec < 214) ||
+          (sec >= 233.3 && sec < 273);
+        const isOutro = sec >= 273.8;
+        document.body.classList.toggle('mood-chorus', isChorus);
+        document.body.classList.toggle('mood-outro', isOutro);
+
+        if (idx !== lastLyricIdx) {
+          lastLyricIdx = idx;
+          lyricEls.forEach((el, i) => {
             el.classList.toggle('is-active', i === idx);
-            el.classList.toggle('is-past', i < idx);
           });
-          if (heroSingleLyric && lyricsData[idx]) {
-            const nextTxt = lyricsData[idx].text;
-            heroSingleLyric.classList.add('is-switching');
-            setTimeout(() => {
-              heroSingleLyric.textContent = nextTxt;
-              heroSingleLyric.classList.remove('is-switching');
-            }, 180);
-          }
-          if (floatingSingleLyric && lyricsData[idx]) {
-            const nextTxt = lyricsData[idx].text;
-            floatingSingleLyric.classList.add('is-switching');
-            setTimeout(() => {
-              floatingSingleLyric.textContent = nextTxt;
-              floatingSingleLyric.classList.remove('is-switching');
-            }, 180);
+          const activeText = idx >= 0 ? lyricsData[idx].text : '「致。熊寶 · 前奏」';
+          setSingleText(heroSingleLyric, activeText);
+          setSingleText(floatingSingleLyric, idx >= 0 ? lyricsData[idx].text : '【前奏】');
+          if (isChorus && idx === 10 && window.launchFireworksShow) {
+            window.launchFireworksShow(2);
           }
         }
       }
-      syncLyricsToTime(0);
+
       if (bgmAudio) {
-        bgmAudio.addEventListener('timeupdate', () => syncLyricsToTime(bgmAudio.currentTime));
-        bgmAudio.addEventListener('play', () => updatePlayUi(true));
-        bgmAudio.addEventListener('pause', () => updatePlayUi(false));
-      }
-      if (toggleMusicBtn && bgmAudio) {
-        toggleMusicBtn.addEventListener('click', () => {
-          if (bgmAudio.paused) bgmAudio.play().catch(() => {});
-          else bgmAudio.pause();
+        bgmAudio.addEventListener('timeupdate', () => {
+          if (!previewTimer) syncLyricsToTime(bgmAudio.currentTime);
         });
       }
-      if (openLyricsBtn && lyricsModal) openLyricsBtn.addEventListener('click', () => {
-        lyricsModal.classList.add('is-open');
-        document.body.classList.add('lyrics-modal-open');
-      });
-      if (closeLyricsBtn && lyricsModal) closeLyricsBtn.addEventListener('click', () => {
-        lyricsModal.classList.remove('is-open');
-        document.body.classList.remove('lyrics-modal-open');
-      });
-      if (lyricProgress && bgmAudio) {
+      if (lyricProgress) {
         lyricProgress.addEventListener('input', (e) => {
           const val = parseFloat(e.target.value) || 0;
+          if (bgmAudio && !isNaN(bgmAudio.duration)) bgmAudio.currentTime = val;
           syncLyricsToTime(val);
-          if (isFinite(bgmAudio.duration)) bgmAudio.currentTime = val;
         });
       }
-      if (lyricsBody) {
-        lyricsBody.addEventListener('click', (e) => {
-          const line = e.target.closest('.lyric-line');
-          if (!line) return;
-          const t = parseFloat(line.getAttribute('data-t')) || 0;
-          syncLyricsToTime(t);
-          if (bgmAudio && isFinite(bgmAudio.duration)) bgmAudio.currentTime = t;
-        });
-      }
-      let previewTimer = null;
       if (previewLyricsBtn) {
         previewLyricsBtn.addEventListener('click', () => {
           if (previewTimer) {
             clearInterval(previewTimer);
             previewTimer = null;
             previewLyricsBtn.textContent = '✨ 預覽滾動';
-            updatePlayUi(bgmAudio ? !bgmAudio.paused : false);
             return;
           }
-          let pSec = 0;
-          syncLyricsToTime(pSec);
-          updatePlayUi(true);
+          let sim = 14.5;
           previewLyricsBtn.textContent = '⏹ 停止預覽';
+          syncLyricsToTime(sim);
           previewTimer = setInterval(() => {
-            pSec += 4;
-            if (pSec > 306) { clearInterval(previewTimer); previewTimer = null; previewLyricsBtn.textContent = '✨ 預覽滾動'; updatePlayUi(false); return; }
-            syncLyricsToTime(pSec);
-          }, 1100);
+            sim += 3.5;
+            if (sim > 290) {
+              clearInterval(previewTimer);
+              previewTimer = null;
+              previewLyricsBtn.textContent = '✨ 預覽滾動';
+              return;
+            }
+            syncLyricsToTime(sim);
+          }, 1200);
         });
       }
 
-      /* 4. 吹蠟燭許願＋隱藏信＋方案一「版本一」辰宇落雁體手寫逐字舊信紙 */
+      // 管理員對軸工具
+      if (toggleSyncToolBtn && syncToolbar) {
+        toggleSyncToolBtn.addEventListener('click', () => {
+          syncToolbar.classList.toggle('hidden');
+          syncToolbar.classList.toggle('flex');
+        });
+      }
+      if (loadSyncMp3Btn && syncMp3Input) {
+        loadSyncMp3Btn.addEventListener('click', () => syncMp3Input.click());
+        syncMp3Input.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f || !bgmAudio) return;
+          bgmAudio.src = URL.createObjectURL(f);
+          bgmAudio.play().catch(() => {});
+          syncCursor = 0;
+          if (syncStatus) syncStatus.textContent = `第 1 / ${lyricsData.length} 句`;
+        });
+      }
+      function markCurrentLine() {
+        if (!syncToolbar || syncToolbar.classList.contains('hidden')) return;
+        if (syncCursor >= lyricsData.length || !bgmAudio) return;
+        const t = Number(bgmAudio.currentTime.toFixed(1));
+        lyricsData[syncCursor].t = t;
+        syncCursor++;
+        if (syncStatus) {
+          syncStatus.textContent = syncCursor < lyricsData.length
+            ? `第 ${syncCursor + 1} / ${lyricsData.length} 句`
+            : '✅ 全部完成';
+        }
+      }
+      if (markLineBtn) markLineBtn.addEventListener('click', markCurrentLine);
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && syncToolbar && !syncToolbar.classList.contains('hidden') && !e.target.closest('input, textarea')) {
+          e.preventDefault();
+          markCurrentLine();
+        }
+      });
+      if (copySyncBtn) {
+        copySyncBtn.addEventListener('click', () => {
+          const arrStr = JSON.stringify(lyricsData.map((l) => l.t));
+          navigator.clipboard?.writeText(arrStr).then(() => {
+            if (syncStatus) syncStatus.textContent = '📋 已複製秒數表';
+          }).catch(() => {
+            prompt('請手動複製秒數表：', arrStr);
+          });
+        });
+      }
+
+      syncLyricsToTime(0);
+
+      /* ============================================================
+         4. 每年循環生日倒數
+         ============================================================ */
+      const cdTargetYear = document.getElementById('cdTargetYear');
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+      function updateCountdown() {
+        const now = new Date();
+        let year = now.getFullYear();
+        let target = new Date(year, 11, 30, 0, 0, 0);
+        if (now > target) {
+          year += 1;
+          target = new Date(year, 11, 30, 0, 0, 0);
+        }
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / 86400000);
+        const hrs = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        if (cdTargetYear) cdTargetYear.textContent = year;
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hrs).padStart(2, '0');
+        if (cdMins) cdMins.textContent = String(mins).padStart(2, '0');
+        if (cdSecs) cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ============================================================
+         5. 吹蠟燭細煙 → 隱藏信打字機 → 辰宇落雁體手寫舊信紙
+         ============================================================ */
       const cakeCard = document.getElementById('cakeCard');
       const cakeFlame = document.getElementById('cakeFlame');
       const candleSmoke = document.getElementById('candleSmoke');
@@ -3039,28 +3040,43 @@
       const cakeCtaPill = document.getElementById('cakeCtaPill');
       const secretLetterCard = document.getElementById('secretLetterCard');
       const typewriterText = document.getElementById('typewriterText');
-      const secretMessage = `熊寶：\n\n謝謝你把這封信看到最後。\n\n在你面前，我總想把最輕鬆、最熱鬧的樣子留給你，好像這樣就能把心裡那些捨不得，悄悄藏起來。\n\n但其實我懂你的敏感，也懂你偶爾不說出口的孤單。你不用總是表現得那麼堅強，那些沒被世界接住的情緒，在我這裡永遠都有位置。\n\n雖然很捨不得今天的燈火終究會熄滅，但只要你需要的時候，我一直都在你轉身就看得到的地方。\n\n「生日快樂，我最珍貴的熊寶。願你往後走過的每一段路，都比今天更輕盈、更自由，也別忘了，一直有人這樣深深地祝福著你。」\n\n— 2026.12.30`;
+
+      const secretLetterContent = `熊寶：
+
+謝謝妳看到這裡。
+
+我知道妳一直都很努力，很多沒說出口的委屈、硬撐著的疲憊，其實我都看在眼裡，也一直都很心疼。
+
+前面準備了這麼多熱鬧的彩帶和燈光，只是想讓妳今晚可以不用想太多，安心地笑久一點。但派對安靜下來之後，心裡其實還是有好多捨不得——捨不得時間走這麼快，也捨不得我們終究要走向各自的日常。
+
+如果哪天妳覺得累了、想找人說說話，不需要理由，回頭看看，我一直都在。
+
+「熊寶，生日快樂。往後的日子裡，就算我不能一直站在妳身邊，我也永遠希望妳平安、被理解，也被這個世界溫柔以待。」
+
+— 2026.12.30`;
+
       let candleBlown = false;
       function blowCandle() {
         if (candleBlown) return;
         candleBlown = true;
         if (cakeFlame) cakeFlame.classList.add('is-out');
         if (candleSmoke) candleSmoke.classList.add('is-rising');
-        if (cakeTitle) cakeTitle.textContent = '願望已經送給星星囉 ✦';
-        if (cakeCtaPill) cakeCtaPill.textContent = '✨ 隱藏信已解鎖';
+        if (cakeTitle) cakeTitle.textContent = '願望已經交給今晚的星光了 ✦';
+        if (cakeCtaPill) cakeCtaPill.textContent = '🕯️ 蠟燭已吹熄 · 隱藏信已展開';
         if (secretLetterCard) secretLetterCard.classList.add('is-open');
-        if (window.launchFireworksShow) window.launchFireworksShow(4);
+        if (window.launchFireworksShow) window.launchFireworksShow(3);
+
         let i = 0;
         const timer = setInterval(() => {
           if (!typewriterText) { clearInterval(timer); return; }
-          typewriterText.textContent = secretMessage.slice(0, i);
+          typewriterText.textContent = secretLetterContent.slice(0, i);
           i++;
-          if (i > secretMessage.length) clearInterval(timer);
-        }, 48);
+          if (i > secretLetterContent.length) clearInterval(timer);
+        }, 42);
       }
       if (cakeCard) cakeCard.addEventListener('click', blowCandle);
 
-      // 方案一：點擊「還有一句一直沒說完的話…」展開手寫舊信紙並一字一字緩慢書寫
+      // 方案一：吹熄蠟燭隱藏信底部的「還有一句一直沒說完的話…」
       const truthToggleBtn = document.getElementById('truthToggleBtn');
       const truthToggleLabel = document.getElementById('truthToggleLabel');
       const truthLetterBox = document.getElementById('truthLetterBox');
@@ -3068,84 +3084,198 @@
       const truthWriteLast = document.getElementById('truthWriteLast');
       const truthInkCursor = document.getElementById('truthInkCursor');
 
-      const truthMainText =
-        "其實一直有一句話，我沒有很認真地跟妳說完。\n\n" +
-        "我知道妳很在乎未來，也很怕走錯路，所以妳才會想從命理裡找一點安心、找一個確定的答案。這件事我從來沒有怪過妳，只是那時候的我，心裡真的有點怕了。\n\n" +
-        "我怕哪一天，命理說我們不適合了，這段我這麼珍惜的感情，就變得好脆弱、好容易被推翻。我多希望我們之所以在一起，是因為我們選擇了彼此，而不是因為誰算出我們合得來。\n\n" +
-        "並不是不愛了，也不是想輕易放手。只是比起提心吊膽地等著一個不是由我們決定的答案，我寧願先停在這裡，把我們還很溫柔的樣子留在心裡。\n\n";
-      const truthLastText =
-        "可是熊寶，即使到了現在，我還是會偶爾想著——如果當初我們都再相信彼此多一點點，會不會就不一樣了？";
+      const truthMainText = `其實一直有一句話，我沒有很認真地跟妳說完。
 
-      let truthOpened = false;
-      let truthWriteTimer = null;
+我知道妳很在乎未來，也很怕走錯路，所以妳才會想從命理裡找一點安心、找一個確定的答案。這件事我從來沒有怪過妳，只是那時候的我，心裡真的有點怕了。
 
-      function stopTruthWriter() {
-        if (truthWriteTimer) {
-          clearTimeout(truthWriteTimer);
-          truthWriteTimer = null;
-        }
-      }
+我怕哪一天，命理說我們不適合了，這段我這麼珍惜的感情，就變得好脆弱、好容易被推翻。我多希望我們之所以在一起，是因為我們選擇了彼此，而不是因為誰算出我們合得來。
 
-      function startTruthWriter() {
-        stopTruthWriter();
-        if (!truthWriteMain || !truthWriteLast) return;
-        truthWriteMain.textContent = '';
-        truthWriteLast.textContent = '';
+並不是不愛了，也不是想輕易放手。只是比起提心吊膽地等著一個不是由我們決定的答案，我寧願先停在這裡，把我們還很溫柔的樣子留在心裡。
+
+`;
+      const truthLastText = `可是熊寶，即使到了現在，我還是會偶爾想著——如果當初我們都再相信彼此多一點點，會不會就不一樣了？`;
+
+      let truthTimer = null;
+      let truthOpen = false;
+      function startTruthTyping() {
+        if (truthTimer) clearTimeout(truthTimer);
+        if (truthWriteMain) truthWriteMain.textContent = '';
+        if (truthWriteLast) truthWriteLast.textContent = '';
         if (truthInkCursor) truthInkCursor.classList.remove('is-done');
-
-        const mainLen = truthMainText.length;
-        const totalLen = mainLen + truthLastText.length;
-        let pos = 0;
-
-        function writeNextChar() {
-          if (!truthOpened) return;
-          if (pos >= totalLen) {
+        const full = truthMainText + truthLastText;
+        let idx = 0;
+        function step() {
+          if (!truthOpen) return;
+          if (idx >= full.length) {
             if (truthInkCursor) truthInkCursor.classList.add('is-done');
-            truthWriteTimer = null;
             return;
           }
-
-          let ch = '';
-          if (pos < mainLen) {
-            ch = truthMainText.charAt(pos);
-            truthWriteMain.textContent += ch;
+          const ch = full[idx];
+          if (idx < truthMainText.length) {
+            if (truthWriteMain) truthWriteMain.textContent += ch;
           } else {
-            ch = truthLastText.charAt(pos - mainLen);
-            truthWriteLast.textContent += ch;
+            if (truthWriteLast) truthWriteLast.textContent += ch;
           }
-          pos++;
-
+          idx++;
           let delay = 95;
-          if (ch === '，' || ch === '、') delay = 320;
-          else if (ch === '。' || ch === '？') delay = 520;
-          else if (ch === '—') delay = 220;
-          else if (ch === '\n') delay = 360;
-
-          truthWriteTimer = setTimeout(writeNextChar, delay);
+          if (ch === '，' || ch === '、') delay = 220;
+          else if (ch === '。' || ch === '？') delay = 360;
+          else if (ch === '\n') delay = 320;
+          truthTimer = setTimeout(step, delay);
         }
-
-        truthWriteTimer = setTimeout(writeNextChar, 420);
+        truthTimer = setTimeout(step, 350);
       }
 
       if (truthToggleBtn && truthLetterBox) {
         truthToggleBtn.addEventListener('click', () => {
-          truthOpened = !truthOpened;
-          truthLetterBox.classList.toggle('is-open', truthOpened);
+          truthOpen = !truthOpen;
+          truthLetterBox.classList.toggle('is-open', truthOpen);
           if (truthToggleLabel) {
-            truthToggleLabel.textContent = truthOpened ? '先收起這封信' : '還有一句一直沒說完的話…';
+            truthToggleLabel.textContent = truthOpen ? '先把這段話輕輕收起來' : '還有一句一直沒說完的話…';
           }
-          if (truthOpened) {
-            startTruthWriter();
-          } else {
-            stopTruthWriter();
+          if (truthOpen) {
+            startTruthTyping();
+          } else if (truthTimer) {
+            clearTimeout(truthTimer);
+            truthTimer = null;
           }
         });
       }
 
-      /* 管理員入口 */
+      /* ============================================================
+         6. 生日願望封存（localStorage 穩定儲存）
+         ============================================================ */
+      const WISH_KEY = 'aina_birthday_wish_2026_v1';
+      const wishEditorWrap = document.getElementById('wishEditorWrap');
+      const wishSealedWrap = document.getElementById('wishSealedWrap');
+      const wishInput = document.getElementById('wishInput');
+      const saveWishBtn = document.getElementById('saveWishBtn');
+      const wishSavedHint = document.getElementById('wishSavedHint');
+      const wishSealedText = document.getElementById('wishSealedText');
+      const wishSealedTime = document.getElementById('wishSealedTime');
+      const resetWishAdminBtn = document.getElementById('resetWishAdminBtn');
+
+      function renderWishState() {
+        let data = null;
+        try { data = JSON.parse(localStorage.getItem(WISH_KEY) || 'null'); } catch (_) {}
+        if (data && data.text) {
+          if (wishEditorWrap) wishEditorWrap.classList.add('hidden');
+          if (wishSealedWrap) wishSealedWrap.classList.remove('hidden');
+          if (wishSealedText) wishSealedText.textContent = data.text;
+          if (wishSealedTime) wishSealedTime.textContent = `封存時間：${data.time || ''}`;
+        } else {
+          if (wishEditorWrap) wishEditorWrap.classList.remove('hidden');
+          if (wishSealedWrap) wishSealedWrap.classList.add('hidden');
+        }
+      }
+      if (saveWishBtn) {
+        saveWishBtn.addEventListener('click', () => {
+          const val = (wishInput?.value || '').trim();
+          if (!val) {
+            if (wishSavedHint) wishSavedHint.textContent = '請先寫下一個願望喔';
+            return;
+          }
+          const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+          localStorage.setItem(WISH_KEY, JSON.stringify({ text: val, time: nowStr }));
+          renderWishState();
+          if (window.launchFireworksShow) window.launchFireworksShow(2);
+        });
+      }
+      if (resetWishAdminBtn) {
+        resetWishAdminBtn.addEventListener('click', () => {
+          localStorage.removeItem(WISH_KEY);
+          renderWishState();
+        });
+      }
+      renderWishState();
+
+      /* ============================================================
+         7. 11 顆孤單夜晚悄悄話膠囊
+         ============================================================ */
+      const CAP_KEY = 'aina_capsule_history_v1';
+      const lonelyCapsuleBtn = document.getElementById('lonelyCapsuleBtn');
+      const capsuleBtnAction = document.getElementById('capsuleBtnAction');
+      const capsuleRemainingHint = document.getElementById('capsuleRemainingHint');
+      const capsuleAnimStage = document.getElementById('capsuleAnimStage');
+      const capShellWrap = document.getElementById('capShellWrap');
+      const lonelyCapsuleBox = document.getElementById('lonelyCapsuleBox');
+      const lonelyCapsuleCounter = document.getElementById('lonelyCapsuleCounter');
+      const lonelyCapsuleText = document.getElementById('lonelyCapsuleText');
+      const capsuleHistoryWrap = document.getElementById('capsuleHistoryWrap');
+      const capsuleHistoryCount = document.getElementById('capsuleHistoryCount');
+      const capsuleHistoryChips = document.getElementById('capsuleHistoryChips');
+
+      let openedCaps = [];
+      try { openedCaps = JSON.parse(localStorage.getItem(CAP_KEY) || '[]'); } catch (_) {}
+
+      function showCapsuleNote(idx) {
+        if (lonelyCapsuleBox) lonelyCapsuleBox.classList.add('is-open');
+        if (lonelyCapsuleCounter) lonelyCapsuleCounter.textContent = `${idx + 1} / ${lonelyNightNotes.length}`;
+        if (lonelyCapsuleText) lonelyCapsuleText.textContent = lonelyNightNotes[idx];
+        renderCapHistory(idx);
+      }
+      function renderCapHistory(activeIdx = -1) {
+        const remain = Math.max(0, lonelyNightNotes.length - openedCaps.length);
+        if (capsuleRemainingHint) {
+          capsuleRemainingHint.textContent = remain > 0
+            ? `還有 ${remain} 顆安慰膠囊等著妳慢慢打開`
+            : '11 顆悄悄話都已經打開囉，點下方編號隨時重溫';
+        }
+        if (capsuleBtnAction) capsuleBtnAction.textContent = remain > 0 ? '隨時打開我' : '全部打開囉';
+        if (openedCaps.length > 0 && capsuleHistoryWrap) {
+          capsuleHistoryWrap.classList.remove('hidden');
+          if (capsuleHistoryCount) capsuleHistoryCount.textContent = `${openedCaps.length} / ${lonelyNightNotes.length}`;
+          if (capsuleHistoryChips) {
+            capsuleHistoryChips.innerHTML = openedCaps.map((idx) => `
+              <button type="button" class="capsule-history-chip ${idx === activeIdx ? 'is-current' : ''}" data-cap-idx="${idx}">
+                第 ${idx + 1} 顆
+              </button>
+            `).join('');
+            capsuleHistoryChips.querySelectorAll('[data-cap-idx]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                showCapsuleNote(Number(btn.getAttribute('data-cap-idx')));
+              });
+            });
+          }
+        }
+      }
+      if (lonelyCapsuleBtn) {
+        lonelyCapsuleBtn.addEventListener('click', () => {
+          const nextIdx = openedCaps.length;
+          if (nextIdx >= lonelyNightNotes.length) {
+            showCapsuleNote(lonelyNightNotes.length - 1);
+            return;
+          }
+          lonelyCapsuleBtn.disabled = true;
+          if (capsuleAnimStage) capsuleAnimStage.classList.add('is-active');
+          if (capShellWrap) {
+            capShellWrap.classList.remove('is-splitting');
+            capShellWrap.classList.add('is-shaking');
+          }
+          setTimeout(() => {
+            if (capShellWrap) {
+              capShellWrap.classList.remove('is-shaking');
+              capShellWrap.classList.add('is-splitting');
+            }
+          }, 550);
+          setTimeout(() => {
+            openedCaps.push(nextIdx);
+            try { localStorage.setItem(CAP_KEY, JSON.stringify(openedCaps)); } catch (_) {}
+            showCapsuleNote(nextIdx);
+            if (capsuleAnimStage) capsuleAnimStage.classList.remove('is-active');
+            lonelyCapsuleBtn.disabled = false;
+          }, 1100);
+        });
+      }
+      renderCapHistory();
+
+      /* ============================================================
+         8. 管理員模式入口與複製照片設定
+         ============================================================ */
       const adminToggleBtn = document.getElementById('adminToggleBtn');
       const copyAllPhotoCfgBtn = document.getElementById('copyAllPhotoCfgBtn');
       const copyAllPhotoCfgStatus = document.getElementById('copyAllPhotoCfgStatus');
+
       if (adminToggleBtn) {
         adminToggleBtn.addEventListener('click', () => {
           if (document.body.classList.contains('is-admin')) {
@@ -3153,415 +3283,24 @@
             adminToggleBtn.textContent = '管理員入口';
             return;
           }
-          const pwd = window.prompt('請輸入管理員密碼：');
+          const pwd = prompt('請輸入管理員密碼：');
           if (pwd === '1230') {
             document.body.classList.add('is-admin');
-            adminToggleBtn.textContent = '退出管理員模式';
+            adminToggleBtn.textContent = '離開管理員模式';
           }
         });
       }
       if (copyAllPhotoCfgBtn) {
-        copyAllPhotoCfgBtn.addEventListener('click', async () => {
-          const out = {};
-          Object.keys(allPolaroidStates).forEach((k) => {
-            const st = allPolaroidStates[k];
-            out[k] = {
-              zoom: Number(st.zoom.toFixed(2)),
-              tx: Number(st.tx.toFixed(1)),
-              ty: Number(st.ty.toFixed(1)),
-              boxW: Math.round(st.boxW),
-              boxH: Math.round(st.boxH)
-            };
-          });
-          const str = JSON.stringify(out);
-          try {
-            await navigator.clipboard.writeText(str);
+        copyAllPhotoCfgBtn.addEventListener('click', () => {
+          const text = JSON.stringify(savedCfgs, null, 2);
+          navigator.clipboard?.writeText(text).then(() => {
             if (copyAllPhotoCfgStatus) copyAllPhotoCfgStatus.textContent = '已複製全部照片設定！';
-          } catch (_) {
-            window.prompt('請手動複製以下設定：', str);
-          }
-        });
-      }
-
-      /* 5. 妳心裡的生日願望 */
-      const wishEditorWrap = document.getElementById('wishEditorWrap');
-      const wishSealedWrap = document.getElementById('wishSealedWrap');
-      const wishInput = document.getElementById('wishInput');
-      const wishSavedHint = document.getElementById('wishSavedHint');
-      const saveWishBtn = document.getElementById('saveWishBtn');
-      const wishSealedText = document.getElementById('wishSealedText');
-      const wishSealedTime = document.getElementById('wishSealedTime');
-      const resetWishAdminBtn = document.getElementById('resetWishAdminBtn');
-
-      function formatSealTime(d) {
-        const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      }
-      function showSealedWish(data) {
-        if (!wishEditorWrap || !wishSealedWrap) return;
-        wishEditorWrap.classList.add('hidden');
-        wishSealedWrap.classList.remove('hidden');
-        if (wishSealedText) wishSealedText.textContent = data.text;
-        if (wishSealedTime) wishSealedTime.textContent = `已於 ${data.time} 正式封存・不可修改`;
-      }
-      function showWishEditor(msg) {
-        if (!wishEditorWrap || !wishSealedWrap) return;
-        wishSealedWrap.classList.add('hidden');
-        wishEditorWrap.classList.remove('hidden');
-        if (wishInput) wishInput.value = '';
-        if (wishSavedHint) wishSavedHint.textContent = msg || '';
-      }
-      window.__onCloudWishUpdate = function (data) {
-        if (data && data.text) showSealedWish(data);
-        else showWishEditor('');
-      };
-      if (saveWishBtn && wishInput) {
-        saveWishBtn.addEventListener('click', async () => {
-          const val = wishInput.value.trim();
-          if (!val) {
-            if (wishSavedHint) wishSavedHint.textContent = '請先寫下妳的心願喔';
-            wishInput.focus();
-            return;
-          }
-          const payload = { text: val, time: formatSealTime(new Date()) };
-          saveWishBtn.disabled = true;
-          if (wishSavedHint) wishSavedHint.textContent = '正在封存中…';
-          try {
-            if (window.__saveWishToCloud) await window.__saveWishToCloud(payload);
-            showSealedWish(payload);
-            if (window.launchFireworksShow) window.launchFireworksShow(3);
-          } catch (err) {
-            if (wishSavedHint) wishSavedHint.textContent = '⚠️ 儲存失敗，請稍後再試';
-            console.error('Wish save error:', err);
-          } finally {
-            saveWishBtn.disabled = false;
-          }
-        });
-      }
-      if (resetWishAdminBtn) {
-        resetWishAdminBtn.addEventListener('click', async () => {
-          try {
-            if (window.__resetWishInCloud) await window.__resetWishInCloud();
-            showWishEditor('↺ 已解除封存');
-          } catch (err) { console.error('Wish reset error:', err); }
-        });
-      }
-
-      /* 5-1. 每年循環生日倒數 */
-      const cdYearEl = document.getElementById('cdTargetYear');
-      const cdDaysWrap = document.getElementById('cdDaysWrap');
-      const cdDaysEl = document.getElementById('cdDays');
-      const cdHoursEl = document.getElementById('cdHours');
-      const cdMinsEl = document.getElementById('cdMins');
-      const cdSecsEl = document.getElementById('cdSecs');
-      function updateBirthdayCountdown() {
-        if (!cdHoursEl) return;
-        const now = new Date();
-        let targetYear = now.getFullYear();
-        let target = new Date(targetYear, 11, 30, 0, 0, 0);
-        if (now.getTime() >= target.getTime()) {
-          targetYear += 1;
-          target = new Date(targetYear, 11, 30, 0, 0, 0);
-        }
-        const diffSec = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
-        const days = Math.floor(diffSec / 86400);
-        const hrs = Math.floor((diffSec % 86400) / 3600);
-        const mins = Math.floor((diffSec % 3600) / 60);
-        const secs = diffSec % 60;
-        const pad = (n) => String(n).padStart(2, '0');
-        if (cdYearEl) cdYearEl.textContent = targetYear;
-        if (cdDaysWrap && cdDaysEl) {
-          cdDaysWrap.style.display = days > 0 ? 'block' : 'none';
-          cdDaysEl.textContent = pad(days);
-        }
-        cdHoursEl.textContent = pad(hrs);
-        cdMinsEl.textContent = pad(mins);
-        cdSecsEl.textContent = pad(secs);
-      }
-      updateBirthdayCountdown();
-      setInterval(updateBirthdayCountdown, 1000);
-
-      /* 5-2. 悄悄話膠囊 */
-      const lonelyNotes = [
-        "記得嗎？妳其實比自己以為的還勇敢很多。",
-        "今天有沒有好好吃飯、好好睡覺？別忘了照顧自己。",
-        "就算現在隔著各自的忙碌，那份想妳平安的心意一直都沒變。",
-        "覺得累的時候，不用急著振作，先安靜地休息一下也沒關係。",
-        "有些溫柔不會因為時間過去而消失，它只是換一種方式留在妳心裡。",
-        "如果今晚的風有點涼，記得把外套穿好，別著涼了。",
-        "妳的笑一直都很有魔力，希望未來的妳常常遇到讓妳想笑的小事。",
-        "難過的時候不用硬撐，把情緒交給夜晚，明天會好一點的。",
-        "不管走到哪裡，都別忘記妳值得被好好理解、被溫柔對待。",
-        "謝謝妳曾經出現在我的生命裡，那段回憶我一直都收得很好。",
-        "如果哪天真的覺得好孤單、需要我的時候，記得回頭看看，我一直都在。"
-      ];
-      const CAPSULE_STORAGE_KEY = 'aina_opened_capsules_v1';
-      const capsuleBtn = document.getElementById('lonelyCapsuleBtn');
-      const capsuleBtnAction = document.getElementById('capsuleBtnAction');
-      const capsuleRemainingHint = document.getElementById('capsuleRemainingHint');
-      const capsuleAnimStage = document.getElementById('capsuleAnimStage');
-      const capShellWrap = document.getElementById('capShellWrap');
-      const capsuleBox = document.getElementById('lonelyCapsuleBox');
-      const capsuleText = document.getElementById('lonelyCapsuleText');
-      const capsuleCounter = document.getElementById('lonelyCapsuleCounter');
-      const historyWrap = document.getElementById('capsuleHistoryWrap');
-      const historyCount = document.getElementById('capsuleHistoryCount');
-      const historyChips = document.getElementById('capsuleHistoryChips');
-
-      let openedIndices = [];
-      try {
-        const raw = localStorage.getItem(CAPSULE_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) openedIndices = parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < lonelyNotes.length);
-        }
-      } catch (_) {}
-
-      let activeCapsuleIdx = -1;
-      let capsuleAnimating = false;
-      function saveOpenedCapsules() {
-        try { localStorage.setItem(CAPSULE_STORAGE_KEY, JSON.stringify(openedIndices)); } catch (_) {}
-      }
-      function showCapsuleNote(idx) {
-        activeCapsuleIdx = idx;
-        capsuleText.textContent = `「${lonelyNotes[idx]}」`;
-        capsuleCounter.textContent = `#${idx + 1} / ${lonelyNotes.length}`;
-        capsuleBox.classList.remove('is-open');
-        void capsuleBox.offsetWidth;
-        capsuleBox.classList.add('is-open');
-        renderCapsuleHistory();
-      }
-      function renderCapsuleHistory() {
-        const openedLen = openedIndices.length;
-        const leftCount = Math.max(0, lonelyNotes.length - openedLen);
-        if (capsuleRemainingHint) {
-          capsuleRemainingHint.textContent = leftCount > 0
-            ? `還有 ${leftCount} 顆安慰膠囊等著妳慢慢打開`
-            : `11 顆膠囊都已經拆開囉，隨時可以重看每一張紙條`;
-        }
-        if (capsuleBtnAction) capsuleBtnAction.textContent = leftCount > 0 ? '隨時打開我' : '再抽一顆複習';
-        if (!historyWrap || !historyChips || !historyCount) return;
-        if (openedLen === 0) { historyWrap.classList.add('hidden'); return; }
-        historyWrap.classList.remove('hidden');
-        historyCount.textContent = `${openedLen} / ${lonelyNotes.length}`;
-        historyChips.innerHTML = openedIndices.map((idx) => `
-          <button type="button" class="capsule-history-chip ${idx === activeCapsuleIdx ? 'is-current' : ''}" data-cap-idx="${idx}">
-            第 ${idx + 1} 顆
-          </button>
-        `).join('');
-      }
-      if (historyChips) {
-        historyChips.addEventListener('click', (e) => {
-          const chip = e.target.closest('[data-cap-idx]');
-          if (!chip) return;
-          showCapsuleNote(Number(chip.getAttribute('data-cap-idx')));
-        });
-      }
-      renderCapsuleHistory();
-      if (capsuleBtn && capsuleBox && capsuleText && capsuleCounter) {
-        capsuleBtn.addEventListener('click', () => {
-          if (capsuleAnimating) return;
-          capsuleAnimating = true;
-          capsuleBtn.disabled = true;
-          let nextIdx = -1;
-          for (let i = 0; i < lonelyNotes.length; i++) {
-            if (!openedIndices.includes(i)) { nextIdx = i; break; }
-          }
-          if (nextIdx === -1) nextIdx = (activeCapsuleIdx + 1) % lonelyNotes.length;
-          capsuleBox.classList.remove('is-open');
-          capShellWrap.classList.remove('is-shaking', 'is-splitting');
-          capsuleAnimStage.classList.add('is-active');
-          void capShellWrap.offsetWidth;
-          capShellWrap.classList.add('is-shaking');
-          setTimeout(() => { capShellWrap.classList.remove('is-shaking'); capShellWrap.classList.add('is-splitting'); }, 750);
-          setTimeout(() => {
-            capsuleAnimStage.classList.remove('is-active');
-            capShellWrap.classList.remove('is-splitting');
-            if (!openedIndices.includes(nextIdx)) { openedIndices.push(nextIdx); saveOpenedCapsules(); }
-            showCapsuleNote(nextIdx);
-            capsuleAnimating = false;
-            capsuleBtn.disabled = false;
-          }, 1500);
-        });
-      }
-
-      /* 6. 頂部進度條 */
-      const progressBar = document.getElementById('scrollProgressBar');
-      window.addEventListener('scroll', () => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        if (progressBar) progressBar.style.width = pct + '%';
-      }, { passive: true });
-
-      /* 7. 粒子引擎 */
-      const fxCanvas = document.getElementById('fxCanvas');
-      if (fxCanvas) {
-        const ctx = fxCanvas.getContext('2d');
-        let cw = 0, ch = 0;
-        function resizeFx() { cw = fxCanvas.width = window.innerWidth; ch = fxCanvas.height = window.innerHeight; }
-        resizeFx();
-        window.addEventListener('resize', resizeFx);
-
-        const rockets = [], fireworks = [], petals = [], fireflies = [], stars = [];
-        const palette = ['#F6DFB0', '#C9A96E', '#F2D7D5', '#E8A5A2', '#FFF4DC', '#E6E0EA', '#FFD1DC', '#FFB7B2'];
-
-        for (let i = 0; i < 46; i++) {
-          petals.push({
-            x: Math.random() * cw, y: Math.random() * ch, r: 4 + Math.random() * 6.5,
-            vx: -0.45 + Math.random() * 1.0, vy: 0.6 + Math.random() * 1.35,
-            angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.045, sway: Math.random() * Math.PI * 2,
-            color: i % 4 === 0 ? 'rgba(242, 215, 213, 0.78)' : i % 4 === 1 ? 'rgba(246, 223, 176, 0.65)' : i % 4 === 2 ? 'rgba(232, 175, 180, 0.7)' : 'rgba(255, 232, 236, 0.72)'
+          }).catch(() => {
+            prompt('請手動複製以下設定：', text);
           });
-        }
-        for (let i = 0; i < 24; i++) {
-          fireflies.push({
-            x: Math.random() * cw, y: Math.random() * ch, r: 2.2 + Math.random() * 4.5,
-            vy: -0.18 - Math.random() * 0.32, phase: Math.random() * Math.PI * 2,
-            color: i % 2 === 0 ? '#F6DFB0' : '#F2D7D5'
-          });
-        }
-        function spawnFirework(x, y, count = 52) {
-          const cx = x !== undefined ? x : cw * (0.14 + Math.random() * 0.72);
-          const cy = y !== undefined ? y : ch * (0.12 + Math.random() * 0.42);
-          const color = palette[Math.floor(Math.random() * palette.length)];
-          const color2 = palette[Math.floor(Math.random() * palette.length)];
-          for (let i = 0; i < count; i++) {
-            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-            const speed = 1.8 + Math.random() * 4.2;
-            fireworks.push({
-              x: cx, y: cy, px: cx, py: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-              life: 1, decay: 0.011 + Math.random() * 0.013, size: 1.8 + Math.random() * 2.5,
-              color: Math.random() < 0.68 ? color : color2
-            });
-          }
-        }
-        function launchRocket(targetX, targetY) {
-          const x = targetX !== undefined ? targetX : cw * (0.16 + Math.random() * 0.68);
-          const ty = targetY !== undefined ? targetY : ch * (0.14 + Math.random() * 0.34);
-          rockets.push({ x: x, y: ch + 10, vy: -(7.2 + Math.random() * 2.8), targetY: ty, color: palette[Math.floor(Math.random() * palette.length)] });
-        }
-        window.launchFireworksShow = function (rounds = 4) {
-          for (let r = 0; r < rounds; r++) setTimeout(() => launchRocket(), r * 360);
-        };
-        function spawnMeteor() {
-          stars.push({ x: Math.random() * cw * 0.8 + cw * 0.1, y: Math.random() * ch * 0.25, vx: -4.4 - Math.random() * 2.2, vy: 2.3 + Math.random() * 1.4, life: 1 });
-        }
-        setInterval(() => {
-          if (Math.random() < 0.65) spawnMeteor();
-          if (document.body.classList.contains('mood-chorus')) launchRocket();
-          else if (!document.body.classList.contains('envelope-locked') && Math.random() < 0.38) launchRocket();
-        }, 2400);
-
-        let cakeFireworkFired = false;
-        const cakeObs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !cakeFireworkFired) { cakeFireworkFired = true; window.launchFireworksShow(3); }
-          });
-        }, { threshold: 0.45 });
-        const cakeTarget = document.getElementById('cakeCard');
-        if (cakeTarget) cakeObs.observe(cakeTarget);
-
-        document.addEventListener('pointerdown', (e) => {
-          if (e.target.closest('button, input, textarea, a, .polaroid-stage')) return;
-          spawnFirework(e.clientX, e.clientY, 22);
         });
-
-        function animateFx() {
-          ctx.clearRect(0, 0, cw, ch);
-          for (let i = 0; i < fireflies.length; i++) {
-            const f = fireflies[i];
-            f.phase += 0.03; f.y += f.vy; f.x += Math.sin(f.phase * 0.7) * 0.35;
-            if (f.y < -12) { f.y = ch + 12; f.x = Math.random() * cw; }
-            ctx.save(); ctx.globalAlpha = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(f.phase));
-            ctx.fillStyle = f.color; ctx.shadowBlur = 12; ctx.shadowColor = f.color;
-            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-          }
-          for (let i = 0; i < petals.length; i++) {
-            const p = petals[i];
-            p.sway += 0.022; p.x += p.vx + Math.sin(p.sway) * 0.55;
-            p.y += p.vy * (document.body.classList.contains('mood-chorus') ? 1.45 : 1); p.angle += p.spin;
-            if (p.y > ch + 20) { p.y = -18; p.x = Math.random() * cw; }
-            if (p.x > cw + 20) p.x = -18;
-            if (p.x < -20) p.x = cw + 18;
-            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.fillStyle = p.color;
-            ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-          }
-          for (let i = stars.length - 1; i >= 0; i--) {
-            const s = stars[i];
-            s.x += s.vx; s.y += s.vy; s.life -= 0.02;
-            if (s.life <= 0) { stars.splice(i, 1); continue; }
-            const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 11, s.y - s.vy * 11);
-            grad.addColorStop(0, `rgba(246, 223, 176, ${s.life})`);
-            grad.addColorStop(1, 'rgba(246, 223, 176, 0)');
-            ctx.strokeStyle = grad; ctx.lineWidth = 2.2;
-            ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 11, s.y - s.vy * 11); ctx.stroke();
-          }
-          for (let i = rockets.length - 1; i >= 0; i--) {
-            const r = rockets[i];
-            r.y += r.vy;
-            ctx.save(); ctx.strokeStyle = r.color; ctx.lineWidth = 2.2; ctx.shadowBlur = 10; ctx.shadowColor = r.color;
-            ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x, r.y + 18); ctx.stroke(); ctx.restore();
-            if (r.y <= r.targetY) { spawnFirework(r.x, r.y, 54); rockets.splice(i, 1); }
-          }
-          for (let i = fireworks.length - 1; i >= 0; i--) {
-            const f = fireworks[i];
-            f.px = f.x; f.py = f.y; f.x += f.vx; f.y += f.vy; f.vy += 0.048; f.vx *= 0.985; f.life -= f.decay;
-            if (f.life <= 0) { fireworks.splice(i, 1); continue; }
-            ctx.save(); ctx.globalAlpha = f.life; ctx.strokeStyle = f.color; ctx.lineWidth = f.size; ctx.lineCap = 'round';
-            ctx.shadowBlur = 10; ctx.shadowColor = f.color;
-            ctx.beginPath(); ctx.moveTo(f.px, f.py); ctx.lineTo(f.x, f.y); ctx.stroke(); ctx.restore();
-          }
-          requestAnimationFrame(animateFx);
-        }
-        requestAnimationFrame(animateFx);
       }
     })();
-  </script>
-
-  <!-- 雲端資料庫連線 -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-
-    if (firebaseConfig) {
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-      let currentUser = null;
-      const wishDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'birthday_wish', 'aina_2026');
-
-      async function initWishCloud() {
-        try {
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(auth);
-            currentUser = cred.user;
-          }
-          if (!currentUser) return;
-          onSnapshot(
-            wishDocRef,
-            (snap) => { if (window.__onCloudWishUpdate) window.__onCloudWishUpdate(snap.exists() ? snap.data() : null); },
-            (err) => { console.error('Wish snapshot error:', err); }
-          );
-        } catch (err) { console.error('Wish cloud init error:', err); }
-      }
-
-      window.__saveWishToCloud = async function (payload) {
-        if (!currentUser) throw new Error('Cloud auth not ready');
-        await setDoc(wishDocRef, { text: payload.text, time: payload.time, uid: currentUser.uid });
-      };
-      window.__resetWishInCloud = async function () {
-        if (!currentUser) throw new Error('Cloud auth not ready');
-        await deleteDoc(wishDocRef);
-      };
-      initWishCloud();
-    }
   </script>
 </body>
 </html>
