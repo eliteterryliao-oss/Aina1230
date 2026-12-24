@@ -722,7 +722,7 @@
     }
 
     /* ============================================================
-       拍立得 3D 翻面看背面悄悄話 + 雙層模糊底圖 + 強化版真實顯影動畫
+       拍立得 3D 翻面看背面悄悄話 + 雙層模糊底圖 + 3 階段真實顯影動畫 (4.0 秒)
        ============================================================ */
     .polaroid-flip-scene {
       perspective: 1100px;
@@ -767,7 +767,7 @@
       aspect-ratio: 4 / 3;
       overflow: hidden;
       border-radius: 3px;
-      background: linear-gradient(135deg, #2D2624 0%, #4A3F3B 55%, #3A312E 100%);
+      background: linear-gradient(135deg, #212523 0%, #34332F 55%, #242120 100%);
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
@@ -776,47 +776,121 @@
     body.is-admin .polaroid-stage.is-dragging { cursor: grabbing; }
     .polaroid-stage.is-portrait { aspect-ratio: 4 / 5; }
 
-    /* 暖灰乳白顯影薄膜層：一開始覆蓋在相片上，觸發 .is-developed 後停留 0.25s 再花 3.0s 緩慢淡去 */
+    /* 3 階段顯影覆蓋膜：深墨綠灰空白底片 → 霧面藥水淡去 → 完全透明 */
     .polaroid-stage::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 6;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 45%, rgba(235, 224, 212, 0.72) 0%, rgba(168, 152, 142, 0.85) 60%, rgba(64, 52, 48, 0.92) 100%);
-      opacity: 1;
-      transition: opacity 3s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      background: radial-gradient(circle at 50% 45%, #3B3D39 0%, #242724 58%, #161817 100%);
+      opacity: 0.98;
     }
     .polaroid-stage.is-developed::after {
-      opacity: 0;
+      animation: filmWashReveal 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes filmWashReveal {
+      0% { opacity: 0.98; background: radial-gradient(circle at 50% 45%, #3B3D39 0%, #242724 58%, #161817 100%); }
+      18% { opacity: 0.92; background: radial-gradient(circle at 50% 45%, #5C554D 0%, #35322D 58%, #1C1B19 100%); }
+      55% { opacity: 0.42; background: radial-gradient(circle at 50% 45%, rgba(235, 224, 212, 0.5) 0%, rgba(120, 108, 98, 0.65) 100%); }
+      100% { opacity: 0; }
     }
 
-    /* 主圖真實顯影：從極暗灰霧 (brightness 0.25 / blur 10px / saturate 0) 緩慢浮現 3.0 秒 */
+    /* 主圖 3 階段顯影：0-18% 空白暗底片 → 18-55% 黑白/褐色模糊輪廓 → 55-100% 溫暖彩色綻放 */
     .polaroid-main-img {
       position: absolute; top: 0; left: 0; max-width: none; max-height: none;
       transform-origin: 0 0; pointer-events: none; user-select: none;
       -webkit-user-drag: none; will-change: transform, filter, opacity; display: none;
-      filter: brightness(0.25) contrast(0.65) saturate(0) blur(10px) sepia(0.45);
-      opacity: 0.35;
-      transition: filter 3s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 2.6s ease 0.25s;
+      filter: brightness(0.08) contrast(0.5) saturate(0) blur(14px) sepia(0.8);
+      opacity: 0.1;
     }
     .polaroid-main-img.is-visible { display: block; }
     .polaroid-stage.is-developed .polaroid-main-img.is-visible {
-      filter: brightness(1) contrast(1) saturate(1) blur(0px) sepia(0);
-      opacity: 1;
+      animation: polaroidRealDevelop 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes polaroidRealDevelop {
+      0% {
+        filter: brightness(0.08) contrast(0.5) saturate(0) blur(14px) sepia(0.8);
+        opacity: 0.1;
+      }
+      18% {
+        filter: brightness(0.22) contrast(0.75) saturate(0) blur(10px) sepia(0.75);
+        opacity: 0.45;
+      }
+      55% {
+        filter: brightness(0.72) contrast(1.08) saturate(0.18) blur(3.5px) sepia(0.52);
+        opacity: 0.92;
+      }
+      85% {
+        filter: brightness(0.96) contrast(1.02) saturate(0.86) blur(0.6px) sepia(0.12);
+        opacity: 1;
+      }
+      100% {
+        filter: brightness(1) contrast(1) saturate(1) blur(0px) sepia(0);
+        opacity: 1;
+      }
     }
 
-    /* 底層模糊色暈背景同步顯影，避免一開始搶戲 */
+    /* 底層模糊色暈同步顯影 */
     .polaroid-blur-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; filter: blur(16px) saturate(0.1) brightness(0.4); opacity: 0; transform: scale(1.15);
+      object-fit: cover; filter: blur(16px) saturate(0) brightness(0.15); opacity: 0; transform: scale(1.15);
       pointer-events: none; user-select: none; display: none;
-      transition: filter 3s ease 0.25s, opacity 3s ease 0.25s;
     }
     .polaroid-blur-bg.is-visible { display: block; }
     .polaroid-stage.is-developed .polaroid-blur-bg.is-visible {
-      filter: blur(16px) saturate(1) brightness(1);
-      opacity: 0.55;
+      animation: blurBgDevelop 4s ease forwards;
+    }
+    @keyframes blurBgDevelop {
+      0%, 25% { opacity: 0; filter: blur(16px) saturate(0) brightness(0.2); }
+      65% { opacity: 0.3; filter: blur(16px) saturate(0.5) brightness(0.7); }
+      100% { opacity: 0.55; filter: blur(16px) saturate(1) brightness(1); }
+    }
+
+    /* 顯影中狀態小字：4 秒內浮現，顯影完成後自動淡出 */
+    .polaroid-dev-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(20, 18, 17, 0.55);
+      color: #F6DFB0;
+      border: 1px solid rgba(246, 223, 176, 0.35);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .polaroid-stage.is-developed .polaroid-dev-badge {
+      animation: devBadgeFade 4s ease forwards;
+    }
+    @keyframes devBadgeFade {
+      0% { opacity: 0; }
+      10% { opacity: 0.92; }
+      82% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+
+    .polaroid-replay-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      background: #FAF5EE;
+      color: #8E703E;
+      font-size: 11px;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.2s ease;
+    }
+    .polaroid-replay-btn:hover {
+      background: #F2E6D6;
+      transform: rotate(-35deg);
     }
 
     /* 縮放滑桿 */
@@ -1247,12 +1321,12 @@
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html, body { background: #FAF5EE !important; }
       body.envelope-locked { overflow: visible; height: auto; }
-      .no-print, .envelope-overlay, .petal-layer, .lyrics-modal { display: none !important; }
+      .no-print, .envelope-overlay, .petal-layer, .lyrics-modal, .polaroid-dev-badge, .polaroid-replay-btn { display: none !important; }
       .zine-container { max-width: 100% !important; width: 100% !important; box-shadow: none !important; border: none !important; background-image: none !important; background-color: #FAF5EE !important; }
       .polaroid-frame, .chapter-block, .note-card, .ticket-card { break-inside: avoid; page-break-inside: avoid; }
       .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
-      .polaroid-stage::after { display: none !important; }
-      .polaroid-main-img.is-visible { filter: none !important; opacity: 1 !important; }
+      .polaroid-stage::after { display: none !important; animation: none !important; }
+      .polaroid-main-img.is-visible { filter: none !important; opacity: 1 !important; animation: none !important; }
       .gentle-float { animation: none !important; }
     }
   </style>
@@ -2108,7 +2182,7 @@
       if (luxuryEnvelope) luxuryEnvelope.addEventListener('click', handleOpenEnvelope);
 
       /* ==========================================================
-         2. 渲染六個章節 & 拍立得 3D 翻面 + 永久預設構圖 + 真實顯影動畫
+         2. 渲染六個章節 & 拍立得 3D 翻面 + 永久預設構圖 + 3 階段真實顯影動畫 (4.0 秒)
          ========================================================== */
       const chaptersMount = document.getElementById('chaptersMount');
       if (chaptersMount) {
@@ -2135,6 +2209,7 @@
                     <div class="polaroid-stage ${ch.portrait ? 'is-portrait' : ''}">
                       <img class="polaroid-blur-bg" alt="" aria-hidden="true" />
                       <img class="polaroid-main-img" alt="熊寶專屬拍立得 ${ch.num}" />
+                      <span class="polaroid-dev-badge">Developing... 顯影中</span>
                       <div class="polaroid-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center z-10">
                         <span class="text-2xl mb-1.5">📷</span>
                         <p class="text-xs font-medium text-[#E8DDD5]">點此上傳照片</p>
@@ -2143,7 +2218,10 @@
                     </div>
                     <div class="mt-3 flex items-center justify-between px-1">
                       <span class="font-hand text-xl text-[#3D322E]">${ch.caption}</span>
-                      <span class="text-[10px] tracking-widest text-[#A0846A]">輕觸翻面 ↻</span>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" class="polaroid-replay-btn" data-action="replay-dev" title="重播顯影動畫">↺</button>
+                        <span class="text-[10px] tracking-widest text-[#A0846A]">輕觸翻面 ↻</span>
+                      </div>
                     </div>
                   </div>
                   <div class="polaroid-face polaroid-back">
@@ -2185,7 +2263,7 @@
       }, { threshold: 0.1 });
       document.querySelectorAll('.reveal-on-scroll').forEach((el) => revealObs.observe(el));
 
-      // 拍立得真實顯影動畫（滑入 35% 才觸發）
+      // 拍立得 3 階段真實顯影動畫（滑入 55% 以上才觸發，確保看完整段 4 秒顯影）
       const developObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -2193,7 +2271,7 @@
             developObs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.55 });
 
       const globalInput = document.getElementById('globalPhotoInput');
       let activeUploadCallback = null;
@@ -2221,6 +2299,7 @@
         const blurBg = widget.querySelector('.polaroid-blur-bg');
         const mainImg = widget.querySelector('.polaroid-main-img');
         const placeholder = widget.querySelector('.polaroid-placeholder');
+        const replayDevBtn = widget.querySelector('[data-action="replay-dev"]');
         const uploadBtn = widget.querySelector('[data-action="upload"]');
         const containBtn = widget.querySelector('[data-action="contain"]');
         const coverBtn = widget.querySelector('[data-action="cover"]');
@@ -2231,6 +2310,15 @@
         const zoomPct = widget.querySelector('.zoom-pct');
 
         if (stage) developObs.observe(stage);
+
+        if (replayDevBtn && stage) {
+          replayDevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stage.classList.remove('is-developed');
+            void stage.offsetWidth;
+            stage.classList.add('is-developed');
+          });
+        }
 
         const state = {
           hasImage: false, natW: 0, natH: 0, boxW: 0, boxH: 0,
