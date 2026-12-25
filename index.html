@@ -2398,16 +2398,17 @@
       }, { passive: true });
 
       /* ============================================================
-         0-2. 全螢幕浪漫動畫引擎：常駐落花 + 暖金星塵 + 煙火 + 慶生彩帶雨
+         0-2. 全螢幕浪漫動畫引擎：明顯翻轉落花 + 暖金星塵 + 升空爆裂煙火 + 慶生彩帶雨
          ============================================================ */
       const fxCanvas = document.getElementById('fxCanvas');
       const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
-      const fxParticles = [];   // 煙火粒子
+      const fxParticles = [];   // 煙火火花粒子
+      const fxRockets = [];     // 升空煙火光束
       const fxConfetti = [];    // 慶生紙片彩帶
       const fxPetals = [];      // 常駐飄落花瓣
       const fxStardust = [];    // 背景暖金星塵微光
 
-      const PETAL_COLORS = ['rgba(242,215,213,0.72)', 'rgba(232,188,186,0.68)', 'rgba(250,235,232,0.76)', 'rgba(218,162,165,0.58)'];
+      const PETAL_COLORS = ['rgba(230,152,158,0.82)', 'rgba(218,128,136,0.78)', 'rgba(245,186,188,0.86)', 'rgba(198,118,126,0.72)'];
       const CONFETTI_COLORS = ['#F6DFB0', '#F2D7D5', '#C9A96E', '#E8A5A2', '#FFF4DC', '#D9C8E0'];
 
       function initAmbientParticles() {
@@ -2416,18 +2417,20 @@
         fxPetals.length = 0;
         fxStardust.length = 0;
 
-        for (let i = 0; i < 18; i++) {
+        for (let i = 0; i < 32; i++) {
           fxPetals.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            rx: 4.5 + Math.random() * 4.5,
-            ry: 2.2 + Math.random() * 2.5,
-            vy: 0.45 + Math.random() * 0.65,
-            vxBase: -0.25 + Math.random() * 0.5,
-            swaySpeed: 0.008 + Math.random() * 0.012,
+            rx: 6.5 + Math.random() * 5.5,
+            ry: 3.4 + Math.random() * 2.8,
+            vy: 0.65 + Math.random() * 0.85,
+            vxBase: -0.35 + Math.random() * 0.7,
+            swaySpeed: 0.01 + Math.random() * 0.015,
             swayOffset: Math.random() * Math.PI * 2,
+            flipSpeed: 0.02 + Math.random() * 0.025,
+            flipOffset: Math.random() * Math.PI * 2,
             rot: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 0.025,
+            rotSpeed: (Math.random() - 0.5) * 0.03,
             color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
           });
         }
@@ -2453,20 +2456,37 @@
       window.addEventListener('resize', resizeFx);
       resizeFx();
 
-      function spawnBurst(x, y, count = 42, palette = ['#F6DFB0', '#F2D7D5', '#C9A96E', '#FFF4DC', '#E8A5A2']) {
+      function spawnBurst(x, y, count = 52, palette = ['#F6DFB0', '#F2D7D5', '#C9A96E', '#FFF4DC', '#E8A5A2', '#FFD19A']) {
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const speed = 1.4 + Math.random() * 4.4;
+          const speed = 1.6 + Math.random() * 5.2;
           fxParticles.push({
             x, y,
+            prevX: x,
+            prevY: y,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 0.8,
-            size: 1.8 + Math.random() * 2.8,
+            vy: Math.sin(angle) * speed - 0.6,
+            size: 1.8 + Math.random() * 2.6,
             alpha: 1,
-            decay: 0.012 + Math.random() * 0.016,
+            decay: 0.011 + Math.random() * 0.014,
             color: palette[Math.floor(Math.random() * palette.length)]
           });
         }
+      }
+
+      function launchRocket(targetX, targetY) {
+        const startX = targetX + (Math.random() - 0.5) * 40;
+        const startY = window.innerHeight + 10;
+        fxRockets.push({
+          x: startX,
+          y: startY,
+          prevX: startX,
+          prevY: startY,
+          targetY,
+          vx: (targetX - startX) / 38,
+          vy: -(Math.max(7.5, (startY - targetY) / 38)),
+          color: '#FFF0C2'
+        });
       }
 
       window.launchConfetti = function (count = 75) {
@@ -2488,12 +2508,12 @@
         }
       };
 
-      window.launchFireworksShow = function (rounds = 3) {
+      window.launchFireworksShow = function (rounds = 4) {
         const w = window.innerWidth;
         const h = window.innerHeight;
         for (let r = 0; r < rounds; r++) {
           setTimeout(() => {
-            spawnBurst(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.36), 44);
+            launchRocket(w * (0.18 + Math.random() * 0.64), h * (0.14 + Math.random() * 0.34));
           }, r * 420);
         }
       };
@@ -2526,28 +2546,33 @@
             fxCtx.fill();
           }
 
-          // 2. 常駐浪漫落花（花瓣雨）
-          const petalAlphaScale = isChorus ? 1.15 : (isOutro ? 0.55 : 0.9);
+          // 2. 常駐浪漫落花（明顯花瓣雨＋空中翻轉）
+          const petalAlphaScale = isChorus ? 1.0 : (isOutro ? 0.5 : 0.88);
           for (let i = 0; i < fxPetals.length; i++) {
             const p = fxPetals[i];
             p.y += p.vy * (isChorus ? 1.25 : 1);
-            p.x += p.vxBase + Math.sin(fxTickCount * p.swaySpeed + p.swayOffset) * 0.45;
+            p.x += p.vxBase + Math.sin(fxTickCount * p.swaySpeed + p.swayOffset) * 0.75;
             p.rot += p.rotSpeed;
-            if (p.y > h + 20) {
-              p.y = -20;
+            if (p.y > h + 24) {
+              p.y = -24;
               p.x = Math.random() * w;
             }
-            if (p.x < -20) p.x = w + 20;
-            if (p.x > w + 20) p.x = -20;
+            if (p.x < -24) p.x = w + 24;
+            if (p.x > w + 24) p.x = -24;
 
+            const flipScale = 0.45 + 0.55 * Math.abs(Math.cos(fxTickCount * p.flipSpeed + p.flipOffset));
             fxCtx.save();
             fxCtx.globalAlpha = petalAlphaScale;
             fxCtx.translate(p.x, p.y);
             fxCtx.rotate(p.rot);
+            fxCtx.scale(flipScale, 1);
             fxCtx.fillStyle = p.color;
             fxCtx.beginPath();
             fxCtx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
             fxCtx.fill();
+            fxCtx.strokeStyle = 'rgba(255,244,230,0.45)';
+            fxCtx.lineWidth = 0.7;
+            fxCtx.stroke();
             fxCtx.restore();
           }
 
@@ -2570,22 +2595,53 @@
             fxCtx.restore();
           }
 
-          // 4. 煙火粒子
+          // 4. 升空煙火光束
+          for (let i = fxRockets.length - 1; i >= 0; i--) {
+            const rk = fxRockets[i];
+            rk.prevX = rk.x;
+            rk.prevY = rk.y;
+            rk.x += rk.vx;
+            rk.y += rk.vy;
+            rk.vy *= 0.988;
+
+            fxCtx.globalAlpha = 0.9;
+            fxCtx.strokeStyle = rk.color;
+            fxCtx.lineWidth = 2.4;
+            fxCtx.beginPath();
+            fxCtx.moveTo(rk.prevX, rk.prevY);
+            fxCtx.lineTo(rk.x, rk.y);
+            fxCtx.stroke();
+
+            if (rk.y <= rk.targetY || rk.vy >= -1.2) {
+              spawnBurst(rk.x, rk.y, 58);
+              fxRockets.splice(i, 1);
+            }
+          }
+
+          // 5. 煙火火花粒子（含動態尾跡）
           for (let i = fxParticles.length - 1; i >= 0; i--) {
             const p = fxParticles[i];
+            p.prevX = p.x;
+            p.prevY = p.y;
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.045;
-            p.vx *= 0.985;
+            p.vy += 0.055;
+            p.vx *= 0.982;
             p.alpha -= p.decay;
             if (p.alpha <= 0) {
               fxParticles.splice(i, 1);
               continue;
             }
             fxCtx.globalAlpha = Math.max(0, p.alpha);
+            fxCtx.strokeStyle = p.color;
+            fxCtx.lineWidth = p.size * 0.7;
+            fxCtx.beginPath();
+            fxCtx.moveTo(p.prevX, p.prevY);
+            fxCtx.lineTo(p.x, p.y);
+            fxCtx.stroke();
             fxCtx.fillStyle = p.color;
             fxCtx.beginPath();
-            fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fxCtx.arc(p.x, p.y, p.size * 0.8, 0, Math.PI * 2);
             fxCtx.fill();
           }
           fxCtx.globalAlpha = 1;
@@ -2694,7 +2750,7 @@
         setTimeout(() => {
           if (envelopeOverlay) envelopeOverlay.classList.add('is-dismissed');
           document.body.classList.remove('envelope-locked');
-          if (window.launchFireworksShow) window.launchFireworksShow(3);
+          if (window.launchFireworksShow) window.launchFireworksShow(4);
           if (window.launchConfetti) window.launchConfetti(80);
         }, 1850);
       }
@@ -2742,6 +2798,7 @@
                         <button type="button" data-action="replay-dev" class="polaroid-replay-btn no-print" title="重播顯影">↺</button>
                       </div>
                     </div>
+                    <p class="mt-1.5 text-center text-[10.5px] tracking-[0.14em] text-[#9E7A66]/85 no-print">點一下看悄悄話 ↻</p>
                   </div>
                   <div class="polaroid-face polaroid-back">
                     <div>
@@ -3079,7 +3136,7 @@
           setSingleText(heroSingleLyric, activeText);
           setSingleText(floatingSingleLyric, idx >= 0 ? lyricsData[idx].text : '【前奏】');
           if (isChorus && idx === 10 && window.launchFireworksShow) {
-            window.launchFireworksShow(2);
+            window.launchFireworksShow(3);
           }
         }
       }
@@ -3234,7 +3291,7 @@
         if (cakeTitle) cakeTitle.textContent = '願望已經交給今晚的星光了 ✦';
         if (cakeCtaPill) cakeCtaPill.textContent = '🕯️ 蠟燭已吹熄 · 隱藏信已展開';
         if (secretLetterCard) secretLetterCard.classList.add('is-open');
-        if (window.launchFireworksShow) window.launchFireworksShow(3);
+        if (window.launchFireworksShow) window.launchFireworksShow(4);
         if (window.launchConfetti) window.launchConfetti(90);
 
         let i = 0;
@@ -3399,7 +3456,7 @@
           localStorage.setItem(WISH_KEY, JSON.stringify({ text: val, time: nowStr, synced }));
           saveWishBtn.disabled = false;
           renderWishState();
-          if (window.launchFireworksShow) window.launchFireworksShow(2);
+          if (window.launchFireworksShow) window.launchFireworksShow(3);
           if (window.launchConfetti) window.launchConfetti(45);
         });
       }
